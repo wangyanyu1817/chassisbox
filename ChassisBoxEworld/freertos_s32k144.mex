@@ -1,0 +1,1152 @@
+<?xml version="1.0" encoding= "UTF-8" ?>
+<configuration name="S32K144" xsi:schemaLocation="http://mcuxpresso.nxp.com/XSD/mex_configuration_13 http://mcuxpresso.nxp.com/XSD/mex_configuration_13.xsd" uuid="4179bacd-df3b-49d1-b875-310026dec15f" version="13" xmlns="http://mcuxpresso.nxp.com/XSD/mex_configuration_13" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+   <common>
+      <processor>S32K144</processor>
+      <package>S32K144_LQFP100</package>
+      <mcu_data>s32sdk_s32k1xx_rtm_401</mcu_data>
+      <cores selected="core0">
+         <core name="Cortex-M4" id="core0" description=""/>
+      </cores>
+      <description></description>
+   </common>
+   <preferences>
+      <validate_boot_init_only>true</validate_boot_init_only>
+      <generate_extended_information>false</generate_extended_information>
+      <generate_code_modified_registers_only>false</generate_code_modified_registers_only>
+      <update_include_paths>true</update_include_paths>
+      <generate_registers_defines>false</generate_registers_defines>
+   </preferences>
+   <tools>
+      <pins name="Pins" version="13.1" enabled="true" update_project_code="true">
+         <generated_project_files>
+            <file path="board/pin_mux.c" update_enabled="true"/>
+            <file path="board/pin_mux.h" update_enabled="true"/>
+         </generated_project_files>
+         <pins_profile>
+            <processor_version>0.0.0</processor_version>
+            <pin_labels>
+               <pin_label pin_num="68" pin_signal="PTB12" label="BTN0" identifier="BTN0"/>
+            </pin_labels>
+            <external_user_signals>
+               <signals>
+                  <external_user_signal id="1">
+                     <pin_connections/>
+                     <property_values/>
+                  </external_user_signal>
+               </signals>
+            </external_user_signals>
+            <power_domains/>
+         </pins_profile>
+         <functions_list>
+            <function name="BOARD_InitPins">
+               <description>Configures pin routing and optionally pin electrical features.</description>
+               <options>
+                  <callFromInitBoot>true</callFromInitBoot>
+                  <coreID>core0</coreID>
+               </options>
+               <dependencies/>
+               <pins>
+                  <pin peripheral="PORTB" signal="port, 8" pin_num="77" pin_signal="PTB8">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 0" pin_num="79" pin_signal="PTA0">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 14" pin_num="88" pin_signal="PTA14">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 13" pin_num="89" pin_signal="PTA13">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 12" pin_num="90" pin_signal="PTA12">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 11" pin_num="91" pin_signal="PTA11">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 9" pin_num="76" pin_signal="PTB9">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 15" pin_num="65" pin_signal="PTB15">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 1" pin_num="78" pin_signal="PTA1">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 14" pin_num="66" pin_signal="PTB14">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 3" pin_num="70" pin_signal="PTD3">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 12" pin_num="68" pin_signal="PTB12">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 13" pin_num="67" pin_signal="PTB13">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 6" pin_num="58" pin_signal="PTA6">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 4" pin_num="69" pin_signal="PTD4">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 17" pin_num="62" pin_signal="PTA17">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 2" pin_num="71" pin_signal="PTD2">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 17" pin_num="63" pin_signal="PTB17">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTC" signal="port, 8" pin_num="56" pin_signal="PTC8">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 0" pin_num="54" pin_signal="PTB0">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 7" pin_num="59" pin_signal="PTE7">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTC" signal="port, 9" pin_num="55" pin_signal="PTC9">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 16" pin_num="64" pin_signal="PTB16">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 7" pin_num="57" pin_signal="PTA7">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 2" pin_num="48" pin_signal="PTB2">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 1" pin_num="53" pin_signal="PTB1">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTC" signal="port, 14" pin_num="46" pin_signal="PTC14">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 3" pin_num="47" pin_signal="PTB3">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTC" signal="port, 15" pin_num="45" pin_signal="PTC15">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 10" pin_num="36" pin_signal="PTD10">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 9" pin_num="99" pin_signal="PTA9">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 8" pin_num="100" pin_signal="PTA8">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 10" pin_num="92" pin_signal="PTA10">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                        <pin_feature name="DSE" value="no_init"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTC" signal="port, 5" pin_num="95" pin_signal="PTC5">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                        <pin_feature name="PS" value="state_0"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 15" pin_num="2" pin_signal="PTE15">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 11" pin_num="35" pin_signal="PTD11">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 12" pin_num="34" pin_signal="PTD12">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 5" pin_num="33" pin_signal="PTD5">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 7" pin_num="31" pin_signal="PTD7">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 8" pin_num="26" pin_signal="PTE8">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 5" pin_num="27" pin_signal="PTB5">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 4" pin_num="28" pin_signal="PTB4">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 17" pin_num="20" pin_signal="PTD17">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 16" pin_num="21" pin_signal="PTD16">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 15" pin_num="22" pin_signal="PTD15">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 9" pin_num="23" pin_signal="PTE9">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 13" pin_num="7" pin_signal="PTE13">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 14" pin_num="17" pin_signal="PTE14">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 3" pin_num="18" pin_signal="PTE3">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 12" pin_num="19" pin_signal="PTE12">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 1" pin_num="3" pin_signal="PTD1">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTD" signal="port, 0" pin_num="4" pin_signal="PTD0">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 11" pin_num="5" pin_signal="PTE11">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 10" pin_num="6" pin_signal="PTE10">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="CAN0" signal="txd, txd" pin_num="8" pin_signal="PTE5"/>
+                  <pin peripheral="CAN0" signal="rxd, rxd" pin_num="9" pin_signal="PTE4"/>
+                  <pin peripheral="CAN1" signal="txd, txd" pin_num="80" pin_signal="PTC7"/>
+                  <pin peripheral="CAN1" signal="rxd, rxd" pin_num="81" pin_signal="PTC6"/>
+                  <pin peripheral="CAN2" signal="txd, txd" pin_num="43" pin_signal="PTC17"/>
+                  <pin peripheral="CAN2" signal="rxd, rxd" pin_num="44" pin_signal="PTC16"/>
+                  <pin peripheral="LPUART1" signal="rxd" pin_num="25" pin_signal="PTD13"/>
+                  <pin peripheral="PORTC" signal="port, 3" pin_num="29" pin_signal="PTC3">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTC" signal="port, 2" pin_num="30" pin_signal="PTC2">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="ADC1" signal="se, 13" pin_num="82" pin_signal="PTA16"/>
+                  <pin peripheral="ADC1" signal="se, 12" pin_num="83" pin_signal="PTA15"/>
+                  <pin peripheral="LPSPI0" signal="sout" pin_num="85" pin_signal="PTE2">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT/OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPSPI0" signal="sin" pin_num="93" pin_signal="PTE1">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT/OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPSPI0" signal="sck, sck" pin_num="94" pin_signal="PTE0">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FTM1" signal="ch, 7" pin_num="39" pin_signal="PTC1">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FTM1" signal="ch, 6" pin_num="40" pin_signal="PTC0">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FTM1" signal="ch, 5" pin_num="41" pin_signal="PTD9">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="FTM1" signal="ch, 4" pin_num="42" pin_signal="PTD8">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPUART1" signal="txd" pin_num="24" pin_signal="PTD14">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTC" signal="port, 11" pin_num="51" pin_signal="PTC11">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTC" signal="port, 10" pin_num="52" pin_signal="PTC10">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 3" pin_num="72" pin_signal="PTA3">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 2" pin_num="73" pin_signal="PTA2">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 11" pin_num="74" pin_signal="PTB11">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTB" signal="port, 10" pin_num="75" pin_signal="PTB10">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 16" pin_num="1" pin_signal="PTE16">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTC" signal="port, 12" pin_num="50" pin_signal="PTC12">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTC" signal="port, 13" pin_num="49" pin_signal="PTC13">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+               </pins>
+            </function>
+         </functions_list>
+      </pins>
+      <clocks name="Clocks" version="11.0" enabled="true" update_project_code="true">
+         <generated_project_files>
+            <file path="board/clock_config.c" update_enabled="true"/>
+            <file path="board/clock_config.h" update_enabled="true"/>
+         </generated_project_files>
+         <clocks_profile>
+            <processor_version>0.0.0</processor_version>
+         </clocks_profile>
+         <clock_configurations>
+            <clock_configuration name="BOARD_BootClockRUN" id_prefix="" prefix_user_defined="false">
+               <description></description>
+               <options/>
+               <dependencies>
+                  <dependency resourceType="PinSignal" resourceId="SCG.EXTAL" description="&apos;EXTAL&apos; (Pins tool id: SCG.EXTAL, Clocks tool id: SCG.EXTAL) needs to be routed" problem_level="1" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="routed" evaluation="">
+                        <data>true</data>
+                     </feature>
+                     <feature name="direction" evaluation="">
+                        <data>INPUT</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PinSignal" resourceId="SCG.EXTAL" description="&apos;EXTAL&apos; (Pins tool id: SCG.EXTAL, Clocks tool id: SCG.EXTAL) needs to have &apos;INPUT&apos; direction" problem_level="1" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="direction" evaluation="">
+                        <data>INPUT</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PinSignal" resourceId="SCG.XTAL" description="&apos;XTAL&apos; (Pins tool id: SCG.XTAL, Clocks tool id: SCG.XTAL) needs to be routed" problem_level="1" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="routed" evaluation="">
+                        <data>true</data>
+                     </feature>
+                     <feature name="direction" evaluation="">
+                        <data>OUTPUT</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PinSignal" resourceId="SCG.XTAL" description="&apos;XTAL&apos; (Pins tool id: SCG.XTAL, Clocks tool id: SCG.XTAL) needs to have &apos;OUTPUT&apos; direction" problem_level="1" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="direction" evaluation="">
+                        <data>OUTPUT</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PinSignal" resourceId="RTC.rtc_clkin" description="&apos;RTC_CLKIN&apos; (Pins tool id: RTC.rtc_clkin, Clocks tool id: RTC.RTC_CLKIN) needs to be routed" problem_level="1" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="routed" evaluation="">
+                        <data>true</data>
+                     </feature>
+                     <feature name="direction" evaluation="">
+                        <data>INPUT</data>
+                     </feature>
+                  </dependency>
+                  <dependency resourceType="PinSignal" resourceId="RTC.rtc_clkin" description="&apos;RTC_CLKIN&apos; (Pins tool id: RTC.rtc_clkin, Clocks tool id: RTC.RTC_CLKIN) needs to have &apos;INPUT&apos; direction" problem_level="1" source="Clocks:BOARD_BootClockRUN">
+                     <feature name="direction" evaluation="">
+                        <data>INPUT</data>
+                     </feature>
+                  </dependency>
+               </dependencies>
+               <clock_sources/>
+               <clock_outputs>
+                  <clock_output id="ADC0_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="ADC1_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="BUS_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CLKOUT.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CMP0_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CORE_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="CRC0_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="DMA0_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="DMAMUX0_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="EIM0_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="ERM0_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="EWM0_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FIRCDIV1_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FIRCDIV2_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLASH_CLK.outFreq" value="28 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN0_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN1_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FLEXCAN2_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FTFC0_CLK.outFreq" value="28 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FTM0_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FTM1_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FTM2_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FTM3_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="FlexIO0_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPI2C0_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPIT0_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPO_1K_CLK.outFreq" value="1 kHz" locked="false" accuracy=""/>
+                  <clock_output id="LPO_CLK.outFreq" value="128 kHz" locked="false" accuracy=""/>
+                  <clock_output id="LPSPI0_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPSPI1_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPSPI2_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPTMR0_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPUART0_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPUART1_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="LPUART2_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="MPU0_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="MSCM0_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PDB0_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PDB1_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PORTA_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PORTB_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PORTC_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PORTD_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PORTE_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="RTC0_CLK.outFreq" value="56 MHz" locked="false" accuracy=""/>
+                  <clock_output id="RTC_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SCGCLKOUT.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SIRCDIV1_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SIRCDIV2_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SOSCDIV1_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SOSCDIV2_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SPLLDIV1_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SPLLDIV2_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SPLL_CLK_OUT.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="SYS_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+                  <clock_output id="TRACE_CLK.outFreq" value="112 MHz" locked="false" accuracy=""/>
+               </clock_outputs>
+               <clock_settings>
+                  <setting id="powerMode" value="HSRUN" locked="false"/>
+                  <setting id="HSRUN:SCG.DIVBUS.scale" value="2" locked="true"/>
+                  <setting id="HSRUN:SCG.DIVCORE.scale" value="1" locked="true"/>
+                  <setting id="HSRUN:SCG.DIVSLOW.scale" value="4" locked="true"/>
+                  <setting id="HSRUN:SCG.SCSSEL.sel" value="SCG.SPLL_CLK" locked="false"/>
+                  <setting id="PCC.LPTMR0_FRAC.scale" value="1" locked="true"/>
+                  <setting id="PCC.PREDIV.scale" value="1" locked="true"/>
+                  <setting id="PCC.PREDIVTRACE.scale" value="1" locked="true"/>
+                  <setting id="PCC.TRACE_FRAC.scale" value="1" locked="true"/>
+                  <setting id="RTCCLKSEL.sel" value="SCG.FIRCDIV1_CLK" locked="false"/>
+                  <setting id="RUN:SCG.DIVBUS.scale" value="1" locked="true"/>
+                  <setting id="RUN:SCG.DIVCORE.scale" value="1" locked="true"/>
+                  <setting id="RUN:SCG.DIVSLOW.scale" value="2" locked="true"/>
+                  <setting id="SCG.CLKOUTSEL.sel" value="SCG.SPLL_CLK" locked="false"/>
+                  <setting id="SCG.DIVBUS.scale" value="2" locked="true"/>
+                  <setting id="SCG.DIVCORE.scale" value="1" locked="true"/>
+                  <setting id="SCG.DIVSLOW.scale" value="4" locked="true"/>
+                  <setting id="SCG.FIRCDIV1.scale" value="1" locked="true"/>
+                  <setting id="SCG.FIRCDIV2.scale" value="1" locked="true"/>
+                  <setting id="SCG.PREDIV.scale" value="1" locked="true"/>
+                  <setting id="SCG.SCSSEL.sel" value="SCG.SPLL_CLK" locked="false"/>
+                  <setting id="SCG.SIRCDIV1.scale" value="1" locked="true"/>
+                  <setting id="SCG.SIRCDIV2.scale" value="1" locked="true"/>
+                  <setting id="SCG.SOSCDIV1.scale" value="1" locked="true"/>
+                  <setting id="SCG.SOSCDIV2.scale" value="1" locked="true"/>
+                  <setting id="SCG.SPLLDIV1.scale" value="1" locked="true"/>
+                  <setting id="SCG.SPLLDIV2.scale" value="1" locked="true"/>
+                  <setting id="SCG.SPLL_mul.scale" value="28" locked="true"/>
+                  <setting id="VLPR:SCG.DIVBUS.scale" value="1" locked="true"/>
+                  <setting id="VLPR:SCG.DIVCORE.scale" value="2" locked="true"/>
+                  <setting id="VLPR:SCG.DIVSLOW.scale" value="4" locked="true"/>
+                  <setting id="VLPR:SCG.SCSSEL.sel" value="SCG.SIRC" locked="false"/>
+               </clock_settings>
+               <called_from_default_init>true</called_from_default_init>
+            </clock_configuration>
+         </clock_configurations>
+      </clocks>
+      <ddr name="DDR" version="1.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <components/>
+      </ddr>
+      <dcd name="DCD" version="1.0" enabled="false" update_project_code="true" isSelfTest="false">
+         <generated_project_files/>
+         <dcdx_profile>
+            <processor_version>N/A</processor_version>
+         </dcdx_profile>
+         <dcdx_configurations/>
+      </dcd>
+      <ivt name="IVT" version="1.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <ivt_profile>
+            <processor_version>N/A</processor_version>
+         </ivt_profile>
+      </ivt>
+      <quadspi name="QuadSPI" version="1.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <quadspi_profile>
+            <processor_version>N/A</processor_version>
+         </quadspi_profile>
+      </quadspi>
+      <efuse name="eFUSE" version="1.0" enabled="false" update_project_code="true">
+         <efuse_profile>
+            <processor_version>N/A</processor_version>
+         </efuse_profile>
+      </efuse>
+      <gtm name="GTM" version="1.0" enabled="false" update_project_code="true">
+         <generated_project_files/>
+         <gtm_profile>
+            <processor_version>N/A</processor_version>
+         </gtm_profile>
+      </gtm>
+      <periphs name="Peripherals" version="12.0" enabled="true" update_project_code="true">
+         <dependencies>
+            <dependency resourceType="SWComponent" resourceId="platform.pal.pwm_pal" description="工具链/IDE工程中未找到PWM PAL。工程不会被编译！" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.pal.pwm_pal" description="工具链/IDE工程不支持PWM PAL版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.lpuart" description="工具链/IDE工程中未找到LPUART Driver。工程不会被编译！" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.lpuart" description="工具链/IDE工程不支持LPUART Driver版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.osif" description="工具链/IDE工程中未找到OSIF driver。工程不会被编译！" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.osif" description="工具链/IDE工程不支持OSIF driver版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.pal.timing" description="工具链/IDE工程中未找到TIMING PAL。工程不会被编译！" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.pal.timing" description="工具链/IDE工程不支持TIMING PAL版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.lpspi" description="工具链/IDE工程中未找到LPSPI Driver。工程不会被编译！" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.lpspi" description="工具链/IDE工程不支持LPSPI Driver版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.flexcan" description="工具链/IDE工程中未找到FLEXCAN Driver。工程不会被编译！" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.flexcan" description="工具链/IDE工程不支持FLEXCAN Driver版本。所需值: ${required_value}, 实际值: ${actual_value}. 工程可能没有被正确编译。" problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+         </dependencies>
+         <generated_project_files>
+            <file path="board/peripherals_flexcan_config_1.c" update_enabled="true"/>
+            <file path="board/peripherals_flexcan_config_1.h" update_enabled="true"/>
+            <file path="board/peripherals_flexcan_config_2.c" update_enabled="true"/>
+            <file path="board/peripherals_flexcan_config_2.h" update_enabled="true"/>
+            <file path="board/peripherals_flexcan_config_3.c" update_enabled="true"/>
+            <file path="board/peripherals_flexcan_config_3.h" update_enabled="true"/>
+            <file path="board/peripherals_lpspi_1.c" update_enabled="true"/>
+            <file path="board/peripherals_lpspi_1.h" update_enabled="true"/>
+            <file path="board/peripherals_lpuart_1.c" update_enabled="true"/>
+            <file path="board/peripherals_lpuart_1.h" update_enabled="true"/>
+            <file path="board/peripherals_osif_1.c" update_enabled="true"/>
+            <file path="board/peripherals_osif_1.h" update_enabled="true"/>
+            <file path="board/peripherals_pwm_pal_1.c" update_enabled="true"/>
+            <file path="board/peripherals_pwm_pal_1.h" update_enabled="true"/>
+            <file path="board/peripherals_timing_pal_1.c" update_enabled="true"/>
+            <file path="board/peripherals_timing_pal_1.h" update_enabled="true"/>
+            <file path="board/peripherals_timing_pal_2.c" update_enabled="true"/>
+            <file path="board/peripherals_timing_pal_2.h" update_enabled="true"/>
+            <file path="board/pwm_pal_cfg.h" update_enabled="true"/>
+            <file path="board/sdk_project_config.h" update_enabled="true"/>
+            <file path="board/timing_pal_cfg.h" update_enabled="true"/>
+         </generated_project_files>
+         <peripherals_profile>
+            <processor_version>0.0.0</processor_version>
+         </peripherals_profile>
+         <functional_groups>
+            <functional_group name="BOARD_InitPeripherals" uuid="a6d43dcb-893a-49cd-9d9d-0bb26ff0f05b" called_from_default_init="true" id_prefix="" core="core0">
+               <description></description>
+               <options/>
+               <dependencies/>
+               <instances>
+                  <instance name="adc_pal_1" uuid="9f21a1f4-e1b1-405c-9aaf-eed1e2a29db7" type="adc_pal_config" type_id="adc_pal" mode="general" peripheral="ADC_1" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="adc_pal">
+                        <struct name="adcPalConfig">
+                           <setting name="name" value="adc_pal_1_config"/>
+                           <setting name="readOnly" value="true"/>
+                           <setting name="sampleTicks" value="30"/>
+                           <setting name="extensionName" value="adc_pal_1_extensionConfig"/>
+                           <setting name="adcClkDiv" value="ADC_CLK_DIVIDE_1"/>
+                           <setting name="adcResolution" value="ADC_RESOLUTION_12BIT"/>
+                           <setting name="adcInputClock" value="ADC_CLK_ALT_1"/>
+                           <setting name="adcVoltageRef" value="ADC_VOLTAGEREF_VREF"/>
+                           <setting name="adcSupplyMonitoringEnable" value="false"/>
+                           <setting name="adcPDBPrescaler" value="PDB_CLK_PREDIV_BY_1"/>
+                           <setting name="conversionGroupArrayName" value="adc_pal_1_groupArray"/>
+                           <array name="conversionGroupArray">
+                              <struct name="0">
+                                 <setting name="numSetsResults" value="2"/>
+                                 <setting name="hwTriggerSupport" value="false"/>
+                                 <setting name="triggerSource" value="TRGMUX_TRIG_SOURCE_DISABLED"/>
+                                 <setting name="delayType" value="ADC_DELAY_TYPE_NO_DELAY"/>
+                                 <setting name="continuousConvEn" value="true"/>
+                                 <setting name="callback" value="NULL"/>
+                                 <setting name="callbackUserData" value="NULL"/>
+                                 <setting name="resultsName" value="adc_pal_1_results0"/>
+                                 <setting name="chansArrayName" value="adc_pal_1_channelsArray0"/>
+                                 <array name="inputChannelArray">
+                                    <struct name="0">
+                                       <setting name="adcInputChannel" value="ADC_INPUTCHAN_EXT11"/>
+                                       <setting name="chanDelay" value="0"/>
+                                    </struct>
+                                    <struct name="1">
+                                       <setting name="adcInputChannel" value="ADC_INPUTCHAN_EXT12"/>
+                                       <setting name="chanDelay" value="0"/>
+                                    </struct>
+                                    <struct name="2">
+                                       <setting name="adcInputChannel" value="ADC_INPUTCHAN_EXT13"/>
+                                       <setting name="chanDelay" value="0"/>
+                                    </struct>
+                                 </array>
+                              </struct>
+                           </array>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="can_pal_1" uuid="79fb34ba-c878-45c4-ae6b-cd756243f1a1" type="can_pal_config" type_id="can_pal" mode="general" peripheral="CAN0" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="can_pal">
+                        <struct name="can_instance_t2">
+                           <setting name="name" value="can_instance0"/>
+                           <setting name="readonly" value="true"/>
+                           <setting name="instType" value="CAN_INST_TYPE_FLEXCAN"/>
+                        </struct>
+                        <struct name="can_user_config_t2">
+                           <setting name="name" value="can_config0"/>
+                           <setting name="readonly" value="true"/>
+                           <setting name="maxBuffNum" value="5"/>
+                           <setting name="mode" value="CAN_NORMAL_MODE"/>
+                           <setting name="peClkSrc" value="CAN_CLK_SOURCE_OSC"/>
+                           <setting name="enableFD" value="false"/>
+                           <setting name="payloadSize" value="CAN_PAYLOAD_SIZE_8"/>
+                           <setting name="can_bitrate2ts" value="true"/>
+                           <struct name="flexcan_cfg_time_segments2">
+                              <struct name="nominalBitrate">
+                                 <setting name="rJumpwidth" value="1"/>
+                                 <setting name="bitrate" value="500"/>
+                                 <setting name="samplingPoint" value="87.5"/>
+                              </struct>
+                              <struct name="dataBitrate"/>
+                           </struct>
+                        </struct>
+                        <struct name="can_fifo_ext2">
+                           <setting name="isRxFIFO_Enable" value="false"/>
+                           <setting name="name" value="can_fifo_ext0"/>
+                           <struct name="struct_extension">
+                              <setting name="readonly" value="false"/>
+                              <setting name="numIdFilters" value="FLEXCAN_RX_FIFO_ID_FILTERS_8"/>
+                              <setting name="idFormat" value="FLEXCAN_RX_FIFO_ID_FORMAT_A"/>
+                              <setting name="idFilterTable" value="NULL"/>
+                           </struct>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="can_pal_2" uuid="ec03a8b3-5843-43c1-98af-db0b0243cbc2" type="can_pal_config" type_id="can_pal" mode="general" peripheral="CAN1" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="can_pal">
+                        <struct name="can_instance_t2">
+                           <setting name="name" value="can_instance1"/>
+                           <setting name="readonly" value="true"/>
+                           <setting name="instType" value="CAN_INST_TYPE_FLEXCAN"/>
+                        </struct>
+                        <struct name="can_user_config_t2">
+                           <setting name="name" value="can_config1"/>
+                           <setting name="readonly" value="true"/>
+                           <setting name="maxBuffNum" value="5"/>
+                           <setting name="mode" value="CAN_NORMAL_MODE"/>
+                           <setting name="peClkSrc" value="CAN_CLK_SOURCE_OSC"/>
+                           <setting name="enableFD" value="false"/>
+                           <setting name="payloadSize" value="CAN_PAYLOAD_SIZE_8"/>
+                           <setting name="can_bitrate2ts" value="true"/>
+                           <struct name="flexcan_cfg_time_segments2">
+                              <struct name="nominalBitrate">
+                                 <setting name="rJumpwidth" value="1"/>
+                                 <setting name="bitrate" value="500"/>
+                                 <setting name="samplingPoint" value="87.5"/>
+                              </struct>
+                              <struct name="dataBitrate"/>
+                           </struct>
+                        </struct>
+                        <struct name="can_fifo_ext2">
+                           <setting name="isRxFIFO_Enable" value="false"/>
+                           <setting name="name" value="can_fifo_ext0"/>
+                           <struct name="struct_extension">
+                              <setting name="readonly" value="false"/>
+                              <setting name="numIdFilters" value="FLEXCAN_RX_FIFO_ID_FILTERS_8"/>
+                              <setting name="idFormat" value="FLEXCAN_RX_FIFO_ID_FORMAT_A"/>
+                              <setting name="idFilterTable" value="NULL"/>
+                           </struct>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="can_pal_3" uuid="8ace2e72-9d31-4557-b0a7-c6bf187b60d2" type="can_pal_config" type_id="can_pal" mode="general" peripheral="CAN2" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="can_pal">
+                        <struct name="can_instance_t2">
+                           <setting name="name" value="can_instance2"/>
+                           <setting name="readonly" value="true"/>
+                           <setting name="instType" value="CAN_INST_TYPE_FLEXCAN"/>
+                        </struct>
+                        <struct name="can_user_config_t2">
+                           <setting name="name" value="can_config2"/>
+                           <setting name="readonly" value="true"/>
+                           <setting name="maxBuffNum" value="8"/>
+                           <setting name="mode" value="CAN_NORMAL_MODE"/>
+                           <setting name="peClkSrc" value="CAN_CLK_SOURCE_OSC"/>
+                           <setting name="enableFD" value="false"/>
+                           <setting name="payloadSize" value="CAN_PAYLOAD_SIZE_8"/>
+                           <setting name="can_bitrate2ts" value="true"/>
+                           <struct name="flexcan_cfg_time_segments2">
+                              <struct name="nominalBitrate">
+                                 <setting name="rJumpwidth" value="1"/>
+                                 <setting name="bitrate" value="500"/>
+                                 <setting name="samplingPoint" value="87.5"/>
+                              </struct>
+                              <struct name="dataBitrate"/>
+                           </struct>
+                        </struct>
+                        <struct name="can_fifo_ext2">
+                           <setting name="isRxFIFO_Enable" value="false"/>
+                           <setting name="name" value="can_fifo_ext0"/>
+                           <struct name="struct_extension">
+                              <setting name="readonly" value="false"/>
+                              <setting name="numIdFilters" value="FLEXCAN_RX_FIFO_ID_FILTERS_8"/>
+                              <setting name="idFormat" value="FLEXCAN_RX_FIFO_ID_FORMAT_A"/>
+                              <setting name="idFilterTable" value="NULL"/>
+                           </struct>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="pwm_pal_1" uuid="3ef7321f-a4c1-479f-aee3-e2230b6b8cda" type="pwm_pal_config" type_id="pwm_pal" mode="general" peripheral="FTM_1" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="pwm_pal">
+                        <struct name="pwmGlobalDeadtimeConfig">
+                           <setting name="deadtime" value="0"/>
+                        </struct>
+                        <array name="pwmGlobalConfigArray">
+                           <struct name="0">
+                              <setting name="name" value="config_pwm_pal_0"/>
+                              <setting name="channel" value="7"/>
+                              <setting name="channelType" value="PWM_EDGE_ALIGNED"/>
+                              <setting name="period" value="10000"/>
+                              <setting name="duty" value="5000"/>
+                              <setting name="polarity" value="PWM_ACTIVE_HIGH"/>
+                              <setting name="insertDeadtime" value="false"/>
+                              <setting name="enableComplementaryChannel" value="false"/>
+                              <setting name="complementaryChannelPolarity" value="PWM_DUPLICATED"/>
+                              <setting name="timebase" value="Timebase 0"/>
+                           </struct>
+                           <struct name="1">
+                              <setting name="name" value="config_pwm_pal_1"/>
+                              <setting name="channel" value="6"/>
+                              <setting name="channelType" value="PWM_EDGE_ALIGNED"/>
+                              <setting name="period" value="10000"/>
+                              <setting name="duty" value="5000"/>
+                              <setting name="polarity" value="PWM_ACTIVE_HIGH"/>
+                              <setting name="insertDeadtime" value="false"/>
+                              <setting name="enableComplementaryChannel" value="false"/>
+                              <setting name="complementaryChannelPolarity" value="PWM_DUPLICATED"/>
+                              <setting name="timebase" value="Timebase 0"/>
+                           </struct>
+                           <struct name="2">
+                              <setting name="name" value="config_pwm_pal_2"/>
+                              <setting name="channel" value="5"/>
+                              <setting name="channelType" value="PWM_EDGE_ALIGNED"/>
+                              <setting name="period" value="10000"/>
+                              <setting name="duty" value="5000"/>
+                              <setting name="polarity" value="PWM_ACTIVE_HIGH"/>
+                              <setting name="insertDeadtime" value="false"/>
+                              <setting name="enableComplementaryChannel" value="false"/>
+                              <setting name="complementaryChannelPolarity" value="PWM_DUPLICATED"/>
+                              <setting name="timebase" value="Timebase 0"/>
+                           </struct>
+                           <struct name="3">
+                              <setting name="name" value="config_pwm_pal_3"/>
+                              <setting name="channel" value="4"/>
+                              <setting name="channelType" value="PWM_EDGE_ALIGNED"/>
+                              <setting name="period" value="10000"/>
+                              <setting name="duty" value="5000"/>
+                              <setting name="polarity" value="PWM_ACTIVE_HIGH"/>
+                              <setting name="insertDeadtime" value="false"/>
+                              <setting name="enableComplementaryChannel" value="false"/>
+                              <setting name="complementaryChannelPolarity" value="PWM_DUPLICATED"/>
+                              <setting name="timebase" value="Timebase 0"/>
+                           </struct>
+                        </array>
+                        <array name="pwmTimebaseConfigArray">
+                           <struct name="0">
+                              <setting name="sourceClock" value="FTM_CLOCK_SOURCE_EXTERNALCLK"/>
+                              <setting name="prescaler" value="FTM_CLOCK_DIVID_BY_4"/>
+                              <setting name="deadtimePrescaler" value="FTM_DEADTIME_DIVID_BY_1"/>
+                           </struct>
+                        </array>
+                     </config_set>
+                  </instance>
+                  <instance name="lpuart_1" uuid="c06c80cf-545b-4a2e-930d-dcfc1dd34372" type="lpuart_config" type_id="lpuart" mode="general" peripheral="LPUART_1" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="lpuart_driver">
+                        <setting name="lpuart_state_name" value="lpUartState0"/>
+                        <array name="lpuart_configuration">
+                           <struct name="0">
+                              <setting name="name" value="lpuart_0_InitConfig0"/>
+                              <setting name="readonly" value="true"/>
+                              <setting name="transferType" value="LPUART_USING_INTERRUPTS"/>
+                              <setting name="baudRate" value="115200"/>
+                              <setting name="parityMode" value="LPUART_PARITY_DISABLED"/>
+                              <setting name="stopBitCount" value="LPUART_ONE_STOP_BIT"/>
+                              <setting name="bitCountPerChar" value="LPUART_8_BITS_PER_CHAR"/>
+                              <setting name="rxDMAChannel" value="0"/>
+                              <setting name="txDMAChannel" value="0"/>
+                           </struct>
+                        </array>
+                     </config_set>
+                  </instance>
+                  <instance name="osif_1" uuid="4ad5d343-e1c9-436e-9d79-3c77257bc408" type="osif" type_id="osif" mode="general" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="osif"/>
+                  </instance>
+                  <instance name="edma_config_1" uuid="f7621c63-c31a-4d0f-b6c9-3f8cb878db3f" type="edma_config" type_id="edma" mode="general" peripheral="EDMA" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="edma_driver" quick_selection="edma_default">
+                        <struct name="settings_edmaUserCfg">
+                           <setting name="userStateStruct" value="dmaController_State"/>
+                           <setting name="userCfgName" value="dmaController_InitConfig"/>
+                           <setting name="readOnly" value="true"/>
+                           <setting name="chnArbitration" value="EDMA_ARBITRATION_FIXED_PRIORITY"/>
+                           <setting name="haltOnError" value="false"/>
+                        </struct>
+                        <struct name="settings_array_edmaChCfg">
+                           <array name="array_chCfgStructs">
+                              <struct name="0">
+                                 <setting name="chStateStructName" value="dmaControllerChn0_State"/>
+                                 <setting name="chConfigName" value="dmaControllerChn0_Config"/>
+                                 <setting name="chType" value="edma_channel_config_t"/>
+                                 <setting name="virtCh" value="0"/>
+                                 <setting name="chPrio" value="EDMA_CHN_DEFAULT_PRIORITY"/>
+                                 <setting name="chReq" value="EDMA_REQ_DISABLED"/>
+                                 <setting name="chCallback" value="NULL"/>
+                                 <setting name="chCallbackParam" value="NULL"/>
+                                 <setting name="enableTrigger" value="false"/>
+                              </struct>
+                           </array>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="timing_pal_1" uuid="aecd8d57-7975-4150-afcc-553bb35b8969" type="timing_pal_config" type_id="timing_pal" mode="general" peripheral="FTM_0" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="timing_pal">
+                        <struct name="timingPalInst">
+                           <setting name="name" value="timingFTMInst0"/>
+                           <setting name="readonly" value="true"/>
+                        </struct>
+                        <struct name="timingPalConfig">
+                           <setting name="name" value="timingFTM_InitConfig0"/>
+                           <setting name="readonly" value="true"/>
+                           <struct name="ftmExt">
+                              <setting name="ftmClockSource" value="FTM_CLOCK_SOURCE_EXTERNALCLK"/>
+                              <setting name="ftmPrescaler" value="FTM_CLOCK_DIVID_BY_8"/>
+                              <setting name="finalValue" value="1"/>
+                           </struct>
+                           <array name="chanConfigList">
+                              <struct name="0">
+                                 <setting name="channel" value="0U"/>
+                                 <setting name="chanType" value="TIMER_CHAN_TYPE_CONTINUOUS"/>
+                                 <setting name="timerCallback" value="AD7190_timer_callback"/>
+                                 <setting name="callbackParameter" value="NULL"/>
+                              </struct>
+                           </array>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="lpspi_1" uuid="aaeb0bf8-b37d-4ab4-b0e7-92f394123e1c" type="lpspi_config" type_id="lpspi" mode="general_soft" peripheral="LPSPI_0" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="lpspi">
+                        <array name="lpspiMasterConfig">
+                           <struct name="0">
+                              <setting name="name" value="lpspi_0_MasterConfig0"/>
+                              <setting name="readOnly" value="false"/>
+                              <setting name="bitsPerSec" value="100000"/>
+                              <setting name="whichPcs" value="LPSPI_PCS0"/>
+                              <setting name="pcsPolarity" value="LPSPI_ACTIVE_LOW"/>
+                              <setting name="isPcsContinuous" value="false"/>
+                              <setting name="bitcount" value="8"/>
+                              <setting name="lpspiSrcClk" value="8000000"/>
+                              <setting name="clkPhase" value="LPSPI_CLOCK_PHASE_2ND_EDGE"/>
+                              <setting name="clkPolarity" value="LPSPI_SCK_ACTIVE_LOW"/>
+                              <setting name="lsbFirst" value="false"/>
+                              <setting name="transferType" value="LPSPI_USING_INTERRUPTS"/>
+                              <setting name="rxDMAChannel" value="0"/>
+                              <setting name="txDMAChannel" value="0"/>
+                              <setting name="callback" value="NULL"/>
+                              <setting name="callbackParam" value="NULL"/>
+                           </struct>
+                        </array>
+                        <array name="lpspiSlaveConfig">
+                           <struct name="0">
+                              <setting name="name" value="lpspi_0_SlaveConfig0"/>
+                              <setting name="readOnly" value="true"/>
+                              <setting name="whichPcs" value="LPSPI_PCS0"/>
+                              <setting name="pcsPolarity" value="LPSPI_ACTIVE_HIGH"/>
+                              <setting name="bitcount" value="8"/>
+                              <setting name="clkPhase" value="LPSPI_CLOCK_PHASE_1ST_EDGE"/>
+                              <setting name="clkPolarity" value="LPSPI_SCK_ACTIVE_HIGH"/>
+                              <setting name="lsbFirst" value="false"/>
+                              <setting name="transferType" value="LPSPI_USING_INTERRUPTS"/>
+                              <setting name="rxDMAChannel" value="0"/>
+                              <setting name="txDMAChannel" value="0"/>
+                              <setting name="callback" value="NULL"/>
+                              <setting name="callbackParam" value="NULL"/>
+                           </struct>
+                        </array>
+                     </config_set>
+                  </instance>
+                  <instance name="flexcan_config_1" uuid="6b5bef72-0438-4112-9855-cf9d131240fe" type="flexcan_config" type_id="flexcan" mode="general" peripheral="CAN0" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="flexcan">
+                        <struct name="flexcanCfg">
+                           <setting name="name" value="flexcanInitConfig0"/>
+                           <setting name="readonly" value="true"/>
+                           <setting name="flexcan_cfg_flexcanMode" value="FLEXCAN_NORMAL_MODE"/>
+                           <setting name="flexcan_cfg_fd_enable" value="false"/>
+                           <setting name="flexcan_cfg_payload" value="FLEXCAN_PAYLOAD_SIZE_8"/>
+                           <setting name="flexcan_cfg_max_num_mb" value="16"/>
+                           <setting name="flexcan_cfg_num_id_filters" value="FLEXCAN_RX_FIFO_ID_FILTERS_8"/>
+                           <setting name="flexcan_cfg_is_rx_fifo_needed" value="false"/>
+                           <setting name="flexcan_cfg_transfer_type" value="FLEXCAN_RXFIFO_USING_INTERRUPTS"/>
+                           <setting name="flexcan_cfg_rxFifoDMAChannel" value="0"/>
+                           <setting name="flexcan_cfg_pe_clock" value="FLEXCAN_CLK_SOURCE_OSC"/>
+                           <setting name="flexcan_bitrate2ts" value="true"/>
+                           <struct name="flexcan_cfg_time_segments2">
+                              <struct name="flexcan_cfg_bitrate">
+                                 <setting name="flexcan_cfg_rJumpwidth" value="1"/>
+                                 <setting name="input_nominal_bitrate" value="500"/>
+                                 <setting name="input_nominal_sampling" value="87.5"/>
+                              </struct>
+                           </struct>
+                        </struct>
+                        <struct name="flexcanPN">
+                           <setting name="pnOn" value="false"/>
+                        </struct>
+                        <setting name="flexcan_state_name" value="flexcanState0"/>
+                     </config_set>
+                  </instance>
+                  <instance name="flexcan_config_2" uuid="473c1293-a746-4e98-8034-572545bdc775" type="flexcan_config" type_id="flexcan" mode="general" peripheral="CAN1" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="flexcan">
+                        <struct name="flexcanCfg">
+                           <setting name="name" value="flexcanInitConfig1"/>
+                           <setting name="readonly" value="true"/>
+                           <setting name="flexcan_cfg_flexcanMode" value="FLEXCAN_NORMAL_MODE"/>
+                           <setting name="flexcan_cfg_fd_enable" value="false"/>
+                           <setting name="flexcan_cfg_payload" value="FLEXCAN_PAYLOAD_SIZE_8"/>
+                           <setting name="flexcan_cfg_max_num_mb" value="16"/>
+                           <setting name="flexcan_cfg_num_id_filters" value="FLEXCAN_RX_FIFO_ID_FILTERS_8"/>
+                           <setting name="flexcan_cfg_is_rx_fifo_needed" value="false"/>
+                           <setting name="flexcan_cfg_transfer_type" value="FLEXCAN_RXFIFO_USING_INTERRUPTS"/>
+                           <setting name="flexcan_cfg_rxFifoDMAChannel" value="0"/>
+                           <setting name="flexcan_cfg_pe_clock" value="FLEXCAN_CLK_SOURCE_OSC"/>
+                           <setting name="flexcan_bitrate2ts" value="true"/>
+                           <struct name="flexcan_cfg_time_segments2">
+                              <struct name="flexcan_cfg_bitrate">
+                                 <setting name="flexcan_cfg_rJumpwidth" value="1"/>
+                                 <setting name="input_nominal_bitrate" value="500"/>
+                                 <setting name="input_nominal_sampling" value="87.5"/>
+                              </struct>
+                           </struct>
+                        </struct>
+                        <setting name="flexcan_state_name" value="flexcanState1"/>
+                     </config_set>
+                  </instance>
+                  <instance name="flexcan_config_3" uuid="9d005ff5-7710-442e-a70e-13e244487254" type="flexcan_config" type_id="flexcan" mode="general" peripheral="CAN2" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="flexcan">
+                        <struct name="flexcanCfg">
+                           <setting name="name" value="flexcanInitConfig2"/>
+                           <setting name="readonly" value="true"/>
+                           <setting name="flexcan_cfg_flexcanMode" value="FLEXCAN_NORMAL_MODE"/>
+                           <setting name="flexcan_cfg_fd_enable" value="false"/>
+                           <setting name="flexcan_cfg_payload" value="FLEXCAN_PAYLOAD_SIZE_8"/>
+                           <setting name="flexcan_cfg_max_num_mb" value="16"/>
+                           <setting name="flexcan_cfg_num_id_filters" value="FLEXCAN_RX_FIFO_ID_FILTERS_8"/>
+                           <setting name="flexcan_cfg_is_rx_fifo_needed" value="false"/>
+                           <setting name="flexcan_cfg_transfer_type" value="FLEXCAN_RXFIFO_USING_INTERRUPTS"/>
+                           <setting name="flexcan_cfg_rxFifoDMAChannel" value="0"/>
+                           <setting name="flexcan_cfg_pe_clock" value="FLEXCAN_CLK_SOURCE_OSC"/>
+                           <setting name="flexcan_bitrate2ts" value="true"/>
+                           <struct name="flexcan_cfg_time_segments2">
+                              <struct name="flexcan_cfg_bitrate">
+                                 <setting name="flexcan_cfg_rJumpwidth" value="1"/>
+                                 <setting name="input_nominal_bitrate" value="500"/>
+                                 <setting name="input_nominal_sampling" value="87.5"/>
+                              </struct>
+                           </struct>
+                        </struct>
+                        <setting name="flexcan_state_name" value="flexcanState2"/>
+                     </config_set>
+                  </instance>
+                  <instance name="timing_pal_2" uuid="0e5cd4d1-a185-4f3b-809b-63ff28c33735" type="timing_pal_config" type_id="timing_pal" mode="general" peripheral="FTM_2" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="timing_pal">
+                        <struct name="timingPalInst">
+                           <setting name="name" value="timingFTMInst1"/>
+                           <setting name="readonly" value="true"/>
+                        </struct>
+                        <struct name="timingPalConfig">
+                           <setting name="name" value="timingFTM_InitConfig1"/>
+                           <setting name="readonly" value="true"/>
+                           <struct name="ftmExt">
+                              <setting name="ftmClockSource" value="FTM_CLOCK_SOURCE_EXTERNALCLK"/>
+                              <setting name="ftmPrescaler" value="FTM_CLOCK_DIVID_BY_8"/>
+                              <setting name="finalValue" value="65535"/>
+                           </struct>
+                           <array name="chanConfigList">
+                              <struct name="0">
+                                 <setting name="channel" value="0U"/>
+                                 <setting name="chanType" value="TIMER_CHAN_TYPE_CONTINUOUS"/>
+                                 <setting name="timerCallback" value="quad_encoder_timer_callback"/>
+                                 <setting name="callbackParameter" value="NULL"/>
+                              </struct>
+                           </array>
+                        </struct>
+                     </config_set>
+                  </instance>
+               </instances>
+            </functional_group>
+         </functional_groups>
+         <components/>
+      </periphs>
+   </tools>
+</configuration>

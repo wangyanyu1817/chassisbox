@@ -1,0 +1,164 @@
+/*
+ * Copyright 2020 NXP
+ * All rights reserved.
+ *
+ * NXP Confidential. This software is owned or controlled by NXP and may only be
+ * used strictly in accordance with the applicable license terms. By expressly
+ * accepting such terms or by downloading, installing, activating and/or otherwise
+ * using the software, you are agreeing that you have read, and that you agree to
+ * comply with and are bound by, such license terms. If you do not agree to be
+ * bound by the applicable license terms, then you may not retain, install,
+ * activate or otherwise use the software. The production use license in
+ * Section 2.3 is expressly granted for this software.
+ */
+
+
+#include "sdk_project_config.h"
+
+//#define RTOS
+
+
+#ifdef RTOS
+#include "FreeRTOS.h"
+
+void app_init(void);
+void app_start(void);
+int main(void)
+{
+	app_init();
+	app_start();
+	for( ;; );
+}
+
+#else
+
+#include "version.h"
+#include "util.h"
+#include "uart.h"
+#include "can0.h"
+#include "can1.h"
+#include "can2.h"
+#include "adc-ad7190.h"
+#include "analog-output-pwm.h"
+#include "quad-inc-encoder.h"
+
+
+#include "can_remoter.h"
+#include "drv-green-tran.h"
+
+#include "pin-ctrl.h"
+
+typedef struct {
+	bool over_flow;
+	uint32_t interval; // ms
+	uint32_t tick_cnt;
+	void (*dev_update)(void);
+}time_task_t;
+
+void led_toggle(void);
+
+#define TASK_CNT (3)
+time_task_t tasks[TASK_CNT] = {
+//		{
+//				.dev_update = green_tran_update,
+//				.interval = 10,
+//				.tick_cnt = 0
+//		},
+//		{
+//				.dev_update = can_remoter_update,
+//				.interval = 200,
+//				.tick_cnt = 0
+//		},
+		{
+				.dev_update = led_toggle,
+				.interval = 200,
+				.tick_cnt = 0
+		},
+//		{
+//				.dev_update = analog_output_test_timer_callback,
+//				.interval = ANANLOG_TEST_TIMER_UPDATE_INTERVAL,
+//				.tick_cnt = 0
+//		},
+		{
+				.dev_update = test_adc_ad7190_spi_read,
+				.interval = ADC_AD7190_CHIP_UPDATE,
+				.tick_cnt = 0
+		},
+		{
+				.dev_update = test_pin_out_timer_callback,
+				.interval = PIN_OUT_TIMER_INTERVAL,
+				.tick_cnt = 0
+		},
+
+};
+
+void timer_init(void)
+{
+	volatile uint32_t tick_now = OSIF_GetMilliseconds();
+	OSIF_TimeDelay(1);
+	for(int i = 0; i < TASK_CNT; i++) {
+		tasks[i].tick_cnt = tasks[i].tick_cnt + tick_now + i; // same period tasks offset  phase
+	}
+}
+
+void timer_run(void)
+{
+	volatile uint32_t tick_now = OSIF_GetMilliseconds();
+	for(int i = 0; i < TASK_CNT; i++) {
+		if(tasks[i].over_flow == false ) {
+			if (tasks[i].tick_cnt <= tick_now) {
+				tasks[i].dev_update();
+				tasks[i].tick_cnt = tick_now + tasks[i].interval;
+				if(tasks[i].tick_cnt < tick_now){
+					tasks[i].over_flow = true;
+				}
+			}
+		} else if (tasks[i].over_flow == true) {
+			if (tasks[i].tick_cnt + tasks[i].interval <= tick_now + tasks[i].interval ) {
+				tasks[i].dev_update();
+				tasks[i].tick_cnt = tick_now + tasks[i].interval;
+			}
+			if (tick_now > tick_now + 1) {
+				tasks[i].over_flow = false;
+			}
+		}
+	}
+}
+
+void led_toggle(void)
+{
+	PINS_DRV_TogglePins(PTD, 1 << 10);
+}
+int main(void)
+{
+	status_t status;
+	Result_t result;
+
+	status = CLOCK_SYS_Init(g_clockManConfigsArr, CLOCK_MANAGER_CONFIG_CNT,
+                   g_clockManCallbacksArr, CLOCK_MANAGER_CALLBACK_CNT);
+	DEV_ASSERT(status == STATUS_SUCCESS);
+
+	status = CLOCK_SYS_UpdateConfiguration(0U, CLOCK_MANAGER_POLICY_AGREEMENT);
+    DEV_ASSERT(status == STATUS_SUCCESS);
+
+    status = PINS_DRV_Init(NUM_OF_CONFIGURED_PINS0, g_pin_mux_InitConfigArr0);
+	DEV_ASSERT(status == STATUS_SUCCESS);
+
+	status = u1_init();
+	DEV_ASSERT(status == STATUS_SUCCESS);
+
+	can0_init();
+
+	analog_output_init();
+
+	timer_init();
+
+	adc_ad7190_init();
+
+	quad_encoder_init();
+
+	while(1) {
+		timer_run();
+	}
+}
+#endif

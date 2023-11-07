@@ -169,7 +169,7 @@
 						<entry excluding="Linker_Files/S32K1xx_ram.ld|Linker_Files/S32K1xx_flash.ld" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="Project_Settings"/>
 						<entry excluding="platform/pal/src/can|platform/pal/src/adc|platform/pal/inc/adc_pal.h|platform/pal/inc/adc_pal_mapping.h|platform/pal/inc/can_pal.h|platform/pal/inc/can_pal_mapping.h" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="SDK"/>
 						<entry excluding="peripherals_FreeRTOS.h|peripherals_FreeRTOS.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="board"/>
-						<entry excluding="util.c|app.c|drv-green-run.c|can_remoter-pal.c|canbus.c|canrecv.c|canbus2.c|enc_oid.c|rtos.c|drv-keya-1t1.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="src"/>
+						<entry excluding="can_remoter-pal.c|app.c|drv-green-run.c|canbus.c|canrecv.c|canbus2.c|rtos.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name="src"/>
 					</sourceEntries>
 				</configuration>
 			</storageModule>

@@ -41,7 +41,7 @@ int main(void)
 #include "adc-ad7190.h"
 #include "analog-output-pwm.h"
 #include "quad-inc-encoder.h"
-
+#include "enc_oid.h"
 
 #include "can_remoter.h"
 #include "drv-green-tran.h"
@@ -56,8 +56,9 @@ typedef struct {
 }time_task_t;
 
 void led_toggle(void);
+void enc_oid_update();
 
-#define TASK_CNT (3)
+#define TASK_CNT (4)
 time_task_t tasks[TASK_CNT] = {
 //		{
 //				.dev_update = green_tran_update,
@@ -89,7 +90,11 @@ time_task_t tasks[TASK_CNT] = {
 				.interval = PIN_OUT_TIMER_INTERVAL,
 				.tick_cnt = 0
 		},
-
+		{
+				.dev_update = enc_oid_update,
+				.interval = ENC_OID_DEV_TIMEOUT,
+				.tick_cnt = 0
+		},
 };
 
 void timer_init(void)

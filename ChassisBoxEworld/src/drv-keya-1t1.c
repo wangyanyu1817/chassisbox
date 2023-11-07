@@ -5,126 +5,100 @@
  *      Author: wangyanyu
  */
 #include <stdint.h>
+#include <stdbool.h>
 #include <stdlib.h>
-
-#include "FreeRTOS.h"
-#include "sdk_project_config.h"
-#include "timers.h"
-
 #include "math.h"
 #include "assert.h"
-
+#include "sdk_project_config.h"
 #include "errcode.h"
 #include "util.h"
 #include "drv-keya-1t1.h"
 #include "uart.h"
-#include "canbus.h"
-#include "canrecv.h"
-
-char KEYANAME[] = "keya motor";
-uint8_t MOTORADDR[MOTOR_CNT]; // 默认地址是序号+1，如果其他地址保存到这个变量中
-KeYaState MOTORKEYA[MOTOR_CNT];
-TickType_t KEYA_CAN_SEND_BLOCK_TIMEOUT;
-//const TickType_t KEYA_CAN_SEND_BLOCK_TIMEOUT = DRV_KEYA_CAN_TIMEOUT;
-TickType_t KEYA_DEV_TIMEOUT;
-
-static int keya_init_flag = pdFALSE;
-
-TimerHandle_t keyaTimer = NULL;
+#include "can-mailbox.h"
 
 //Result_t keya_init();
 void keya_start();
 void keya_stop(size_t i);
 void keya_get_state(KeYaGetArg req, uint32_t buf[], size_t len);
-void CanRecvCallback( can_message_t *msg );
-void KeYaTimerCallback( TimerHandle_t xTimer );
-void keya_set_pdo_period(can_message_t *msg, CanId addr);
-void keya_net_node_start(can_message_t *msg, CanId addr);
-void keya_enable(can_message_t *msg, CanId addr);
-void keya_disable(can_message_t *msg, CanId addr);
-void keya_pdo_speed(can_message_t *msg, CanId addr, Speed s);
+void CanRecvCallback(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+
+void keya_set_pdo_period(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+void keya_net_node_start(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+void keya_enable(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+void keya_disable(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+void keya_pdo_speed(Speed s, uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+void keya_set_pdo_period(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+
+char KEYANAME[] = "keya motor";
+uint8_t MOTORADDR[MOTOR_CNT]; // 默认地址是序号+1，如果其他地址保存到这个变量中
+KeYaState MOTORKEYA[MOTOR_CNT];
+uint32_t KEYA_CAN_SEND_BLOCK_TIMEOUT = KEYA_1T1_MOTOR_CAN_SEND_TIMEOUT;
+uint32_t KEYA_DEV_TIMEOUT_MS = MOTOR_DEV_TIMEOUT;
+static int keya_init_flag = true;
+
+uint8_t can_msg_data[8] = {0x0c, 0x01, 0x00, 0x00};
+flexcan_data_info_t can_msg_data_info =
+{
+        .msg_id_type = FLEXCAN_MSG_ID_STD,
+};
+uint32_t can_msg_id;
+
+static inline int yeka_check_can_arg(uint32_t* id, uint8_t data[], uint32_t *data_len)
+{
+	int result = 1;
+	if(id == NULL) {
+		result = 0;
+	} else if(data == NULL) {
+		result = 0;
+	} else if( data_len == NULL) {
+		result = 0;
+	}
+	return result;
+}
+static inline status_t yeka_send_can()
+{
+	status_t status;
+	/* Configure TX message buffer with index TX_MSG_ID and TX_MAILBOX*/
+    FLEXCAN_DRV_ConfigTxMb(KEYA_1T1_MOTOR_CAN_INS, KEYA_1T1_MOTOR_CAN_RX_MAILBOX, &can_msg_data_info, can_msg_id);
+    /* Execute send non-blocking */
+    status = FLEXCAN_DRV_SendBlocking(KEYA_1T1_MOTOR_CAN_INS, KEYA_1T1_MOTOR_CAN_RX_MAILBOX, &can_msg_data_info, can_msg_id, can_msg_data, KEYA_1T1_MOTOR_CAN_SEND_TIMEOUT);
+    return status;
+}
 
 Result_t keya_init()
 {
 	Result_t result = SUCCESS;
-//	KEYA_CAN_SEND_BLOCK_TIMEOUT = pdMS_TO_TICKS(DRV_KEYA_CAN_TIMEOUT);
-	KEYA_CAN_SEND_BLOCK_TIMEOUT = DRV_KEYA_CAN_TIMEOUT;
-	KEYA_DEV_TIMEOUT = pdMS_TO_TICKS(MOTOR_TIMEOUT);
+
 	for(size_t i = 0; i < MOTOR_CNT; i++) {
 		MOTORKEYA[i].addr = i + 1; // TODO: 改地址
 		MOTORKEYA[i].online = 0;
 		MOTORKEYA[i].state = Installing;
 
-		MOTORKEYA[i].timer_id = get_timer_unique_id();
-		MOTORKEYA[i].timer = xTimerCreate(
-										"motor keya timer", // Just a text name, not used by the kernel.
-										KEYA_DEV_TIMEOUT,      // The timer period in ticks.
-										pdTRUE,			 // The timers will auto-reload themselves when they expire.
-										&MOTORKEYA[i].timer_id, // Assign each timer a unique id equal to its array index.
-										KeYaTimerCallback	 // Each timer calls the same callback when it expires.
-										);
-		if(MOTORKEYA[i].timer == NULL) {
-			u1_printf("%s %d create timer failed\n",KEYANAME,i);
-			result = MOTOR_SET_TIMER_FAILED_CODE;
-		} else {
-			if( xTimerStart(MOTORKEYA[i].timer, 10 ) != pdPASS ) {
-				u1_printf("%s %d start timer failed\n",KEYANAME,i);
-				result = MOTOR_START_TIMER_FAILE_CODE;
-			}
-		}
-		Result_t ret = DRV_KEYA_CAN_SUBSCRIBE(MOTORKEYA[i].addr + DRV_KEYA_MOVE_CAN_BASE, CanRecvCallback);
-		if(ret != SUCCESS) {
-			u1_printf("subscribe 0x%x failed, %d", MOTORKEYA[i].addr + DRV_KEYA_MOVE_CAN_BASE, ret);
-		}
-		ret = DRV_KEYA_CAN_SUBSCRIBE(MOTORKEYA[i].addr + DRV_KEYA_DEV_CAN_BASE, CanRecvCallback);
-		if(ret != SUCCESS) {
-			u1_printf("subscribe 0x%x failed, %d", MOTORKEYA[i].addr + DRV_KEYA_DEV_CAN_BASE, ret);
-		}
-		ret = DRV_KEYA_CAN_SUBSCRIBE(MOTORKEYA[i].addr + DRV_KEYA_UNUSE_CAN_BASE, CanRecvCallback);
-		if(ret != SUCCESS) {
-			u1_printf("subscribe 0x%x failed, %d", MOTORKEYA[i].addr + DRV_KEYA_UNUSE_CAN_BASE, ret);
-		}
-		ret = DRV_KEYA_CAN_SUBSCRIBE(MOTORKEYA[i].addr + DRV_KEYA_HEARTBEAT_CAN_BASE, CanRecvCallback);
-		if(ret != SUCCESS) {
-			u1_printf("subscribe 0x%x failed, %d", MOTORKEYA[i].addr + DRV_KEYA_HEARTBEAT_CAN_BASE, ret);
-		}
-		ret = DRV_KEYA_CAN_SUBSCRIBE(MOTORKEYA[i].addr + DRV_KEYA_DEV_CAN_SDO_ACK_BASE, CanRecvCallback);
-		if(ret != SUCCESS) {
-			u1_printf("subscribe 0x%x failed, %d", MOTORKEYA[i].addr + DRV_KEYA_DEV_CAN_SDO_ACK_BASE, ret);
-		}
-		MOTORKEYA[i].state = preCharge;
 	}
-	keya_init_flag = pdTRUE;
+	keya_init_flag = true;
 	return result;
 }
 
 void keya_start()
 {
 	keya_poweroff();
-	vTaskDelay((TickType_t)5000);
+	OSIF_TimeDelay(5000);
 	keya_poweron();
 }
 
 Result_t keya_send_speed(size_t i, Speed speed)
 {
-	can_message_t msg;
-	Result_t status;
-	status = CAN_GetTransferStatus(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX);
-	if(status != STATUS_SUCCESS){
-		return status;
-	}
-	keya_pdo_speed(&msg, MOTORKEYA[i].addr, speed);
-	status = CAN_SendBlocking(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX, &msg,KEYA_CAN_SEND_BLOCK_TIMEOUT);
-	if(status != STATUS_SUCCESS) {
-		u1_printf("drv keya send speed filed");
-	}
+	status_t status;
+
+	keya_pdo_speed(speed,  MOTORKEYA[i].addr, &can_msg_id, can_msg_data, &can_msg_data_info.data_length);
+	status = yeka_send_can();
 	return (status == STATUS_SUCCESS) ? SUCCESS : MOTOR_SET_SPEED_FAILED_CODE;
 }
 
 static void keya_update(size_t i)
 {
-	can_message_t msg;
 	status_t status;
+	KeYaState *instance;
 //	for(size_t i = 0; i < MOTOR_CNT; i++) {
 //		if(i % 2 == 0){
 //			keya_send_speed(i, -500);
@@ -132,63 +106,40 @@ static void keya_update(size_t i)
 //			keya_send_speed(i, 500);
 //		}
 //	}
-	if(MOTORKEYA[i].dev.enable == 0 || MOTORKEYA[i].dev.error != 0){
-		keya_net_node_start(&msg, MOTORKEYA[i].addr);
-		status = CAN_SendBlocking(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX, &msg,KEYA_CAN_SEND_BLOCK_TIMEOUT);
-		if(status != STATUS_SUCCESS) {
-			u1_printf("drv keya send open node filed . status 0x%x\r\n", status);
-		}
-//		vTaskDelay((TickType_t)200);
+	instance = &MOTORKEYA[i];
 
-		keya_disable(&msg, MOTORKEYA[i].addr);
-//		status = CAN_GetTransferStatus(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX);
-//		if(status != STATUS_SUCCESS) {
-//			u1_printf("drv keya send disable filed . status 0x%x\r\n");
-//		}
-//		while(CAN_GetTransferStatus(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX) != STATUS_SUCCESS){
-//			u1_printf("drv keya wait send complite. status 0x%x\r\n", status);
-//			vTaskDelay((TickType_t)20);
-//		}
-		status = CAN_SendBlocking(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX, &msg,KEYA_CAN_SEND_BLOCK_TIMEOUT);
-		if(status != STATUS_SUCCESS) {
-			u1_printf("drv keya send disable filed . status 0x%x\r\n", status);
-		}
+    if(instance->tick_overflow != 0) {
+    	instance->online = (instance->tick_cnt + KEYA_DEV_TIMEOUT_MS >= OSIF_GetMilliseconds() + KEYA_DEV_TIMEOUT_MS) ? (true) : (false);
+    } else {
+    	instance->online = (instance->tick_cnt >= OSIF_GetMilliseconds()) ? (true) : (false);
+    }
 
-		keya_enable(&msg, MOTORKEYA[i].addr);
-//		while(CAN_GetTransferStatus(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX) != STATUS_SUCCESS){
-//			vTaskDelay((TickType_t)20);
-//		}
-		status = CAN_SendBlocking(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX, &msg,KEYA_CAN_SEND_BLOCK_TIMEOUT);
-		if(status != STATUS_SUCCESS) {
-			u1_printf("drv keya send enable filed . status 0x%x\r\n", status);
-		}
+	if(instance->dev.enable == 0 || instance->dev.error != 0){
+		keya_net_node_start(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
+		yeka_send_can();
 
+		keya_disable(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
+		yeka_send_can();
 
-		keya_set_pdo_period(&msg, MOTORKEYA[i].addr);
-//		while(CAN_GetTransferStatus(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX) != STATUS_SUCCESS){
-//			vTaskDelay((TickType_t)20);
-//		}
-		status = CAN_SendBlocking(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX, &msg,KEYA_CAN_SEND_BLOCK_TIMEOUT);
-		if(status != STATUS_SUCCESS) {
-			u1_printf("drv keya send pdo period filed . status 0x%x\r\n", status);
-		}
-//		vTaskDelay((TickType_t)200);
+		keya_enable(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
+		yeka_send_can();
+
+		keya_set_pdo_period(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
+		yeka_send_can();
 	}
 }
 
-void keya_reset(size_t i)
+static inline void keya_reset(size_t i)
 {
-//	for(size_t i = 0; i < MOTOR_CNT; i++) {
-		keya_stop(i);
-		keya_start(i);
-//	}
+	keya_stop(i);
+	keya_start(i);
 }
 
 void keya_stop(size_t i)
 {
-	can_message_t msg;
-	keya_disable(&msg, MOTORKEYA[i].addr);
-	CAN_SendBlocking(&DRV_KEYA_CAN_INS, DRV_KEYA_CAN_SEND_MAILBOX, &msg,KEYA_CAN_SEND_BLOCK_TIMEOUT);
+
+	keya_disable(MOTORKEYA[i].addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
+	yeka_send_can();
 	MOTORKEYA[i].dev.enable = 0;
 	MOTORKEYA[i].dev.error = 0;
 }
@@ -212,32 +163,6 @@ void keya_get_state(KeYaGetArg req, uint32_t buf[], size_t len) {
 	}
 }
 
-// TODO: 修改为定时器，减小内存使用, 2023年8月16日
-void keya_task(void *pvParameters)
-{
-	assert(keya_init_flag == pdTRUE);
-	(void )pvParameters;
-	for(size_t i = 0; i < MOTOR_CNT; i++) {
-//		keya_reset(i);
-	}
-
-	while(1)
-	{
-		for(size_t i = 0; i < MOTOR_CNT; i++) {
-//			u1_printf("keya task update addr %d\r\n", i);
-			keya_update(i);
-		}
-
-		vTaskDelay((TickType_t)200);
-	}
-}
-void keya_timer_callback(TimerHandle_t xTimer)
-{
-	for(size_t i = 0; i < MOTOR_CNT; i++) {
-//		u1_printf("keya task update addr %d\r\n", i);
-		keya_update(i);
-	}
-}
 KeYaState *CanFindIns(uint16_t addr)
 {
 	KeYaState *ins;
@@ -250,13 +175,13 @@ KeYaState *CanFindIns(uint16_t addr)
 		u1_printf("unkown can msg");
 		return NULL;
 	}
-	if(xTimerReset(ins->timer, 10) != pdPASS) {
-		u1_printf("keya reset timer failed\n");
-//		return;
-	}
+//	if(xTimerReset(ins->timer, 10) != pdPASS) {
+//		u1_printf("keya reset timer failed\n");
+////		return;
+//	}
 	return ins;
 }
-void CanRecvCallback( can_message_t *msg )
+void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 {
 //	u1_printf("on motor keya can recv callback\n");
 //	u1_printf("cs: 0x%x id: %x len: %d data: [", msg->cs, msg->id, msg->length);
@@ -269,18 +194,18 @@ void CanRecvCallback( can_message_t *msg )
 	uint8_t *data = msg->data;
 
 	//查找变量
-	if(msg->id > DRV_KEYA_HEARTBEAT_CAN_BASE && msg->id < (DRV_KEYA_HEARTBEAT_CAN_BASE + MAX_CAN_NODE)) { // 心跳报文
-		ins = CanFindIns(msg->id - DRV_KEYA_HEARTBEAT_CAN_BASE);
+	if(msg->msgId > KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE + MAX_CAN_NODE)) { // 心跳报文
+		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE);
 		if(ins == NULL) {
-			u1_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->id, DRV_KEYA_HEARTBEAT_CAN_BASE);
+			u1_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->msgId, KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE);
 			return;
 		}
 		ins->online = 1;
 
-	} else if(msg->id > DRV_KEYA_DEV_CAN_BASE && msg->id < (DRV_KEYA_DEV_CAN_BASE + MAX_CAN_NODE)) { // 设备报文，包括错误码，使能标志，电压
-		ins = CanFindIns(msg->id - DRV_KEYA_DEV_CAN_BASE);
+	} else if(msg->msgId > KEYA_1T1_MOTOR_DEV_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_DEV_CAN_BASE + MAX_CAN_NODE)) { // 设备报文，包括错误码，使能标志，电压
+		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_DEV_CAN_BASE);
 		if(ins == NULL) {
-			u1_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->id, DRV_KEYA_DEV_CAN_BASE);
+			u1_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->msgId, KEYA_1T1_MOTOR_DEV_CAN_BASE);
 			return;
 		}
 		KeYaDev *dev = &ins->dev;
@@ -289,108 +214,111 @@ void CanRecvCallback( can_message_t *msg )
 		dev->vol = (data[5] << 8) | data[4];
 		dev->tem = data[6];
 
-	} else if(msg->id > DRV_KEYA_MOVE_CAN_BASE && msg->id < (DRV_KEYA_MOVE_CAN_BASE + MAX_CAN_NODE)) { // 运动报文，包括速度、电流、脉冲
-		ins = CanFindIns(msg->id - DRV_KEYA_MOVE_CAN_BASE);
+	} else if(msg->msgId > KEYA_1T1_MOTOR_MOVE_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_MOVE_CAN_BASE + MAX_CAN_NODE)) { // 运动报文，包括速度、电流、脉冲
+		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_MOVE_CAN_BASE);
 		if(ins == NULL) {
-			u1_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->id, DRV_KEYA_MOVE_CAN_BASE);
+			u1_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->msgId, KEYA_1T1_MOTOR_MOVE_CAN_BASE);
 			return;
 		}
 		KeYaMove *move = &ins->move;
 		move->speed = data[1] << 8 | data[0];
 		move->current = data[3] << 8 | data[2];
 		move->poi = data[7] << 24 | data[6] << 16 | data[5] << 8 | data[4];
-	} else if(msg->id > DRV_KEYA_DEV_CAN_SDO_ACK_BASE && msg->id < (DRV_KEYA_DEV_CAN_SDO_ACK_BASE + MAX_CAN_NODE)) { // sdo 应答
-		ins = CanFindIns(msg->id - DRV_KEYA_DEV_CAN_SDO_ACK_BASE);
+	} else if(msg->msgId > KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE && msg->msgId < (KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE + MAX_CAN_NODE)) { // sdo 应答
+		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE);
 		if(ins == NULL) {
-			u1_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->id, DRV_KEYA_DEV_CAN_SDO_ACK_BASE);
+			u1_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->msgId, KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE);
 			return;
 		}
 		if(msg->data[0] == 0x60) {
 //			u1_printf(" sdo ack SUCCESS,obj: 0x%x%x\r\n", msg->data[2], msg->data[1]);
 		} else if (msg->data[0] == 0x80) {
-			u1_printf(" sdo ack failed. cs: 0x%lx id: %lx len: %d data: [", msg->cs, msg->id, msg->length);
-			for(size_t i = 0; i < msg->length; i++) {
+			u1_printf(" sdo ack failed. cs: 0x%lx id: %lx len: %d data: [", msg->cs, msg->msgId, msg->dataLen);
+			for(size_t i = 0; i < msg->dataLen; i++) {
 				u1_printf("0x%x ",msg->data[i]);
 			}
 		} else {
-			u1_printf("unknown sdo ack result cs: 0x%lx id: %lx len: %d data: [", msg->cs, msg->id, msg->length);
-			for(size_t i = 0; i < msg->length; i++) {
+			u1_printf("unknown sdo ack result cs: 0x%lx id: %lx len: %d data: [", msg->cs, msg->msgId, msg->dataLen);
+			for(size_t i = 0; i < msg->dataLen; i++) {
 				u1_printf("0x%x ",msg->data[i]);
 			}
 		}
-	} else if(msg->id > DRV_KEYA_UNUSE_CAN_BASE && msg->id < (DRV_KEYA_UNUSE_CAN_BASE + MAX_CAN_NODE)) { // 不需要处理
+	} else if(msg->msgId > KEYA_1T1_MOTOR_UNUSE_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_UNUSE_CAN_BASE + MAX_CAN_NODE)) { // 不需要处理
 
 	} else {
-		u1_printf("unknown id. 0x%lx\r\n", msg->id);
+		u1_printf("unknown id. 0x%lx\r\n", msg->msgId);
 	}
+
+	ins->tick_overflow = (ins->tick_cnt > OSIF_GetMilliseconds() + KEYA_DEV_TIMEOUT_MS) ? (1) : (0);
+    ins->tick_cnt = OSIF_GetMilliseconds() + KEYA_DEV_TIMEOUT_MS;
 }
 
 
-void KeYaTimerCallback( TimerHandle_t xTimer )
-{
+//void KeYaTimerCallback( TimerHandle_t xTimer )
+//{
+//
+////	u1_printf("on dvr keya timer,\n");
+//
+////	void * id = pvTimerGetTimerID(xTimer);
+//	for(size_t i = 0; i < MOTOR_CNT; i++) {
+//		if(MOTORKEYA[i].timer == xTimer) {
+////			u1_printf("on dvr keya timer,%d \n", MOTORKEYA[i].addr);
+//			MOTORKEYA[i].online = 0;
+//		}
+//	}
+//}
 
-//	u1_printf("on dvr keya timer,\n");
+void keya_set_pdo_period(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len)
+{
+	assert(yeka_check_can_arg(id, data, data_len) != 0);
+	*id = dev_id + 0x600;
+	*data_len = 8;
+	data[0] = 0x2B;
+	data[1] = 0x00;
+	data[2] = 0x18;
+	data[3] = 0x05;
+	data[4] = 0x28;
+	data[5] = 0x00;
+	data[6] = 0x00;
+	data[7] = 0x00;
 
-//	void * id = pvTimerGetTimerID(xTimer);
-	for(size_t i = 0; i < MOTOR_CNT; i++) {
-		if(MOTORKEYA[i].timer == xTimer) {
-//			u1_printf("on dvr keya timer,%d \n", MOTORKEYA[i].addr);
-			MOTORKEYA[i].online = 0;
-		}
-	}
 }
-
-void keya_set_pdo_period(can_message_t *msg, CanId addr)
+void keya_net_node_start(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len)
 {
-	msg->cs = 0;
-	msg->id = addr + 0x600;
-	msg->data[0] = 0x2B;
-	msg->data[1] = 0x00;
-	msg->data[2] = 0x18;
-	msg->data[3] = 0x05;
-	msg->data[4] = 0x28;
-	msg->data[5] = 0x00;
-	msg->data[6] = 0x00;
-	msg->data[7] = 0x00;
-	msg->length = 8;
+	*data_len = 2;
+	*id = 0x00;
+	data[0] = 0x01;
+	data[1] = dev_id;
 }
-void keya_net_node_start(can_message_t *msg, CanId addr)
+void keya_enable(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len)
 {
-	msg->cs = 0;
-	msg->id = 0x00;
-	msg->data[0] = 0x01;
-	msg->data[1] = addr;
-	msg->length = 2;
+	assert(yeka_check_can_arg(id, data, data_len) != 0);
+	*id = dev_id + 0x200;
+	*data_len = 8;
+	data[0] = 0x01;
+	data[1] = 0x20;
+	data[2] = 0x0D;
+	data[3] = 0x03;
+	data[4] = 0x00;
+	data[5] = 0x00;
+	data[6] = 0x00;
+	data[7] = 0x00;
 }
-void keya_enable(can_message_t *msg, CanId addr)
+void keya_disable(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len)
 {
-	msg->cs = 0;
-	msg->id = addr + 0x200;
-	msg->data[0] = 0x01;
-	msg->data[1] = 0x20;
-	msg->data[2] = 0x0D;
-	msg->data[3] = 0x03;
-	msg->data[4] = 0x00;
-	msg->data[5] = 0x00;
-	msg->data[6] = 0x00;
-	msg->data[7] = 0x00;
-	msg->length = 8;
+	assert(yeka_check_can_arg(id, data, data_len) != 0);
+	*id = dev_id + 0x200;
+	*data_len = 8;
+	data[0] = 0x01;
+	data[1] = 0x20;
+	data[2] = 0x0C;
+	data[3] = 0x03;
+	data[4] = 0x00;
+	data[5] = 0x00;
+	data[6] = 0x00;
+	data[7] = 0x00;
 }
-void keya_disable(can_message_t *msg, CanId addr)
-{
-	msg->cs = 0;
-	msg->id = addr + 0x200;
-	msg->data[0] = 0x01;
-	msg->data[1] = 0x20;
-	msg->data[2] = 0x0C;
-	msg->data[3] = 0x03;
-	msg->data[4] = 0x00;
-	msg->data[5] = 0x00;
-	msg->data[6] = 0x00;
-	msg->data[7] = 0x00;
-	msg->length = 8;
-}
-void keya_pdo_speed(can_message_t *msg, CanId addr, Speed s)
+void keya_pdo_speed(Speed s, uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len)
 {
 
 	if(!((uint32_t)abs(s) <= MOTOR_MAX_SPEED)) {
@@ -401,16 +329,16 @@ void keya_pdo_speed(can_message_t *msg, CanId addr, Speed s)
 //	assert((uint32_t)abs(s) <= MOTOR_MAX_SPEED);
 	Speed target = (int)round((float)s / MOTOR_MAX_SPEED * 10000); // TODO: 速度归一化
 //	Speed target = s;
-	msg->cs = 0;
-	msg->id = addr + 0x200;
-	msg->data[0] = 0x01;
-	msg->data[1] = 0x20;
-	msg->data[2] = 0x0D;
-	msg->data[3] = 0x03;
-	msg->data[4] = target >> 0 & 0xff;
-	msg->data[5] = target >> 8 & 0xff;
-	msg->data[6] = target >> 16  & 0xff;
-	msg->data[7] = target >> 24 & 0xff;
-	msg->length = 8;
+	assert(yeka_check_can_arg(id, data, data_len) != 0);
+	*id = dev_id + 0x200;
+	*data_len = 8;
+	data[0] = 0x01;
+	data[1] = 0x20;
+	data[2] = 0x0D;
+	data[3] = 0x03;
+	data[4] = target >> 0 & 0xff;
+	data[5] = target >> 8 & 0xff;
+	data[6] = target >> 16  & 0xff;
+	data[7] = target >> 24 & 0xff;
 }
 

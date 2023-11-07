@@ -205,6 +205,7 @@ typedef struct {
 	uint8_t online;
 	uint8_t init_flag;
 	uint32_t tick_cnt;
+	uint32_t tick_overflow;
 }green_tran_stat_t;
 
 typedef struct {

@@ -26,32 +26,38 @@ uint8_t SendExampleLength = 5;
 
 uint8_t SendData[REMOTER_MSG_SEND_MAX_LEN];
 uint8_t RecvData[REMOTER_MSG_RECV_MAX_LEN];
-RemoterControl remoter_control;
-RemoterState remoter_state;
 
-bool CAN_REMOTER_ONLINE = false;
 const uint32_t CAN_REMOTER_TIMEOUT_MS = 500;
-volatile uint32_t CAN_REMOTER_TICK_CNT;
 
+typedef struct {
+	Dev_Online online;
+	RemoterControl control;
+	RemoterState state;
+}CAN_Remoter_Eworld;
 
+CAN_Remoter_Eworld CAN_REMOTER_EWORLD;
 
 //'0x81', '0xdf', '0xe0', '0x7f', '0x7f', '0x0'
-// TODO: 调用回调函数存在延时大致2S，遥控接收没有明显延时
 void can_remoter_callback(flexcan_msgbuff_t *msg)
 {
-	CAN_REMOTER_TICK_CNT = OSIF_GetMilliseconds() + CAN_REMOTER_TIMEOUT_MS;
-	memcpy(remoter_state.data, msg->data, REMOTER_MSG_RECV_MAX_LEN);
+	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
+	dev_online_update(ins->online, CAN_REMOTER_TIMEOUT_MS);
+	memcpy(ins->state.data, msg->data, REMOTER_MSG_RECV_MAX_LEN);
 }
 
 Result_t can_remoter_init()
 {
-	CAN_REMOTER_TICK_CNT = OSIF_GetMilliseconds() + CAN_REMOTER_TIMEOUT_MS;
+	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
+
+	dev_online_update(ins->online, CAN_REMOTER_TIMEOUT_MS);
+
 	return SUCCESS;
 }
 
 void can_remoter_update()
 {
 	static uint8_t data[REMOTER_MSG_SEND_MAX_LEN] = {0x01, 0x00, 0x00, 0x00, 0x00};
+	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
 
 	flexcan_data_info_t CAN_REMOTER_MB_INFO =
 	{
@@ -62,11 +68,11 @@ void can_remoter_update()
     /* Configure TX message buffer with index TX_MSG_ID and TX_MAILBOX*/
     FLEXCAN_DRV_ConfigTxMb(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID);
 
-    /* Execute send non-blocking */
+    /* Execute send blocking */
 //    FLEXCAN_DRV_Send(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID, data);
     FLEXCAN_DRV_SendBlocking(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID, data, REMOTER_CAN_SEND_BLOCK_TIMEOUT);
 
-    CAN_REMOTER_ONLINE = (CAN_REMOTER_TICK_CNT >= OSIF_GetMilliseconds()) ? (true) : (false);
+    dev_online_check(ins->online, CAN_REMOTER_TIMEOUT_MS);
 }
 
 

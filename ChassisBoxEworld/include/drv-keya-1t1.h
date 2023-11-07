@@ -9,8 +9,9 @@
 #define DRV_KEYA_1T1_H_
 
 #define MOTOR_CNT 8U
-#define MOTOR_TIMEOUT 200U
+#define MOTOR_DEV_TIMEOUT 200U
 #define MOTOR_MAX_SPEED 1500U
+#define MAX_CAN_NODE (10)
 
 #define MOTOR_TIMER_PERIOD_MS ( 200 / portTICK_PERIOD_MS )
 
@@ -22,9 +23,9 @@
 #define keya_poweron() \
 do {\
 	precharge_driver();\
-	vTaskDelay((TickType_t)5000);\
+	OSIF_TimeDelay(5000);\
 	charge_driver();\
-	vTaskDelay((TickType_t)3000);\
+	OSIF_TimeDelay(3000);\
 	unprecharge_driver();\
 } while(0)
 
@@ -34,20 +35,15 @@ do {\
 	uncharge_driver();\
 }while(0)
 
-#define DRV_KEYA_CAN_INS 			can1_ins
-#define DRV_KEYA_CAN_SUBSCRIBE 		can1_frame_subscribe
-#define DRV_KEYA_CAN_SEND_MAILBOX	TX_MAILBOX_CAN1
+//#define KEYA_1T1_MOTOR_CAN_INS 			can1_ins
+//#define KEYA_1T1_MOTOR_CAN_SUBSCRIBE 		can1_frame_subscribe
+//#define KEYA_1T1_MOTOR_CAN_SEND_MAILBOX	TX_MAILBOX_CAN1
+//#define KEYA_1T1_MOTOR_CAN_TIMEOUT 		1U
 
-#define DRV_KEYA_CAN_TIMEOUT 		1U
-#define DRV_KEYA_MOVE_CAN_BASE 		0x180
-#define DRV_KEYA_ENABLE_CAN_BASE	0x200
-#define DRV_KEYA_UNUSE_CAN_BASE 		0x280
 
-#define DRV_KEYA_DEV_CAN_BASE 		0x380
 
-#define DRV_KEYA_DEV_CAN_SDO_ACK_BASE 		0x580
-#define DRV_KEYA_PDOPERIOD_BASE 	0x600
-#define DRV_KEYA_HEARTBEAT_CAN_BASE 0x700
+#define KEYA_1T1_MOTOR_PDOPERIOD_BASE 	0x600
+#define KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE 0x700
 
 typedef enum {
 	Installing = 0,
@@ -92,19 +88,21 @@ typedef struct {
 //	uint64_t heartbeat;
 	KeYaDevState state;
 	uint8_t online;
+	uint32_t tick_cnt;
+	uint8_t tick_overflow;
 
-	TimerHandle_t timer;
-	uint8_t timer_id;
+//	TimerHandle_t timer;
+//	uint8_t timer_id;
 	uint8_t addr;
 }KeYaState;
 
 extern KeYaState MOTORKEYA[];
-extern TimerHandle_t keyaTimer;
+//extern TimerHandle_t keyaTimer;
 
 Result_t keya_init();
 void keya_get_state(KeYaGetArg req, uint32_t buf[], size_t len);
 Result_t keya_send_speed(size_t i, Speed speed);
-void keya_task(void *pvParameters);
-void keya_timer_callback(TimerHandle_t xTimer);
+//void keya_task(void *pvParameters);
+//void keya_timer_callback(TimerHandle_t xTimer);
 
 #endif /* DRV_KEYA_1T1_H_ */

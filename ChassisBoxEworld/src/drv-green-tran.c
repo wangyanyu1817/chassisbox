@@ -142,6 +142,7 @@ void green_tran_callback(flexcan_msgbuff_t *msg)
     if(msg == NULL || instance == NULL) {
         return ;
     }
+    instance->state.tick_overflow = (instance->state.tick_cnt > OSIF_GetMilliseconds() + GREEN_TRAN_TIMEOUT_MS) ? (1) : (0);
     instance->state.tick_cnt = OSIF_GetMilliseconds() + GREEN_TRAN_TIMEOUT_MS;
 
     instance->state.online = GREEN_TRAN_STAT_ONLINE_ENABLE;
@@ -267,7 +268,12 @@ void green_tran_update_once(green_tran_t *instance)
     if(instance == NULL) {
         return ;
     }
-    instance->state.online = (instance->state.tick_cnt >= OSIF_GetMilliseconds()) ? (true) : (false);
+    if(instance->state.tick_overflow != 0) {
+    	instance->state.online = (instance->state.tick_cnt + GREEN_TRAN_TIMEOUT_MS >= OSIF_GetMilliseconds() + GREEN_TRAN_TIMEOUT_MS) ? (true) : (false);
+    } else {
+    	instance->state.online = (instance->state.tick_cnt >= OSIF_GetMilliseconds()) ? (true) : (false);
+    }
+
     if(instance->state.init_flag == 0) {
         u1_printf("init green tran motor addr = %d ", instance->config.addr);
         result = green_tran_init(instance);

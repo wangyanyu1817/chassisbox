@@ -23,4 +23,16 @@ int delay_init(void);
 #endif
 //uint8_t get_timer_unique_id();
 
+//device online update and check interface function, base osif_baremetal
+
+typedef struct {
+	uint8_t online;
+	uint32_t tick_cnt;
+	uint8_t tick_overflow;
+}Dev_Online;
+
+void dev_online_update(Dev_Online *ins, uint32_t timeout);
+// check online, device is online return true otherwise return false.
+uint8_t dev_online_check(Dev_Online *ins, uint32_t timeout);
+
 #endif /* UTIL_H_ */

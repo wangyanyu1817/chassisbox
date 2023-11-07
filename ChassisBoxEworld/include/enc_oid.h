@@ -8,27 +8,26 @@
 #ifndef ENC_OID_H_
 #define ENC_OID_H_
 
-#include "FreeRTOS.h"
-#include "timers.h"
+
 #define ENC_CNT 4UL
 #define ENC_OID_DEV_TIMEOUT 200U
 #define ENC_OID_CAN_TIMEOUT 100U
 
+#define ENC_OID_CAN_CLEAR_FRMAE_LENGTH (4)
+
 #define REDUCTION_RATIO (98. / 15.)  // ¼õËÙ±È
 
-#define ENC_OID_CAN_INS can0_ins
-#define ENC_OID_CAN_SUBSCRIBE can0_frame_subscribe
-#define ENC_OID_DEGREE_CAN_BASE 0x20
-#define ENC_OID_CAN_SEND_MAILBOX	TX_MAILBOX_CAN0
+//#define ENC_OID_CAN_INS can0_ins
+//#define ENC_OID_CAN_SUBSCRIBE can0_frame_subscribe
+//#define ENC_OID_DEGREE_CAN_BASE 0x20
+//#define ENC_OID_CAN_SEND_MAILBOX	TX_MAILBOX_CAN0
 
 typedef struct {
 	float degree;
 	uint8_t addr;
 	uint8_t online;
-	TimerHandle_t timer;
-	uint8_t timer_id;
-	size_t can_callback_cnt;
-//	QueueHandle_t QUEUE;
+	uint32_t tick_cnt;
+	uint8_t tick_overflow;
 }EncOID;
 
 extern EncOID ENCOID[];

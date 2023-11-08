@@ -5,6 +5,7 @@
  *      Author: wangyanyu
  */
 
+#include <enc-oid.h>
 #include "sdk_project_config.h"
 #include "math.h"
 #include "assert.h"
@@ -13,7 +14,6 @@
 #include "can-mailbox.h"
 #include "uart.h"
 
-#include "enc_oid.h"
 
 
 const uint32_t ENC_OID_TIMEOUT_MS = ENC_OID_DEV_TIMEOUT; // online time in ms

@@ -41,9 +41,10 @@ int main(void)
 #include "adc-ad7190.h"
 #include "analog-output-pwm.h"
 #include "quad-inc-encoder.h"
-#include "enc_oid.h"
+#include <enc-oid.h>
+#include "state-machine.h"
 
-#include "can_remoter.h"
+#include "can-remoter.h"
 #include "drv-green-tran.h"
 
 #include "pin-ctrl.h"
@@ -161,6 +162,8 @@ int main(void)
 	adc_ad7190_init();
 
 	quad_encoder_init();
+
+	state_machine_init();
 
 	while(1) {
 		timer_run();

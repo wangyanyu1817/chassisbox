@@ -1,7 +1,3 @@
-/*
- * S32K144开发板
- * 感谢原子哥的延时函数
-*/
 
 #include <clock.h>
 #include <stdbool.h>

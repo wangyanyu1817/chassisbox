@@ -7,6 +7,7 @@
 
 #include <stdint.h>
 #include <assert.h>
+#include <can-remoter.h>
 #include <string.h>
 #include <math.h>
 
@@ -15,7 +16,6 @@
 #include "util.h"
 //#include "canbus.h"
 
-#include "can_remoter.h"
 #include "uart.h"
 #include "can-mailbox.h"
 

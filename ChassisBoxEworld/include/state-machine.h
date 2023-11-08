@@ -25,7 +25,6 @@ typedef enum {
 	dev_fault, // device report fault code
 	emergency, // emergency input, such as button or remoter signal
 	reset,
-//	wakeup, // wakeup from sleep
 }EventID;
 
 typedef void (*Action)(void *arg);
@@ -45,5 +44,9 @@ typedef struct {
 }StateMachine;
 
 #define STATE_MACHINE_TRANS_CNT (5U)
+
+void state_machine_init();
+State state_machine_get_state();
+void state_machine_update(const EventID evt);
 
 #endif /* INCLUDE_STATE_MACHINE_H_ */

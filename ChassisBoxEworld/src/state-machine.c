@@ -5,10 +5,11 @@
  *      Author: wangyanyu
  */
 
+#include <state-machine.h>
 #include "sdk_project_config.h"
-#include "state_machine.h"
 #include "uart.h"
 
+#if 1
 static void test_dev_online(void *arg);
 static void test_dev_offline(void *arg);
 static void test_motor_charge(void *arg);
@@ -16,9 +17,10 @@ static void test_speed_up(void *arg);
 static void test_dev_fault(void *arg);
 static void test_emergency(void *arg);
 static void test_reset(void *arg);
+#endif
 
 static StateMachine STATTE_MACHINE;
-static const StateTransForm STATE_MACHINE_TARNS_FROM[STATE_MACHINE_TRANS_CNT] = {
+const static StateTransForm STATE_MACHINE_TARNS_FROM[STATE_MACHINE_TRANS_CNT] = {
 		{start, dev_online, establish, test_dev_online, NULL},
 		{establish, motor_charge, halt, test_motor_charge, NULL},
 		{halt, speed_up, operate, test_speed_up, NULL},
@@ -37,7 +39,7 @@ static StateTransForm* state_machine_find_trans(StateMachine* sm,  const EventID
   return NULL;
 }
 
-void state_machine_init(StateMachine* sm,  const StateTransForm from[], uint8_t from_cnt)
+static void state_machine_struct_init(StateMachine* sm,  const StateTransForm from[], uint8_t from_cnt)
 {
 	assert(sm != NULL);
 	assert(from != NULL);
@@ -46,7 +48,8 @@ void state_machine_init(StateMachine* sm,  const StateTransForm from[], uint8_t 
 	sm->trans_cnt = STATE_MACHINE_TRANS_CNT;
 	sm->state = start;
 }
-void state_machine_update(StateMachine* sm,  const EventID evt)
+
+static void state_machine_struct_update(StateMachine* sm,  const EventID evt)
 {
 	StateTransForm *trans;
 	Action action;
@@ -64,6 +67,20 @@ void state_machine_update(StateMachine* sm,  const EventID evt)
 	action(arg);
 }
 
+void state_machine_init()
+{
+	state_machine_struct_init(&STATTE_MACHINE, STATE_MACHINE_TARNS_FROM, STATE_MACHINE_TRANS_CNT);
+}
+
+void state_machine_update(const EventID evt)
+{
+	state_machine_struct_update(&STATTE_MACHINE, evt);
+}
+
+State state_machine_get_state()
+{
+	return STATTE_MACHINE.state;
+}
 
 #if 1
 static void test_dev_online(void *arg)

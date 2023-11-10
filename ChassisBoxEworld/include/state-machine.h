@@ -15,16 +15,20 @@ typedef enum {
 	operate,
 	halt,
 	fault,
+	emergency, // emergency input, such as button or remoter signal
 }State;
 
 typedef enum {
-	dev_online = 1,
+	self_check = 1,
+	dev_online,
 	motor_charge,
 	speed_up,
+	remoter_offline,
 	dev_offline, // device communication time out
 	dev_fault, // device report fault code
-	emergency, // emergency input, such as button or remoter signal
 	reset,
+	estop_enable,
+	estop_disable,
 }EventID;
 
 typedef void (*Action)(void *arg);

@@ -34,11 +34,7 @@ void can0_event_callback (uint8_t instance, flexcan_event_type_t eventType, uint
 				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[0]); //接收报文并重新注册回调函数
 				GREEN_TRAN_CAN_RX_CALLBACK(&CAN_MSG[0]);
 			}
-			else if (CAN_REMOTER_CAN_RX_MAILBOX == buffIdx) {
-				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[1]); //接收报文并重新注册回调函数
-				CAN_REMOTER_CAN_RX_CALLBACK(&CAN_MSG[1]);
-			}
-			else if (ENC_OID_CAN_RX_MAILBOX == buffIdx) {
+			else  if (ENC_OID_CAN_RX_MAILBOX == buffIdx) {
 				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[2]); //接收报文并重新注册回调函数
 				ENC_OID_CAN_RX_CALLBACK(&CAN_MSG[2]);
 			}
@@ -126,17 +122,6 @@ void can0_init()
     DEV_ASSERT(status == STATUS_SUCCESS);
     status = FLEXCAN_DRV_Receive(CAN_INS, GREEN_TRAN_CAN_RX_MAILBOX, &CAN_MSG[0]);
     DEV_ASSERT(status == STATUS_SUCCESS);
-
-//  remoter CAN init
-	datainfo = &CAN_RECV_MB_CONFIG[1];
-	datainfo->data_length = CAN_REMOTER_CAN_RX_LENGTH;
-	datainfo->msg_id_type = CAN_REMOTER_CAN_RX_TYPE;
-	status = FLEXCAN_DRV_ConfigRxMb(CAN_INS, CAN_REMOTER_CAN_RX_MAILBOX, datainfo, 0x02); // 对端can id
-	DEV_ASSERT(status == STATUS_SUCCESS);
-//	status = FLEXCAN_DRV_SetRxIndividualMask(CAN_INS, CAN_REMOTER_CAN_RX_TYPE, CAN_REMOTER_CAN_RX_MAILBOX, CAN_REMOTER_CAN_RX_MASK);
-//	DEV_ASSERT(status == STATUS_SUCCESS);
-	status = FLEXCAN_DRV_Receive(CAN_INS, CAN_REMOTER_CAN_RX_MAILBOX, &CAN_MSG[1]);
-	DEV_ASSERT(status == STATUS_SUCCESS);
 
 //  oid encoder CAN init
 	datainfo = &CAN_RECV_MB_CONFIG[2];

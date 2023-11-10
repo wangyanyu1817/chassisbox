@@ -12,6 +12,7 @@
 #include "sdk_project_config.h"
 #include "errcode.h"
 #include "util.h"
+#include "state-machine.h"
 #include "drv-keya-1t1.h"
 #include "uart.h"
 #include "can-mailbox.h"
@@ -65,13 +66,13 @@ static inline status_t yeka_send_can()
     return status;
 }
 
-Result_t keya_init()
+int keya_init()
 {
 	Result_t result = SUCCESS;
 
 	for(size_t i = 0; i < MOTOR_CNT; i++) {
 		MOTORKEYA[i].addr = i + 1; // TODO: 改地址
-		MOTORKEYA[i].online = 0;
+//		MOTORKEYA[i].online = 0;
 		MOTORKEYA[i].state = Installing;
 
 	}
@@ -86,13 +87,27 @@ void keya_start()
 	keya_poweron();
 }
 
-Result_t keya_send_speed(size_t i, Speed speed)
+int keya_send_speed_once(size_t i, Speed speed)
 {
 	status_t status;
 
 	keya_pdo_speed(speed,  MOTORKEYA[i].addr, &can_msg_id, can_msg_data, &can_msg_data_info.data_length);
 	status = yeka_send_can();
 	return (status == STATUS_SUCCESS) ? SUCCESS : MOTOR_SET_SPEED_FAILED_CODE;
+}
+void keya_send_speed(uint32_t speed[], uint8_t cnt)
+{
+	assert(cnt >= MOTOR_CNT);
+	for(int i = 0; i < cnt; i++) {
+		keya_send_speed_once(i, speed[i]);
+	}
+}
+void keya_get_speed(float speed[], uint8_t cnt)
+{
+	assert(cnt > MOTOR_CNT);
+	for(size_t i = 0; i < MOTOR_CNT; i++) {
+		speed[i] = MOTORKEYA[i].move.speed;
+	}
 }
 
 static void keya_update(size_t i)
@@ -106,26 +121,27 @@ static void keya_update(size_t i)
 //			keya_send_speed(i, 500);
 //		}
 //	}
-	instance = &MOTORKEYA[i];
+	for(int i = 0; i < MOTOR_CNT; i++) {
+		instance = &MOTORKEYA[i];
+		if(false == dev_online_check(&instance->online, KEYA_DEV_TIMEOUT_MS)) {
+			state_machine_update(dev_offline);
+		}
 
-    if(instance->tick_overflow != 0) {
-    	instance->online = (instance->tick_cnt + KEYA_DEV_TIMEOUT_MS >= OSIF_GetMilliseconds() + KEYA_DEV_TIMEOUT_MS) ? (true) : (false);
-    } else {
-    	instance->online = (instance->tick_cnt >= OSIF_GetMilliseconds()) ? (true) : (false);
-    }
+		if(instance->dev.enable == 0 || instance->dev.error != 0){
+			keya_net_node_start(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
+			yeka_send_can();
 
-	if(instance->dev.enable == 0 || instance->dev.error != 0){
-		keya_net_node_start(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
-		yeka_send_can();
+			keya_disable(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
+			yeka_send_can();
 
-		keya_disable(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
-		yeka_send_can();
+			keya_enable(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
+			yeka_send_can();
 
-		keya_enable(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
-		yeka_send_can();
+			keya_set_pdo_period(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
+			yeka_send_can();
 
-		keya_set_pdo_period(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
-		yeka_send_can();
+			state_machine_update(dev_fault);
+		}
 	}
 }
 
@@ -151,7 +167,7 @@ void keya_get_state(KeYaGetArg req, uint32_t buf[], size_t len) {
 
 	for(size_t i = 0; i < MOTOR_CNT; i++) {
 		switch(req){
-			case Online: buf[i] = MOTORKEYA[i].online; break;
+			case Online: buf[i] = dev_online_check(&MOTORKEYA[i].online, MOTOR_DEV_TIMEOUT); break;
 			case ArgEnable: buf[i] = MOTORKEYA[i].dev.enable; break;
 			case Error: buf[i] = MOTORKEYA[i].dev.error; break;
 			case Vol: buf[i] = MOTORKEYA[i].dev.vol; break;
@@ -200,7 +216,6 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 			u1_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->msgId, KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE);
 			return;
 		}
-		ins->online = 1;
 
 	} else if(msg->msgId > KEYA_1T1_MOTOR_DEV_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_DEV_CAN_BASE + MAX_CAN_NODE)) { // 设备报文，包括错误码，使能标志，电压
 		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_DEV_CAN_BASE);
@@ -248,9 +263,7 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 	} else {
 		u1_printf("unknown id. 0x%lx\r\n", msg->msgId);
 	}
-
-	ins->tick_overflow = (ins->tick_cnt > OSIF_GetMilliseconds() + KEYA_DEV_TIMEOUT_MS) ? (1) : (0);
-    ins->tick_cnt = OSIF_GetMilliseconds() + KEYA_DEV_TIMEOUT_MS;
+	dev_online_update(&ins->online, KEYA_DEV_TIMEOUT_MS);
 }
 
 

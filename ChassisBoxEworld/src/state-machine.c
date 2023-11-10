@@ -4,10 +4,12 @@
  *  Created on: 2023Äê11ÔÂ7ÈÕ
  *      Author: wangyanyu
  */
-
-#include <state-machine.h>
+#include <assert.h>
+#include <stdint.h>
 #include "sdk_project_config.h"
+#include "can-remoter.h"
 #include "uart.h"
+#include <state-machine.h>
 
 #if 1
 static void test_dev_online(void *arg);
@@ -21,11 +23,13 @@ static void test_reset(void *arg);
 
 static StateMachine STATTE_MACHINE;
 const static StateTransForm STATE_MACHINE_TARNS_FROM[STATE_MACHINE_TRANS_CNT] = {
-		{start, dev_online, establish, test_dev_online, NULL},
-		{establish, motor_charge, halt, test_motor_charge, NULL},
-		{halt, speed_up, operate, test_speed_up, NULL},
-		{operate, emergency, halt, test_emergency, NULL},
-		{operate, dev_fault, fault, test_dev_fault, NULL},
+		{start, self_check, establish, can_remoter_send_state, NULL},
+		{establish, dev_online, halt, can_remoter_send_state, NULL},
+		{halt, motor_charge, operate, can_remoter_send_state, NULL},
+		{operate, dev_fault, fault, can_remoter_send_state, NULL},
+		{operate, remoter_offline, halt, can_remoter_send_state, NULL},
+		{fault, reset, halt, can_remoter_send_state, NULL},
+		{operate, estop_enable, emergency, can_remoter_send_state, NULL},
 };
 
 static StateTransForm* state_machine_find_trans(StateMachine* sm,  const EventID evt)
@@ -71,7 +75,12 @@ void state_machine_init()
 {
 	state_machine_struct_init(&STATTE_MACHINE, STATE_MACHINE_TARNS_FROM, STATE_MACHINE_TRANS_CNT);
 }
+void state_machine_device_monitor()
+{
+	if(state_machine_get_state() != start) {
 
+	}
+}
 void state_machine_update(const EventID evt)
 {
 	state_machine_struct_update(&STATTE_MACHINE, evt);

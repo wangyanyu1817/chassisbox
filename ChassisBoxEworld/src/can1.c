@@ -35,6 +35,12 @@ void can1_event_callback (uint8_t instance, flexcan_event_type_t eventType, uint
 //				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[1]); //接收报文并重新注册回调函数
 //				CAN_REMOTER_CAN_RX_CALLBACK(&CAN_MSG[1]);
 //			}
+			if (CAN_REMOTER_CAN_RX_MAILBOX == buffIdx) {
+				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[1]); //接收报文并重新注册回调函数
+				CAN_REMOTER_CAN_RX_CALLBACK(&CAN_MSG[1]);
+			} else {
+
+			}
 
 			break;
 		case FLEXCAN_EVENT_TX_COMPLETE: //发送完成事件
@@ -106,28 +112,16 @@ void can1_init()
 
     FLEXCAN_DRV_SetRxMaskType(CAN_INS, FLEXCAN_RX_MASK_INDIVIDUAL);
 
-////  green tran motor CAN init
-//    datainfo = &CAN_RECV_MB_CONFIG[1];
-//    datainfo->data_length = GREEN_TRAN_CAN_RX_LENGTH;
-//    datainfo->msg_id_type = GREEN_TRAN_CAN_RX_TYPE;
-//    status = FLEXCAN_DRV_ConfigRxMb(CAN_INS, GREEN_TRAN_CAN_RX_MAILBOX, datainfo, Rx_Filter);
-//    DEV_ASSERT(status == STATUS_SUCCESS);
-//    status = FLEXCAN_DRV_SetRxIndividualMask(CAN_INS, GREEN_TRAN_CAN_RX_TYPE, GREEN_TRAN_CAN_RX_MAILBOX, GREEN_TRAN_CAN_RX_MASK);
-//    DEV_ASSERT(status == STATUS_SUCCESS);
-//    status = FLEXCAN_DRV_Receive(CAN_INS, GREEN_TRAN_CAN_RX_MAILBOX, &CAN_MSG[0]);
-//    DEV_ASSERT(status == STATUS_SUCCESS);
-//
-////  remoter CAN init
-//	datainfo = &CAN_RECV_MB_CONFIG[1];
-//	datainfo->data_length = CAN_REMOTER_CAN_RX_LENGTH;
-//	datainfo->msg_id_type = CAN_REMOTER_CAN_RX_TYPE;
-//	status = FLEXCAN_DRV_ConfigRxMb(CAN_INS, CAN_REMOTER_CAN_RX_MAILBOX, datainfo, 0x02); // 对端can id
+//  remoter CAN init
+	datainfo = &CAN_RECV_MB_CONFIG[1];
+	datainfo->data_length = CAN_REMOTER_CAN_RX_LENGTH;
+	datainfo->msg_id_type = CAN_REMOTER_CAN_RX_TYPE;
+	status = FLEXCAN_DRV_ConfigRxMb(CAN_INS, CAN_REMOTER_CAN_RX_MAILBOX, datainfo, 0x02); // 对端can id
+	DEV_ASSERT(status == STATUS_SUCCESS);
+//	status = FLEXCAN_DRV_SetRxIndividualMask(CAN_INS, CAN_REMOTER_CAN_RX_TYPE, CAN_REMOTER_CAN_RX_MAILBOX, CAN_REMOTER_CAN_RX_MASK);
 //	DEV_ASSERT(status == STATUS_SUCCESS);
-////	status = FLEXCAN_DRV_SetRxIndividualMask(CAN_INS, CAN_REMOTER_CAN_RX_TYPE, CAN_REMOTER_CAN_RX_MAILBOX, CAN_REMOTER_CAN_RX_MASK);
-////	DEV_ASSERT(status == STATUS_SUCCESS);
-//	status = FLEXCAN_DRV_Receive(CAN_INS, CAN_REMOTER_CAN_RX_MAILBOX, &CAN_MSG[1]);
-//	DEV_ASSERT(status == STATUS_SUCCESS);
-
+	status = FLEXCAN_DRV_Receive(CAN_INS, CAN_REMOTER_CAN_RX_MAILBOX, &CAN_MSG[1]);
+	DEV_ASSERT(status == STATUS_SUCCESS);
 }
 
 

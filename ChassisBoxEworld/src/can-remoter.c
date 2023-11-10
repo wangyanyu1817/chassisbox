@@ -7,14 +7,14 @@
 
 #include <stdint.h>
 #include <assert.h>
-#include <can-remoter.h>
 #include <string.h>
 #include <math.h>
 
 #include "sdk_project_config.h"
 #include "errcode.h"
 #include "util.h"
-//#include "canbus.h"
+#include <can-remoter.h>
+#include "state-machine.h"
 
 #include "uart.h"
 #include "can-mailbox.h"
@@ -41,17 +41,51 @@ CAN_Remoter_Eworld CAN_REMOTER_EWORLD;
 void can_remoter_callback(flexcan_msgbuff_t *msg)
 {
 	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
-	dev_online_update(ins->online, CAN_REMOTER_TIMEOUT_MS);
+	dev_online_update(&ins->online, CAN_REMOTER_TIMEOUT_MS);
 	memcpy(ins->state.data, msg->data, REMOTER_MSG_RECV_MAX_LEN);
+	if(ins->state.bit.button.bit.estop == true) {
+		if(state_machine_get_state() == operate) {
+			state_machine_update(estop_enable);
+		}
+	} else {
+		if(state_machine_get_state() == emergency) {
+			state_machine_update(estop_disable);
+		}
+	}
 }
 
-Result_t can_remoter_init()
+int can_remoter_init()
 {
 	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
 
-	dev_online_update(ins->online, CAN_REMOTER_TIMEOUT_MS);
+	dev_online_update(&ins->online, CAN_REMOTER_TIMEOUT_MS);
 
 	return SUCCESS;
+}
+
+int can_remoter_send_state()
+{
+	State state;
+	static uint8_t data[REMOTER_MSG_SEND_MAX_LEN] = {0x01, 0x00, 0x00, 0x00, 0x00};
+	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
+
+	flexcan_data_info_t CAN_REMOTER_MB_INFO =
+	{
+	        .data_length = REMOTER_MSG_SEND_MAX_LEN,
+	        .msg_id_type = FLEXCAN_MSG_ID_STD,
+	};
+
+	state = state_machine_get_state();
+	data[2] = state & 0xff;
+
+    /* Configure TX message buffer with index TX_MSG_ID and TX_MAILBOX*/
+    FLEXCAN_DRV_ConfigTxMb(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID);
+
+    /* Execute send blocking */
+//    FLEXCAN_DRV_Send(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID, data);
+    FLEXCAN_DRV_SendBlocking(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID, data, REMOTER_CAN_SEND_BLOCK_TIMEOUT);
+
+    dev_online_check(&ins->online, CAN_REMOTER_TIMEOUT_MS);
 }
 
 void can_remoter_update()
@@ -72,14 +106,19 @@ void can_remoter_update()
 //    FLEXCAN_DRV_Send(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID, data);
     FLEXCAN_DRV_SendBlocking(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID, data, REMOTER_CAN_SEND_BLOCK_TIMEOUT);
 
-    dev_online_check(ins->online, CAN_REMOTER_TIMEOUT_MS);
+    if(false == dev_online_check(&ins->online, CAN_REMOTER_TIMEOUT_MS)) {
+//    	if(operate == state_machine_get_state() || emergency == state_machine_get_state()) {
+    		state_machine_update(remoter_offline);
+//    	}
+    }
 }
 
 
 void can_remoter_get_arg(uint8_t *speed, uint8_t *angle)
 {
-	*speed = remoter_state.bit.rocke_left;
-	*angle = remoter_state.bit.rocke_right;
+	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
+	*speed = ins->state.bit.rocke_left;
+	*angle = ins->state.bit.rocke_right;
 }
 
 void print_senddata(const uint8_t data[], size_t length)

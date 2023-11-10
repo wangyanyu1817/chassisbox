@@ -13,7 +13,7 @@
 // can2 have 16 mail boxs
 // each device have unique rx mail box and tx mail box
 
-#define CAN_MAILBOX_CNT (3U)
+#define CAN_MAILBOX_CNT (4U)
 
 void green_tran_callback(flexcan_msgbuff_t *msg);
 #define GREEN_TRAN_CAN_RX_CALLBACK (green_tran_callback)
@@ -28,7 +28,7 @@ void green_tran_callback(flexcan_msgbuff_t *msg);
 
 void can_remoter_callback(flexcan_msgbuff_t *msg);
 #define CAN_REMOTER_CAN_RX_CALLBACK (can_remoter_callback)
-#define CAN_REMOTER_CAN_INS (INST_FLEXCAN_CONFIG_1)
+#define CAN_REMOTER_CAN_INS (INST_FLEXCAN_CONFIG_2)
 #define CAN_REMOTER_CAN_RX_LENGTH (6U)
 #define CAN_REMOTER_CAN_RX_TYPE (FLEXCAN_MSG_ID_STD)
 #define CAN_REMOTER_CAN_RX_MAILBOX (2U)

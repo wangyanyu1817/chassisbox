@@ -4,17 +4,17 @@
  *  Created on: 2023年2月10日
  *      Author: wangyanyu
  */
-
-#include <enc-oid.h>
+#include <stdint.h>
 #include "sdk_project_config.h"
 #include "math.h"
 #include "assert.h"
 #include "util.h"
 #include "errcode.h"
+#include "errcode.h"
 #include "can-mailbox.h"
 #include "uart.h"
-
-
+#include <enc-oid.h>
+#include "state-machine.h"
 
 const uint32_t ENC_OID_TIMEOUT_MS = ENC_OID_DEV_TIMEOUT; // online time in ms
 const uint32_t ENC_OID_CAN_TIMEOUT_MS = ENC_OID_CAN_TIMEOUT;
@@ -44,11 +44,10 @@ static void check_enc()
 	u1_printf("\n");
 }
 
-Result_t enc_oid_init()
+int enc_oid_init()
 {
 	for(size_t i = 0; i < ENC_CNT; i++) {
 		ENCOID[i].addr = i + 1; // TODO: 改地址
-		ENCOID[i].online = 0;
 		ENCOID[i].degree = 0.0;
 	}
 
@@ -100,8 +99,7 @@ void encoder_oid_can_callback( flexcan_msgbuff_t *msg )
 	for(size_t i = 0; i < ENC_CNT; i++) {
 		instance = &ENCOID[i];
 		if(instance->addr == id){
-		    instance->tick_overflow = (instance->tick_cnt > OSIF_GetMilliseconds() + ENC_OID_DEV_TIMEOUT) ? (1) : (0);
-		    instance->tick_cnt = OSIF_GetMilliseconds() + ENC_OID_DEV_TIMEOUT;
+			dev_online_update(&instance->online, ENC_OID_DEV_TIMEOUT);
 			instance->degree = tmp;
 			return;
 		}
@@ -131,14 +129,14 @@ void enc_oid_get_online(uint8_t buf[], size_t len)
 	assert(len >= ENC_CNT);
 	assert(buf != NULL);
 	for(size_t i = 0; i < ENC_CNT; i++) {
-		buf[i] = ENCOID[i].online;
+		buf[i] = dev_online_check(&ENCOID[i].online, ENC_OID_DEV_TIMEOUT);
 	}
 }
 uint8_t  enc_oid_is_online()
 {
 	uint8_t cnt = 0;
 	for(size_t i = 0; i < ENC_CNT; i++) {
-		cnt += ENCOID[i].online;
+		cnt += dev_online_check(&ENCOID[i].online, ENC_OID_DEV_TIMEOUT);
 	}
 	return cnt == ENC_CNT ? 1 : 0;
 }
@@ -166,14 +164,10 @@ Result_t enc_oid_clear_zero(size_t id)
 void enc_oid_update()
 {
 	EncOID * instance;
-	for(size_t i = 0; i < ENC_CNT; i++) {
-		instance = &ENCOID[i];
-	    if(instance->tick_overflow != 0) {
-	    	instance->online = (instance->tick_cnt + ENC_OID_DEV_TIMEOUT >= OSIF_GetMilliseconds() + ENC_OID_DEV_TIMEOUT) ? (true) : (false);
-	    } else {
-	    	instance->online = (instance->tick_cnt >= OSIF_GetMilliseconds()) ? (true) : (false);
-	    }
+	if( false == enc_oid_is_online()) {
+		state_machine_update(dev_offline);
 	}
+
 }
 //void OidTimerCallback( TimerHandle_t xTimer )
 //{

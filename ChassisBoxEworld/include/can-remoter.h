@@ -10,9 +10,6 @@
 
 #define REMOTER_CONFIG_ONLINE_TIMEOUT (500U)
 
-#define REMOTER_CAN_INS 			can2_ins
-#define REMOTER_CAN_SUBSCRIBE 		can2_frame_subscribe
-#define REMOTER_CAN_SEND_MAILBOX	TX_MAILBOX_CAN2
 #define REMOTER_CAN_SEND_BLOCK_TIMEOUT  (10U)
 
 #define REMOTER_CAN_RECV_ID  (0x01)
@@ -35,7 +32,7 @@
 
 
 #define REMOTER_CAN_SEND_ANGLE_INTER  (200U)
-Result_t can_remoter_init();
+int can_remoter_init();
 void can_remoter_handle_task( void *pvParameters );
 void can_remoter_get_arg(uint8_t *speed, uint8_t *angle);
 
@@ -112,4 +109,5 @@ typedef union {
 #pragma pack(pop)
 
 void can_remoter_update();
+int can_remoter_send_state();
 #endif /* CAN_REMOTER_H_ */

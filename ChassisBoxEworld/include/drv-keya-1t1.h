@@ -87,9 +87,7 @@ typedef struct {
 	KeYaDev dev;
 //	uint64_t heartbeat;
 	KeYaDevState state;
-	uint8_t online;
-	uint32_t tick_cnt;
-	uint8_t tick_overflow;
+	Dev_Online online;
 
 //	TimerHandle_t timer;
 //	uint8_t timer_id;
@@ -99,9 +97,11 @@ typedef struct {
 extern KeYaState MOTORKEYA[];
 //extern TimerHandle_t keyaTimer;
 
-Result_t keya_init();
+int keya_init();
 void keya_get_state(KeYaGetArg req, uint32_t buf[], size_t len);
-Result_t keya_send_speed(size_t i, Speed speed);
+int keya_send_speed_once(size_t i, Speed speed);
+void keya_send_speed(uint32_t speed[], uint8_t cnt);
+void keya_get_speed(float speed[], uint8_t cnt);
 //void keya_task(void *pvParameters);
 //void keya_timer_callback(TimerHandle_t xTimer);
 

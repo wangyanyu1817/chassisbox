@@ -43,6 +43,7 @@ int main(void)
 #include "quad-inc-encoder.h"
 #include <enc-oid.h>
 #include "state-machine.h"
+#include "angle-speed-ctrl.h"
 
 #include "can-remoter.h"
 #include "drv-green-tran.h"
@@ -66,11 +67,11 @@ time_task_t tasks[TASK_CNT] = {
 //				.interval = 10,
 //				.tick_cnt = 0
 //		},
-//		{
-//				.dev_update = can_remoter_update,
-//				.interval = 200,
-//				.tick_cnt = 0
-//		},
+		{
+				.dev_update = can_remoter_update,
+				.interval = 200,
+				.tick_cnt = 0
+		},
 		{
 				.dev_update = led_toggle,
 				.interval = 200,
@@ -81,19 +82,24 @@ time_task_t tasks[TASK_CNT] = {
 //				.interval = ANANLOG_TEST_TIMER_UPDATE_INTERVAL,
 //				.tick_cnt = 0
 //		},
-		{
-				.dev_update = test_adc_ad7190_spi_read,
-				.interval = ADC_AD7190_CHIP_UPDATE,
-				.tick_cnt = 0
-		},
-		{
-				.dev_update = test_pin_out_timer_callback,
-				.interval = PIN_OUT_TIMER_INTERVAL,
-				.tick_cnt = 0
-		},
+//		{
+//				.dev_update = test_adc_ad7190_spi_read,
+//				.interval = ADC_AD7190_CHIP_UPDATE,
+//				.tick_cnt = 0
+//		},
+//		{
+//				.dev_update = test_pin_out_timer_callback,
+//				.interval = PIN_OUT_TIMER_INTERVAL,
+//				.tick_cnt = 0
+//		},
 		{
 				.dev_update = enc_oid_update,
 				.interval = ENC_OID_DEV_TIMEOUT,
+				.tick_cnt = 0
+		},
+		{
+				.dev_update = angle_speed_ctrl_update,
+				.interval = ANGLE_SPEED_CTRL_UPDATE_MS,
 				.tick_cnt = 0
 		},
 };
@@ -153,17 +159,20 @@ int main(void)
 	status = u1_init();
 	DEV_ASSERT(status == STATUS_SUCCESS);
 
+	state_machine_init();
+
 	can0_init();
 
-	analog_output_init();
+	state_machine_update(self_check);
 
-	timer_init();
+//	analog_output_init();
+//
+//	timer_init();
+//
+//	adc_ad7190_init();
+//
+//	quad_encoder_init();
 
-	adc_ad7190_init();
-
-	quad_encoder_init();
-
-	state_machine_init();
 
 	while(1) {
 		timer_run();

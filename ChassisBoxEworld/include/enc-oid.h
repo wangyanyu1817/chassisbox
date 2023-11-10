@@ -25,13 +25,11 @@
 typedef struct {
 	float degree;
 	uint8_t addr;
-	uint8_t online;
-	uint32_t tick_cnt;
-	uint8_t tick_overflow;
+	Dev_Online online;
 }EncOID;
 
 extern EncOID ENCOID[];
-Result_t enc_oid_init();
+int enc_oid_init();
 void enc_oid_start();
 void enc_oid_get_degree(float buf[], size_t len);
 void enc_oid_get_online(uint8_t buf[], size_t len);

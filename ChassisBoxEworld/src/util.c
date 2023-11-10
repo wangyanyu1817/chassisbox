@@ -1,6 +1,7 @@
 
 #include <clock.h>
 #include <stdbool.h>
+#include <assert.h>
 #include "sdk_project_config.h"
 
 #include "errcode.h"

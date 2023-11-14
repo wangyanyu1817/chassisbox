@@ -35,4 +35,6 @@ void dev_online_update(Dev_Online *ins, uint32_t timeout);
 // check online, device is online return true otherwise return false.
 uint8_t dev_online_check(Dev_Online *ins, uint32_t timeout);
 
+unsigned short do_crc(unsigned char *ptr, int len);
+
 #endif /* UTIL_H_ */

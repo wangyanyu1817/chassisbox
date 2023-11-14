@@ -10,6 +10,7 @@
 
 #define MOTOR_CNT 8U
 #define MOTOR_DEV_TIMEOUT 200U
+#define MOTOR_DEV_UPDATE_INTERVAL (100)
 #define MOTOR_MAX_SPEED 1500U
 #define MAX_CAN_NODE (10)
 
@@ -102,6 +103,7 @@ void keya_get_state(KeYaGetArg req, uint32_t buf[], size_t len);
 int keya_send_speed_once(size_t i, Speed speed);
 void keya_send_speed(uint32_t speed[], uint8_t cnt);
 void keya_get_speed(float speed[], uint8_t cnt);
+void keya_update();
 //void keya_task(void *pvParameters);
 //void keya_timer_callback(TimerHandle_t xTimer);
 

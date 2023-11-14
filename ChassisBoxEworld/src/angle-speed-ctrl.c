@@ -13,6 +13,7 @@
 #include "drv-keya-1t1.h"
 #include "enc-oid.h"
 #include "angle-speed-ctrl.h"
+#include "uart-remoter.h"
 
 
 static float CUR_ANGLE[ANGLE_SPEED_CTRL_WHEEL_CNT];
@@ -41,6 +42,8 @@ void angle_speed_ctrl_init()
 	ctrl->get_speed = keya_get_speed;
 	ctrl->get_angle = enc_oid_get_degree;
 	ctrl->motor_speed_max = MOTOR_MAX_SPEED;
+	ctrl->motor_cnt = MOTOR_CNT;
+	ctrl->get_target = uart_remoter_get_arg;
 }
 
 // motor speed trans to wheel speed

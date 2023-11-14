@@ -1,8 +1,8 @@
+#include <log.h>
 #include "status.h"
 #include "stdint.h"
 #include "errcode.h"
 #include "version.h"
-#include "uart.h"
 
 const char VERSION[] = VERSION_NUM;
 const char VERSION_INFO[] = VERSION_INFO_STRING;
@@ -16,8 +16,10 @@ const AppInfo app_info = {
 void print_version()
 {
 	const AppInfo const * info = &app_info;
-	u1_printf("**********************************************************\r\n");
-	u1_printf("*软件版本 %s 版本信息 %s\r\n",info->version ,info->info);
-	u1_printf("*编译日期 %s 编译时间 %s", info->build_date, info->build_time);
-	u1_printf("**********************************************************\r\n");
+	log_printf("**********************************************************\r\n");
+	log_printf("*****************CHASSIS BOX POWER BY EWORLD**************\r\n");
+	log_printf("version number: %s", info->version ,info->info);
+	log_printf("version info: %s", info->info);
+	log_printf("build date: %s %s\r\n", info->build_date, info->build_time);
+	log_printf("**********************************************************\r\n");
 }

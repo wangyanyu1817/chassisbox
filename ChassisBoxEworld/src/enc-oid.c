@@ -12,8 +12,8 @@
 #include "errcode.h"
 #include "errcode.h"
 #include "can-mailbox.h"
-#include "uart.h"
 #include <enc-oid.h>
+#include <log.h>
 #include "state-machine.h"
 
 const uint32_t ENC_OID_TIMEOUT_MS = ENC_OID_DEV_TIMEOUT; // online time in ms
@@ -28,20 +28,20 @@ static void check_enc()
 	uint8_t enc_data[ENC_CNT] = {0};
 
 	enc_oid_get_online(enc_data, ENC_CNT);
-	u1_printf(" enc online: ");
+	log_printf(" enc online: ");
 	for(size_t i = 0; i < ENC_CNT; i++) {
-		u1_printf("%d ", enc_data[i]);
+		log_printf("%d ", enc_data[i]);
 	}
 
 	enc_oid_get_degree(enc_degre, ENC_CNT);
-	u1_printf("enc degree: ");
+	log_printf("enc degree: ");
 	for(size_t i = 0; i < ENC_CNT; i++) {
-		u1_printfloat(enc_degre[i]);
-//		u1_printf("%f ", enc_degre[i]);
-		u1_printf(" ");
+		log_printfloat(enc_degre[i]);
+//		log_printf("%f ", enc_degre[i]);
+		log_printf(" ");
 	}
 
-	u1_printf("\n");
+	log_printf("\n");
 }
 
 int enc_oid_init()
@@ -73,12 +73,12 @@ void enc_oid_start()
 
 void encoder_oid_can_callback( flexcan_msgbuff_t *msg )
 {
-//	u1_printf("on enc oid can recv callback\n");
-//	u1_printf("cs: 0x%x id: 0x%x len: %d data: [", msg->cs, msg->id, msg->length);
+//	log_printf("on enc oid can recv callback\n");
+//	log_printf("cs: 0x%x id: 0x%x len: %d data: [", msg->cs, msg->id, msg->length);
 //	for(size_t i = 0; i < msg->length; i++) {
-//		u1_printf("0x%x ",msg->data[i]);
+//		log_printf("0x%x ",msg->data[i]);
 //	}
-//	u1_printf("]\r\n");
+//	log_printf("]\r\n");
 	float tmp = 0.0;
 	EncOID * instance;
 
@@ -89,7 +89,7 @@ void encoder_oid_can_callback( flexcan_msgbuff_t *msg )
                 4096. * REDUCTION_RATIO);
 		tmp = ( (float)( (int)( tmp*100 ) ) )/100;
 	} else {
-		u1_printf("oid can recv handled length < 6");
+		log_printf("oid can recv handled length < 6");
 		return;
 	}
 
@@ -105,16 +105,16 @@ void encoder_oid_can_callback( flexcan_msgbuff_t *msg )
 		}
 	}
 	// 没找到变量地址
-	u1_printf("not fined id . cs: 0x%lx id: 0x%lx len: %d data: [", msg->cs, msg->dataLen, msg->dataLen);
+	log_printf("not fined id . cs: 0x%lx id: 0x%lx len: %d data: [", msg->cs, msg->dataLen, msg->dataLen);
 	for(size_t i = 0; i < msg->dataLen; i++) {
-		u1_printf("0x%x ",msg->data[i]);
+		log_printf("0x%x ",msg->data[i]);
 	};
-	u1_printf("]");
-	u1_printf("show all node: [ ");
+	log_printf("]");
+	log_printf("show all node: [ ");
 	for(size_t i = 0; i < ENC_CNT; i++) {
-		u1_printf("0x%x ", ENCOID[i].addr);
+		log_printf("0x%x ", ENCOID[i].addr);
 	}
-	u1_printf("]");
+	log_printf("]");
 }
 void enc_oid_get_degree(float buf[], size_t len)
 {
@@ -172,13 +172,13 @@ void enc_oid_update()
 //void OidTimerCallback( TimerHandle_t xTimer )
 //{
 ////	(void)xTimer;
-//// 	u1_printf("on enc oid timer, start enc oid \n");
+//// 	log_printf("on enc oid timer, start enc oid \n");
 //	void * id = pvTimerGetTimerID(xTimer);
 ////	enc_oid_start();
 //	for(size_t i = 0; i < ENC_CNT; i++) {
 //		if(id == (void *)&ENCOID[i].timer_id) {
 //			ENCOID[i].online = 0;
-////			u1_printf(" enc oid can callback cnt %d \r\n", ENCOID[i].can_callback_cnt);
+////			log_printf(" enc oid can callback cnt %d \r\n", ENCOID[i].can_callback_cnt);
 //			ENCOID[i].can_callback_cnt = 0;
 //		}
 //	}

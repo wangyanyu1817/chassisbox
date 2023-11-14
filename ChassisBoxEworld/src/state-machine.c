@@ -5,10 +5,10 @@
  *      Author: wangyanyu
  */
 #include <assert.h>
+#include <log.h>
 #include <stdint.h>
 #include "sdk_project_config.h"
 #include "can-remoter.h"
-#include "uart.h"
 #include <state-machine.h>
 
 #if 1

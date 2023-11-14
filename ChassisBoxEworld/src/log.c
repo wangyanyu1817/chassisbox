@@ -5,11 +5,10 @@
 
 //#include "FreeRTOS.h"
 //#include "semphr.h"
+#include <log.h>
+#include <log.h>
 #include "status.h"
 #include "sdk_project_config.h"
-#include "uart.h"
-
-
 #include <math.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -19,19 +18,27 @@
 #include <stdbool.h>
 
 
-#include "uart.h"
+static char LOG_TX_BUF[512];
 
-static char USART1_TX_BUF[50];
 
-//static SemaphoreHandle_t u1Semaphore;
-//static BaseType_t u1_print_fault = pdFALSE;
-//static BaseType_t u1_print_init_flag = pdFALSE;
+#if (LOG_OUTPUT == LOG_OUTPUT_CAN)
+
+#include "can-mailbox.h"
+#define LOG_CAN_SIGLE_SEND_LENGTH (8U)
+static uint8_t log_can_msg_data[8] = {0x0c, 0x01, 0x00, 0x00};
+flexcan_data_info_t log_can_msg_data_info =
+{
+        .msg_id_type = FLEXCAN_MSG_ID_STD,
+};
+static uint32_t log_can_msg_id = LOG_CAN_MSG_ID;
+
+#endif
+
 
 Result_t u1_init()
 {
 	Result_t status;
 
-//	u1Semaphore = xSemaphoreCreateBinary();
 //	u1_print_init_flag = pdTRUE;
 
     /* Initialize LPUART instance
@@ -43,59 +50,53 @@ Result_t u1_init()
     return (status == STATUS_SUCCESS) ? SUCCESS : UART_INIT_FAILED_CODE;
 
 }
-//#include <stdio.h>
-//#include "ewl_misra_types.h"
-//#include "file_struc.h"
-//int_t __write_console(__file_handle handle, uchar_t * buffer, size_t * count)
-//{
-//    uint32_t bytesRemain;
-//    size_t bytes=*count;
-//    uchar_t ret_car[]={"\r"};
-//    LPUART_DRV_SendData(INST_LPUART_1, buffer, bytes);
-//    while(LPUART_DRV_GetTransmitStatus(INST_LPUART_1, &bytesRemain) != STATUS_SUCCESS);
-//    LPUART_DRV_SendData(INST_LPUART_1, ret_car, 1);
-//    while(LPUART_DRV_GetTransmitStatus(INST_LPUART_1, &bytesRemain) != STATUS_SUCCESS);
-//    return 0;
-//}
-//————————————————
-//版权声明：本文为CSDN博主「weifengdq」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
-//原文链接：https://blog.csdn.net/weifengdq/article/details/102709053
+
+void can2_printf(char *fmt,...)
+{
+	uint32_t length;
+	uint8_t *data = LOG_TX_BUF;
+	uint32_t send_cnt;
+	uint8_t send_length = LOG_CAN_SIGLE_SEND_LENGTH;
+	uint8_t last_send_length;
+	status_t status;
+	va_list ap;
+
+	va_start(ap,fmt);
+	vsprintf((char*)LOG_TX_BUF,fmt,ap);
+	length = strlen(LOG_TX_BUF);
+	send_cnt = length / LOG_CAN_SIGLE_SEND_LENGTH;
+	last_send_length = length % LOG_CAN_SIGLE_SEND_LENGTH;
+	if(last_send_length != 0) {
+		send_cnt++;
+	}
+	while(send_cnt != 0) {
+		if(send_cnt == 1) {
+			send_length = last_send_length;
+		}
+		log_can_msg_data_info.data_length = send_length;
+	    FLEXCAN_DRV_ConfigTxMb(REMOTER_LOG_CAN_INS, LOG_CAN_TX_MAILBOX, &log_can_msg_data_info, log_can_msg_id);
+	    status = FLEXCAN_DRV_SendBlocking(REMOTER_LOG_CAN_INS, LOG_CAN_TX_MAILBOX, &log_can_msg_data_info, log_can_msg_id, data, 10);
+
+		data += send_length;
+		send_cnt--;
+	}
+}
 void u1_printf(char *fmt,...)
 {
 	status_t status;
 	va_list ap;
 	va_start(ap,fmt);
 
-	vsprintf((char*)USART1_TX_BUF,fmt,ap);
-//	while(status != STATUS_SUCCESS) {
-//		status = LPUART_DRV_GetTransmitStatus(INST_LPUART_1, NULL);
-//	}
-	status = LPUART_DRV_SendData(INST_LPUART_1, (uint8_t *)USART1_TX_BUF, strlen(USART1_TX_BUF)); //发送
+	vsprintf((char*)LOG_TX_BUF,fmt,ap);
+	status = LPUART_DRV_SendData(INST_LPUART_1, (uint8_t *)LOG_TX_BUF, strlen(LOG_TX_BUF)); //发送
 	va_end(ap);
 	while(status != STATUS_SUCCESS) {
-//		taskYIELD(); // TODO: 已经进临界区了还需要调度吗?
-//		status = LPUART_DRV_SendDataPolling(INST_LPUART_1, (uint8_t *)USART1_TX_BUF, strlen(USART1_TX_BUF)); //发送
 		status = LPUART_DRV_GetTransmitStatus(INST_LPUART_1, NULL);
 	}
 
 }
-//void u1_printf_in_task(char* fmt,...)
-//{
-//	DEV_ASSERT(u1_print_init_flag == pdTRUE);
-//
-//
-//
-//	if( xSemaphoreTake( u1Semaphore, ( TickType_t ) 100 ) != pdTRUE ) {
-//		u1_print_fault = 2;
-//		return;
-//	}
-//
-//	u1_printf(fmt);
-//	xSemaphoreGive( u1Semaphore );
-//
-//
-//}
-void PrintFloat(float value)
+
+void print_float(float value)
 {
    int tmp,tmp1,tmp2,tmp3,tmp4,tmp5,tmp6;
    tmp = (int)value;
@@ -105,26 +106,13 @@ void PrintFloat(float value)
    tmp4=abs((int)((value-tmp)*10000)%10);
    tmp5=abs((int)((value-tmp)*100000)%10);
    tmp6=abs((int)((value-tmp)*1000000)%10);
+
+#if (LOG_OUTPUT == LOG_UART)
    u1_printf("%d.%d%d%d%d%d%d",tmp,tmp1,tmp2,tmp3,tmp4,tmp5,tmp6);
-}
-//直接计算法计算crc
-unsigned short do_crc(unsigned char *ptr, int len)
-{
-    unsigned int i;
-    unsigned short crc = 0xFFFF;
+#elif (LOG_OUTPUT == LOG_CAN)
+   can2_printf("%d.%d%d%d%d%d%d",tmp,tmp1,tmp2,tmp3,tmp4,tmp5,tmp6);
+#endif
 
-    while(len--)
-    {
-        crc ^= *ptr++;
-        for (i = 0; i < 8; ++i)
-        {
-            if (crc & 1)
-                crc = (crc >> 1) ^ 0xA001;
-            else
-                crc = (crc >> 1);
-        }
-    }
-
-    return crc;
 }
+
 

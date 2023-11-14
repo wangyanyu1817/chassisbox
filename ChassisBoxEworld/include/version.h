@@ -23,8 +23,11 @@
 //#define VERSION_NUM "V0.4.0.20230726_Base\r\n"
 //#define VERSION_INFO_STRING "运动算法模块实现\r\n"
 
-#define VERSION_NUM "V0.5.0.20231011_Base\r\n"
-#define VERSION_INFO_STRING "IED 3.5 移植,PCB硬件测试\r\n"
+//#define VERSION_NUM "V0.5.0.20231011_Base\r\n"
+//#define VERSION_INFO_STRING "IED 3.5 移植,PCB硬件测试\r\n"
+
+#define VERSION_NUM "V0.6.0.Base\r\n"
+#define VERSION_INFO_STRING "can log debug, uart remoter test\r\n"
 
 typedef struct {
 	const char *version;

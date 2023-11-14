@@ -62,6 +62,8 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg );
 #define KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE 		0x580
 #define KEYA_1T1_MOTOR_CAN_RX_MASK (~(KEYA_1T1_MOTOR_MOVE_CAN_BASE | KEYA_1T1_MOTOR_ENABLE_CAN_BASE | KEYA_1T1_MOTOR_UNUSE_CAN_BASE | KEYA_1T1_MOTOR_DEV_CAN_BASE | KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE | 0xF))
 
+//#define LOG_CAN_RX_MAILBOX (8U) // log just tx
+#define LOG_CAN_TX_MAILBOX (9U)
 
 extern flexcan_msgbuff_t CAN_MSG[];
 extern flexcan_data_info_t CAN_RECV_MB_CONFIG[];

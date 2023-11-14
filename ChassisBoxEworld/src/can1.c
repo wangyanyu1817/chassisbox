@@ -5,11 +5,11 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <assert.h>
+#include <log.h>
 #include <string.h>
 
 #include "status.h"
 #include "errcode.h"
-#include "uart.h"
 #include "sdk_project_config.h"
 //#include "projdefs.h"
 #include "can1.h"

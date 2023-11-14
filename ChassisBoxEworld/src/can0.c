@@ -5,11 +5,11 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <assert.h>
+#include <log.h>
 #include <string.h>
 
 #include "status.h"
 #include "errcode.h"
-#include "uart.h"
 #include "sdk_project_config.h"
 //#include "projdefs.h"
 #include "can0.h"
@@ -131,7 +131,7 @@ void can0_init()
 	DEV_ASSERT(status == STATUS_SUCCESS);
 	status = FLEXCAN_DRV_SetRxIndividualMask(CAN_INS, ENC_OID_CAN_RX_TYPE, ENC_OID_CAN_RX_MAILBOX, ENC_OID_CAN_RX_MASK);
 	DEV_ASSERT(status == STATUS_SUCCESS);
-	status = FLEXCAN_DRV_Receive(CAN_INS, ENC_OID_CAN_RX_MAILBOX, &CAN_MSG[0]);
+	status = FLEXCAN_DRV_Receive(CAN_INS, ENC_OID_CAN_RX_MAILBOX, &CAN_MSG[1]);
 	DEV_ASSERT(status == STATUS_SUCCESS);
 
 //  keya motor CAN init

@@ -34,18 +34,20 @@ int main(void)
 
 #include "version.h"
 #include "util.h"
-#include "uart.h"
+#include <log.h>
 #include "can0.h"
 #include "can1.h"
 #include "can2.h"
 #include "adc-ad7190.h"
 #include "analog-output-pwm.h"
 #include "quad-inc-encoder.h"
+#include "drv-keya-1t1.h"
 #include <enc-oid.h>
 #include "state-machine.h"
 #include "angle-speed-ctrl.h"
 
-#include "can-remoter.h"
+//#include "can-remoter.h"
+#include "uart-remoter.h"
 #include "drv-green-tran.h"
 
 #include "pin-ctrl.h"
@@ -60,18 +62,18 @@ typedef struct {
 void led_toggle(void);
 void enc_oid_update();
 
-#define TASK_CNT (4)
+#define TASK_CNT (2)
 time_task_t tasks[TASK_CNT] = {
 //		{
 //				.dev_update = green_tran_update,
 //				.interval = 10,
 //				.tick_cnt = 0
 //		},
-		{
-				.dev_update = can_remoter_update,
-				.interval = 200,
-				.tick_cnt = 0
-		},
+//		{
+//				.dev_update = can_remoter_update,
+//				.interval = 200,
+//				.tick_cnt = 0
+//		},
 		{
 				.dev_update = led_toggle,
 				.interval = 200,
@@ -92,16 +94,28 @@ time_task_t tasks[TASK_CNT] = {
 //				.interval = PIN_OUT_TIMER_INTERVAL,
 //				.tick_cnt = 0
 //		},
+
+//		{
+//				.dev_update = keya_update,
+//				.interval = MOTOR_DEV_UPDATE_INTERVAL,
+//				.tick_cnt = 0
+//		},
+//		{
+//				.dev_update = enc_oid_update,
+//				.interval = ENC_OID_DEV_TIMEOUT,
+//				.tick_cnt = 0
+//		},
+
 		{
-				.dev_update = enc_oid_update,
-				.interval = ENC_OID_DEV_TIMEOUT,
+				.dev_update = uart_remoter_update,
+				.interval = REMOTER_CONFIG_ONLINE_TIMEOUT,
 				.tick_cnt = 0
 		},
-		{
-				.dev_update = angle_speed_ctrl_update,
-				.interval = ANGLE_SPEED_CTRL_UPDATE_MS,
-				.tick_cnt = 0
-		},
+//		{
+//				.dev_update = angle_speed_ctrl_update,
+//				.interval = ANGLE_SPEED_CTRL_UPDATE_MS,
+//				.tick_cnt = 0
+//		},
 };
 
 void timer_init(void)
@@ -139,12 +153,12 @@ void timer_run(void)
 
 void led_toggle(void)
 {
+//	log_printf("led toggle\n");
 	PINS_DRV_TogglePins(PTD, 1 << 10);
 }
 int main(void)
 {
 	status_t status;
-	Result_t result;
 
 	status = CLOCK_SYS_Init(g_clockManConfigsArr, CLOCK_MANAGER_CONFIG_CNT,
                    g_clockManCallbacksArr, CLOCK_MANAGER_CALLBACK_CNT);
@@ -159,11 +173,18 @@ int main(void)
 	status = u1_init();
 	DEV_ASSERT(status == STATUS_SUCCESS);
 
+	uart_remoter_init();
+
 	state_machine_init();
 
+	can2_init();
+	can1_init();
 	can0_init();
 
+	print_version();
+
 	state_machine_update(self_check);
+
 
 //	analog_output_init();
 //

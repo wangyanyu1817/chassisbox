@@ -275,7 +275,7 @@ void green_tran_update_once(green_tran_t *instance)
     }
 
     if(instance->state.init_flag == 0) {
-        u1_printf("init green tran motor addr = %d ", instance->config.addr);
+        log_printf("init green tran motor addr = %d ", instance->config.addr);
         result = green_tran_init(instance);
         if(result == SUCCESS) {
             instance->state.init_flag = 1;
@@ -330,7 +330,7 @@ void green_tran_print_ctrl(green_tran_ctrl_t *motor)
 }
 void green_tran_print_motion(green_tran_motion_t *motor)
 {
-    u1_printf("\
+    log_printf("\
     motor_speed = %d,\n\
     motor_torque = %d,\n\
     ipu_current = %d,\n\
@@ -345,7 +345,7 @@ void green_tran_print_motion(green_tran_motion_t *motor)
 }
 void green_tran_print_dev(green_tran_dev_t *motor)
 {
-    u1_printf("\
+    log_printf("\
         motor_temperature = %d,\n\
         ipu_temperature = %d,\n\
         ipu_voltage_low = %d,\n\

@@ -45,6 +45,7 @@ int main(void)
 #include <enc-oid.h>
 #include "state-machine.h"
 #include "angle-speed-ctrl.h"
+#include "soft-spi.h"
 
 //#include "can-remoter.h"
 #include "uart-remoter.h"
@@ -85,10 +86,21 @@ time_task_t tasks[TASK_CNT] = {
 //				.tick_cnt = 0
 //		},
 //		{
+//				.dev_update = adc_ad7190_swtich_timer,
+//				.interval = ADC_AD7190_SWITCH_TIMER_INTERVAL,
+//				.tick_cnt = 0
+//		},
+//		{
 //				.dev_update = test_adc_ad7190_spi_read,
 //				.interval = ADC_AD7190_CHIP_UPDATE,
 //				.tick_cnt = 0
 //		},
+		{
+				.dev_update = test_soft_spi,
+				.interval = SOFT_SPI_TEST_INTERVAL,
+				.tick_cnt = 0
+		},
+
 //		{
 //				.dev_update = test_pin_out_timer_callback,
 //				.interval = PIN_OUT_TIMER_INTERVAL,
@@ -106,11 +118,13 @@ time_task_t tasks[TASK_CNT] = {
 //				.tick_cnt = 0
 //		},
 
-		{
-				.dev_update = uart_remoter_update,
-				.interval = REMOTER_CONFIG_ONLINE_TIMEOUT,
-				.tick_cnt = 0
-		},
+//		{
+//				.dev_update = uart_remoter_update,
+//				.interval = REMOTER_CONFIG_ONLINE_TIMEOUT,
+//				.tick_cnt = 0
+//		},
+
+
 //		{
 //				.dev_update = angle_speed_ctrl_update,
 //				.interval = ANGLE_SPEED_CTRL_UPDATE_MS,

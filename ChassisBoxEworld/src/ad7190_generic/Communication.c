@@ -152,7 +152,7 @@ unsigned char SPI_Read(unsigned char slaveDeviceId,
     /* Add your code here. */
 	status_t error;
 
-	unsigned char recv_data[8] = {0};
+	unsigned char recv_data[4] = {0};
 
 	error = LPSPI_DRV_MasterTransferBlocking(INST_LPSPI_1, data, recv_data, bytesNumber, 1);
 	if(bytesNumber > 1) {

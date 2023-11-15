@@ -104,11 +104,6 @@ BOARD_InitPins:
   - {pin_num: '25', peripheral: LPUART1, signal: rxd, pin_signal: PTD13}
   - {pin_num: '29', peripheral: PORTC, signal: 'port, 3', pin_signal: PTC3, direction: OUTPUT}
   - {pin_num: '30', peripheral: PORTC, signal: 'port, 2', pin_signal: PTC2, direction: OUTPUT}
-  - {pin_num: '82', peripheral: ADC1, signal: 'se, 13', pin_signal: PTA16}
-  - {pin_num: '83', peripheral: ADC1, signal: 'se, 12', pin_signal: PTA15}
-  - {pin_num: '85', peripheral: LPSPI0, signal: sout, pin_signal: PTE2, direction: INPUT/OUTPUT}
-  - {pin_num: '93', peripheral: LPSPI0, signal: sin, pin_signal: PTE1, direction: INPUT/OUTPUT}
-  - {pin_num: '94', peripheral: LPSPI0, signal: 'sck, sck', pin_signal: PTE0, direction: OUTPUT}
   - {pin_num: '39', peripheral: FTM1, signal: 'ch, 7', pin_signal: PTC1, direction: OUTPUT}
   - {pin_num: '40', peripheral: FTM1, signal: 'ch, 6', pin_signal: PTC0, direction: OUTPUT}
   - {pin_num: '41', peripheral: FTM1, signal: 'ch, 5', pin_signal: PTD9, direction: OUTPUT}
@@ -123,6 +118,12 @@ BOARD_InitPins:
   - {pin_num: '1', peripheral: PORTE, signal: 'port, 16', pin_signal: PTE16, direction: INPUT}
   - {pin_num: '50', peripheral: PORTC, signal: 'port, 12', pin_signal: PTC12, direction: INPUT}
   - {pin_num: '49', peripheral: PORTC, signal: 'port, 13', pin_signal: PTC13, direction: INPUT}
+  - {pin_num: '82', peripheral: PORTA, signal: 'port, 16', pin_signal: PTA16, direction: OUTPUT}
+  - {pin_num: '83', peripheral: PORTA, signal: 'port, 15', pin_signal: PTA15, direction: OUTPUT}
+  - {pin_num: '84', peripheral: PORTE, signal: 'port, 6', pin_signal: PTE6, direction: OUTPUT}
+  - {pin_num: '94', peripheral: PORTE, signal: 'port, 0', pin_signal: PTE0, direction: OUTPUT}
+  - {pin_num: '85', peripheral: PORTE, signal: 'port, 2', pin_signal: PTE2, direction: OUTPUT}
+  - {pin_num: '93', peripheral: PORTE, signal: 'port, 1', pin_signal: PTE1, direction: INPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */
@@ -240,12 +241,14 @@ pin_settings_config_t g_pin_mux_InitConfigArr0[NUM_OF_CONFIGURED_PINS0] = {
         .pullConfig      = PORT_INTERNAL_PULL_NOT_ENABLED,
         .driveSelect     = PORT_LOW_DRIVE_STRENGTH,
         .passiveFilter   = false,
-        .mux             = PORT_PIN_DISABLED,
+        .mux             = PORT_MUX_AS_GPIO,
         .pinLock         = false,
         .intConfig       = PORT_DMA_INT_DISABLED,
         .clearIntFlag    = false,
-        .gpioBase        = NULL,
+        .gpioBase        = PTA,
+        .direction       = GPIO_OUTPUT_DIRECTION,
         .digitalFilter   = false,
+        .initValue       = 0U,
     },
     {
         .base            = PORTA,
@@ -253,12 +256,14 @@ pin_settings_config_t g_pin_mux_InitConfigArr0[NUM_OF_CONFIGURED_PINS0] = {
         .pullConfig      = PORT_INTERNAL_PULL_NOT_ENABLED,
         .driveSelect     = PORT_LOW_DRIVE_STRENGTH,
         .passiveFilter   = false,
-        .mux             = PORT_PIN_DISABLED,
+        .mux             = PORT_MUX_AS_GPIO,
         .pinLock         = false,
         .intConfig       = PORT_DMA_INT_DISABLED,
         .clearIntFlag    = false,
-        .gpioBase        = NULL,
+        .gpioBase        = PTA,
+        .direction       = GPIO_OUTPUT_DIRECTION,
         .digitalFilter   = false,
+        .initValue       = 0U,
     },
     {
         .base            = PORTA,
@@ -1101,12 +1106,14 @@ pin_settings_config_t g_pin_mux_InitConfigArr0[NUM_OF_CONFIGURED_PINS0] = {
         .pullConfig      = PORT_INTERNAL_PULL_NOT_ENABLED,
         .driveSelect     = PORT_LOW_DRIVE_STRENGTH,
         .passiveFilter   = false,
-        .mux             = PORT_MUX_ALT2,
+        .mux             = PORT_MUX_AS_GPIO,
         .pinLock         = false,
         .intConfig       = PORT_DMA_INT_DISABLED,
         .clearIntFlag    = false,
-        .gpioBase        = NULL,
+        .gpioBase        = PTE,
+        .direction       = GPIO_OUTPUT_DIRECTION,
         .digitalFilter   = false,
+        .initValue       = 0U,
     },
     {
         .base            = PORTE,
@@ -1114,12 +1121,14 @@ pin_settings_config_t g_pin_mux_InitConfigArr0[NUM_OF_CONFIGURED_PINS0] = {
         .pullConfig      = PORT_INTERNAL_PULL_NOT_ENABLED,
         .driveSelect     = PORT_LOW_DRIVE_STRENGTH,
         .passiveFilter   = false,
-        .mux             = PORT_MUX_ALT2,
+        .mux             = PORT_MUX_AS_GPIO,
         .pinLock         = false,
         .intConfig       = PORT_DMA_INT_DISABLED,
         .clearIntFlag    = false,
-        .gpioBase        = NULL,
+        .gpioBase        = PTE,
+        .direction       = GPIO_INPUT_DIRECTION,
         .digitalFilter   = false,
+        .initValue       = 0U,
     },
     {
         .base            = PORTE,
@@ -1232,12 +1241,14 @@ pin_settings_config_t g_pin_mux_InitConfigArr0[NUM_OF_CONFIGURED_PINS0] = {
         .pullConfig      = PORT_INTERNAL_PULL_NOT_ENABLED,
         .driveSelect     = PORT_LOW_DRIVE_STRENGTH,
         .passiveFilter   = false,
-        .mux             = PORT_MUX_ALT2,
+        .mux             = PORT_MUX_AS_GPIO,
         .pinLock         = false,
         .intConfig       = PORT_DMA_INT_DISABLED,
         .clearIntFlag    = false,
-        .gpioBase        = NULL,
+        .gpioBase        = PTE,
+        .direction       = GPIO_OUTPUT_DIRECTION,
         .digitalFilter   = false,
+        .initValue       = 0U,
     },
     {
         .base            = PORTE,
@@ -1279,6 +1290,21 @@ pin_settings_config_t g_pin_mux_InitConfigArr0[NUM_OF_CONFIGURED_PINS0] = {
         .clearIntFlag    = false,
         .gpioBase        = NULL,
         .digitalFilter   = false,
+    },
+    {
+        .base            = PORTE,
+        .pinPortIdx      = 6U,
+        .pullConfig      = PORT_INTERNAL_PULL_NOT_ENABLED,
+        .driveSelect     = PORT_LOW_DRIVE_STRENGTH,
+        .passiveFilter   = false,
+        .mux             = PORT_MUX_AS_GPIO,
+        .pinLock         = false,
+        .intConfig       = PORT_DMA_INT_DISABLED,
+        .clearIntFlag    = false,
+        .gpioBase        = PTE,
+        .direction       = GPIO_OUTPUT_DIRECTION,
+        .digitalFilter   = false,
+        .initValue       = 0U,
     },
     {
         .base            = PORTE,

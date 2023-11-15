@@ -12,6 +12,7 @@
 #include "assert.h"
 #include "errcode.h"
 #include "adc-ad7190.h"
+#include "log.h"
 
 //typedef struct {
 //	GPIO_Type *port;
@@ -44,19 +45,36 @@ void adc_ad7190_swich_analog_ch(uint8_t ch)
 	if((ch >> 0) & 0x01) {
 		PINS_DRV_SetPins(ADC_AD7190_CH_SELECT_PORT0, (1 << ADC_AD7190_CH_SELECT_PIN0));
 	} else {
-		PINS_DRV_ClearPins(ADC_AD7190_CH_SELECT_PORT0, ADC_AD7190_CH_SELECT_PIN0);
+		PINS_DRV_ClearPins(ADC_AD7190_CH_SELECT_PORT0, (1 << ADC_AD7190_CH_SELECT_PIN0));
 	}
+
 	if((ch >> 1) & 0x01) {
-		PINS_DRV_SetPins(ADC_AD7190_CH_SELECT_PORT1, ADC_AD7190_CH_SELECT_PIN1);
+		PINS_DRV_SetPins(ADC_AD7190_CH_SELECT_PORT1, (1 << ADC_AD7190_CH_SELECT_PIN1));
 	} else {
-		PINS_DRV_ClearPins(ADC_AD7190_CH_SELECT_PORT1, ADC_AD7190_CH_SELECT_PIN1);
+		PINS_DRV_ClearPins(ADC_AD7190_CH_SELECT_PORT1, (1 << ADC_AD7190_CH_SELECT_PIN1));
 	}
 	if((ch >> 2) & 0x01) {
-		PINS_DRV_SetPins(ADC_AD7190_CH_SELECT_PORT2, ADC_AD7190_CH_SELECT_PIN2);
+		PINS_DRV_SetPins(ADC_AD7190_CH_SELECT_PORT2, (1 << ADC_AD7190_CH_SELECT_PIN2));
 	} else {
-		PINS_DRV_ClearPins(ADC_AD7190_CH_SELECT_PORT2, ADC_AD7190_CH_SELECT_PIN2);
+		PINS_DRV_ClearPins(ADC_AD7190_CH_SELECT_PORT2, (1 << ADC_AD7190_CH_SELECT_PIN2));
 	}
 #endif
+}
+
+void adc_ad7190_swtich_timer()
+{
+	static uint8_t ch = 0;
+	ch = (ch == 0) ? (0b111) : (0);
+	log_printf("ad7190 switch ch %d\r\n", ch);
+	adc_ad7190_swich_analog_ch(ch);
+}
+void test_adc_ad7190_lpspi()
+{
+	uint8_t data[5] = {0x60};
+	uint8_t recv_data[5] = {};
+	uint32_t bytesNumber = 2;
+	LPSPI_DRV_MasterTransferBlocking(INST_LPSPI_1, data, recv_data, bytesNumber, OSIF_WAIT_FOREVER);
+//	LPSPI_DRV_MasterTransferBlocking(INST_LPSPI_1, NULL, recv_data, bytesNumber, 0);
 }
 void test_adc_ad7190_spi_read()
 {
@@ -65,8 +83,9 @@ void test_adc_ad7190_spi_read()
     /* Allow at least 500 us before accessing any of the on-chip registers. */
     TIME_DelayMs(1);
     regVal = AD7190_GetRegisterValue(AD7190_REG_ID, 1, 1);
+    log_printf("ad7190 read id : 0x%x\r\n", regVal);
 }
-Result_t adc_ad7190_init()
+int adc_ad7190_init()
 {
 //	Result_t status;
 	uint64_t t;
@@ -77,11 +96,13 @@ Result_t adc_ad7190_init()
 		return ADC_AD7190_INIT_FAILE_CODE;
 	}
 	t = AD7190_TemperatureRead();
+
+	adc_ad7190_swich_analog_ch(0); // channle 0
 	return SUCCESS;
 
 }
 
-Result_t adc_ad7190_single_conversion(uint8_t ch, unsigned long *conv)
+int adc_ad7190_single_conversion(uint8_t ch, unsigned long *conv)
 {
 	assert(ch < ADC_AD7190_CH_CNT);
 	assert(conv != NULL);

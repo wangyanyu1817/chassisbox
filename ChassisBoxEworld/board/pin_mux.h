@@ -26,7 +26,7 @@ extern "C" {
 #define BTN0_PORT    PTB
 #define BTN0_PIN     12U
 /*! @brief User number of configured pins */
-#define NUM_OF_CONFIGURED_PINS0 82
+#define NUM_OF_CONFIGURED_PINS0 83
 /*! @brief User configuration structure */
 extern pin_settings_config_t g_pin_mux_InitConfigArr0[NUM_OF_CONFIGURED_PINS0];
 

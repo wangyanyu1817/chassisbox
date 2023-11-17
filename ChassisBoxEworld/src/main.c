@@ -95,11 +95,11 @@ time_task_t tasks[TASK_CNT] = {
 //				.interval = ADC_AD7190_CHIP_UPDATE,
 //				.tick_cnt = 0
 //		},
-		{
-				.dev_update = test_soft_spi,
-				.interval = SOFT_SPI_TEST_INTERVAL,
-				.tick_cnt = 0
-		},
+//		{
+//				.dev_update = test_soft_spi,
+//				.interval = SOFT_SPI_TEST_INTERVAL,
+//				.tick_cnt = 0
+//		},
 
 //		{
 //				.dev_update = test_pin_out_timer_callback,

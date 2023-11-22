@@ -14,12 +14,34 @@
 #define MOTOR_MAX_SPEED 1500U
 #define MAX_CAN_NODE (10)
 
-#define MOTOR_TIMER_PERIOD_MS ( 200 / portTICK_PERIOD_MS )
+//#define MOTOR_TIMER_PERIOD_MS ( 200 / portTICK_PERIOD_MS )
 
-#define precharge_driver() PINS_DRV_SetPins(PTD, 1 << 16)
-#define unprecharge_driver() PINS_DRV_ClearPins(PTD, 1 << 16)
-#define charge_driver() PINS_DRV_SetPins(PTD, 1 << 15)
-#define uncharge_driver() PINS_DRV_ClearPins(PTD, 1 << 15)
+#define precharge_driver() \
+	do { \
+		PINS_DRV_SetPins(PTB, 1 << 8);\
+		PINS_DRV_SetPins(PTA, 1 << 0);\
+	}while(0)
+
+#define unprecharge_driver() \
+	do { \
+		PINS_DRV_ClearPins(PTB, 1 << 8);\
+		PINS_DRV_ClearPins(PTA, 1 << 0);\
+	}while(0)
+
+#define charge_driver() \
+	do { \
+		PINS_DRV_SetPins(PTA, 0xF << 11);\
+	}while(0)
+
+#define uncharge_driver() \
+	do { \
+		PINS_DRV_ClearPins(PTA, 0xF << 11);\
+	}while(0)
+
+//#define precharge_driver() PINS_DRV_SetPins(PTD, 1 << 16)
+//#define unprecharge_driver() PINS_DRV_ClearPins(PTD, 1 << 16)
+//#define charge_driver() PINS_DRV_SetPins(PTD, 1 << 15)
+//#define uncharge_driver() PINS_DRV_ClearPins(PTD, 1 << 15)
 
 #define keya_poweron() \
 do {\
@@ -46,8 +68,10 @@ do {\
 #define KEYA_1T1_MOTOR_PDOPERIOD_BASE 	0x600
 #define KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE 0x700
 
+#define KAYA_1T1_MOTOR_PERCHARGE_TIME (5000) //MS
+
 typedef enum {
-	Installing = 0,
+	Installing,
 	preCharge, // 预充电
 	Charge, // 上电
 	StartNet, // 启动can网络
@@ -86,25 +110,29 @@ typedef struct {
 typedef struct {
 	KeYaMove move;
 	KeYaDev dev;
-//	uint64_t heartbeat;
 	KeYaDevState state;
 	Dev_Online online;
-
-//	TimerHandle_t timer;
-//	uint8_t timer_id;
 	uint8_t addr;
 }KeYaState;
 
 extern KeYaState MOTORKEYA[];
-//extern TimerHandle_t keyaTimer;
 
 int keya_init();
+void keya_reset();
+void keya_start();
+void keya_stop();
 void keya_get_state(KeYaGetArg req, uint32_t buf[], size_t len);
-int keya_send_speed_once(size_t i, Speed speed);
+//int keya_send_speed_once(size_t i, Speed speed);
 void keya_send_speed(uint32_t speed[], uint8_t cnt);
 void keya_get_speed(float speed[], uint8_t cnt);
+bool keya_is_online();
 void keya_update();
-//void keya_task(void *pvParameters);
-//void keya_timer_callback(TimerHandle_t xTimer);
+static void keya_reset_one(size_t i);
 
+static void keya_set_pdo_period(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+static void keya_net_node_start(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+static void keya_enable(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+static void keya_disable(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+static void keya_pdo_speed(Speed s, uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
+static void keya_set_pdo_period(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);
 #endif /* DRV_KEYA_1T1_H_ */

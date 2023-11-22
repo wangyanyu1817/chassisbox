@@ -46,7 +46,6 @@ BOARD_InitPins:
   - {pin_num: '88', peripheral: PORTA, signal: 'port, 14', pin_signal: PTA14, direction: OUTPUT}
   - {pin_num: '89', peripheral: PORTA, signal: 'port, 13', pin_signal: PTA13, direction: OUTPUT}
   - {pin_num: '90', peripheral: PORTA, signal: 'port, 12', pin_signal: PTA12, direction: OUTPUT}
-  - {pin_num: '91', peripheral: PORTA, signal: 'port, 11', pin_signal: PTA11, direction: OUTPUT}
   - {pin_num: '76', peripheral: PORTB, signal: 'port, 9', pin_signal: PTB9, direction: OUTPUT}
   - {pin_num: '65', peripheral: PORTB, signal: 'port, 15', pin_signal: PTB15, direction: OUTPUT}
   - {pin_num: '78', peripheral: PORTA, signal: 'port, 1', pin_signal: PTA1, direction: OUTPUT}
@@ -124,6 +123,7 @@ BOARD_InitPins:
   - {pin_num: '94', peripheral: PORTE, signal: 'port, 0', pin_signal: PTE0, direction: OUTPUT}
   - {pin_num: '85', peripheral: PORTE, signal: 'port, 2', pin_signal: PTE2, direction: OUTPUT}
   - {pin_num: '93', peripheral: PORTE, signal: 'port, 1', pin_signal: PTE1, direction: INPUT}
+  - {pin_num: '91', peripheral: PORTA, signal: 'port, 11', pin_signal: PTA11, direction: OUTPUT}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS ***********
  */
 /* clang-format on */

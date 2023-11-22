@@ -21,6 +21,7 @@ const uint32_t ENC_OID_CAN_TIMEOUT_MS = ENC_OID_CAN_TIMEOUT;
 
 EncOID ENCOID[ENC_CNT];
 const char OIDNAME[] = "OID Enc";
+static bool enc_oid_init_flag = false;
 
 static void check_enc()
 {
@@ -36,7 +37,7 @@ static void check_enc()
 	enc_oid_get_degree(enc_degre, ENC_CNT);
 	log_printf("enc degree: ");
 	for(size_t i = 0; i < ENC_CNT; i++) {
-		log_printfloat(enc_degre[i]);
+		log_print_float(enc_degre[i]);
 //		log_printf("%f ", enc_degre[i]);
 		log_printf(" ");
 	}
@@ -50,7 +51,7 @@ int enc_oid_init()
 		ENCOID[i].addr = i + 1; // TODO: 改地址
 		ENCOID[i].degree = 0.0;
 	}
-
+	enc_oid_init_flag = true;
 	return SUCCESS;
 }
 
@@ -89,7 +90,7 @@ void encoder_oid_can_callback( flexcan_msgbuff_t *msg )
                 4096. * REDUCTION_RATIO);
 		tmp = ( (float)( (int)( tmp*100 ) ) )/100;
 	} else {
-		log_printf("oid can recv handled length < 6");
+//		log_printf("oid can recv handled length < 6");
 		return;
 	}
 
@@ -105,16 +106,16 @@ void encoder_oid_can_callback( flexcan_msgbuff_t *msg )
 		}
 	}
 	// 没找到变量地址
-	log_printf("not fined id . cs: 0x%lx id: 0x%lx len: %d data: [", msg->cs, msg->dataLen, msg->dataLen);
-	for(size_t i = 0; i < msg->dataLen; i++) {
-		log_printf("0x%x ",msg->data[i]);
-	};
-	log_printf("]");
-	log_printf("show all node: [ ");
-	for(size_t i = 0; i < ENC_CNT; i++) {
-		log_printf("0x%x ", ENCOID[i].addr);
-	}
-	log_printf("]");
+//	log_printf("not fined id . cs: 0x%lx id: 0x%lx len: %d data: [", msg->cs, msg->dataLen, msg->dataLen);
+//	for(size_t i = 0; i < msg->dataLen; i++) {
+//		log_printf("0x%x ",msg->data[i]);
+//	};
+//	log_printf("]");
+//	log_printf("show all node: [ ");
+//	for(size_t i = 0; i < ENC_CNT; i++) {
+//		log_printf("0x%x ", ENCOID[i].addr);
+//	}
+//	log_printf("]");
 }
 void enc_oid_get_degree(float buf[], size_t len)
 {
@@ -132,13 +133,15 @@ void enc_oid_get_online(uint8_t buf[], size_t len)
 		buf[i] = dev_online_check(&ENCOID[i].online, ENC_OID_DEV_TIMEOUT);
 	}
 }
-uint8_t  enc_oid_is_online()
+bool  enc_oid_is_online()
 {
 	uint8_t cnt = 0;
 	for(size_t i = 0; i < ENC_CNT; i++) {
-		cnt += dev_online_check(&ENCOID[i].online, ENC_OID_DEV_TIMEOUT);
+		if(dev_online_check(&ENCOID[i].online, ENC_OID_DEV_TIMEOUT) == false){
+			return false;
+		}
 	}
-	return cnt == ENC_CNT ? 1 : 0;
+	return true;
 }
 
 
@@ -164,23 +167,18 @@ Result_t enc_oid_clear_zero(size_t id)
 void enc_oid_update()
 {
 	EncOID * instance;
-	if( false == enc_oid_is_online()) {
-		state_machine_update(dev_offline);
+	if(enc_oid_init_flag == false) {
+		enc_oid_init();
+		enc_oid_start();
 	}
+//	check_enc();
+//	if( false == enc_oid_is_online()) {
+//		state_machine_update(dev_offline);
+//	}
 
 }
-//void OidTimerCallback( TimerHandle_t xTimer )
-//{
-////	(void)xTimer;
-//// 	log_printf("on enc oid timer, start enc oid \n");
-//	void * id = pvTimerGetTimerID(xTimer);
-////	enc_oid_start();
-//	for(size_t i = 0; i < ENC_CNT; i++) {
-//		if(id == (void *)&ENCOID[i].timer_id) {
-//			ENCOID[i].online = 0;
-////			log_printf(" enc oid can callback cnt %d \r\n", ENCOID[i].can_callback_cnt);
-//			ENCOID[i].can_callback_cnt = 0;
-//		}
-//	}
-//}
 
+void enc_oid_reset()
+{
+	enc_oid_init_flag = false;
+}

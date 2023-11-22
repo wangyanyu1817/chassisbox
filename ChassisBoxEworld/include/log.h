@@ -31,7 +31,7 @@
 Result_t u1_init();
 void u1_printf(char* fmt,...);
 void can2_printf(char *fmt,...);
-void PrintFloat(float value);
+void log_print_float(float value);
 
 
 #endif /* UART_H_ */

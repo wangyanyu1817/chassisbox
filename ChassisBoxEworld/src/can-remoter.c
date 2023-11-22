@@ -87,7 +87,7 @@ int can_remoter_send_state()
 
     dev_online_check(&ins->online, CAN_REMOTER_TIMEOUT_MS);
 
-    log_printf("State machine switch to %d\n", state);
+
 }
 
 void can_remoter_update()

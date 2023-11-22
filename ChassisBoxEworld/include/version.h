@@ -26,8 +26,11 @@
 //#define VERSION_NUM "V0.5.0.20231011_Base\r\n"
 //#define VERSION_INFO_STRING "IED 3.5 ÒÆÖ²,PCBÓ²¼þ²âÊÔ\r\n"
 
-#define VERSION_NUM "V0.6.0.Base\r\n"
-#define VERSION_INFO_STRING "can log debug, uart remoter test\r\n"
+//#define VERSION_NUM "V0.6.0.Base\r\n"
+//#define VERSION_INFO_STRING "can log debug, uart remoter test\r\n"
+
+#define VERSION_NUM "V0.6.1.Base\r\n"
+#define VERSION_INFO_STRING "encoder test. remoter test. motor test\r\n"
 
 typedef struct {
 	const char *version;

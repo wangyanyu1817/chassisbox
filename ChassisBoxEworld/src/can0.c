@@ -30,18 +30,19 @@ void can0_event_callback (uint8_t instance, flexcan_event_type_t eventType, uint
 	switch(eventType) //回调事件
 	{
 		case FLEXCAN_EVENT_RX_COMPLETE: //接收完成 事件
-			if (GREEN_TRAN_CAN_RX_MAILBOX == buffIdx) {
-				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[0]); //接收报文并重新注册回调函数
-				GREEN_TRAN_CAN_RX_CALLBACK(&CAN_MSG[0]);
+			if (KEYA_1T1_MOTOR_CAN_RX_MAILBOX == buffIdx) {
+				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[KEYA_1T1_MOTOR_CAN_MSG_BUFF_ID]); //接收报文并重新注册回调函数
+				KEYA_1T1_MOTOR_CAN_RX_CALLBACK(&CAN_MSG[KEYA_1T1_MOTOR_CAN_MSG_BUFF_ID]);
 			}
-			else  if (ENC_OID_CAN_RX_MAILBOX == buffIdx) {
-				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[2]); //接收报文并重新注册回调函数
-				ENC_OID_CAN_RX_CALLBACK(&CAN_MSG[2]);
-			}
-			else if (KEYA_1T1_MOTOR_CAN_RX_MAILBOX == buffIdx) {
-				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[3]); //接收报文并重新注册回调函数
-				KEYA_1T1_MOTOR_CAN_RX_CALLBACK(&CAN_MSG[3]);
-			}
+//			else  if (ENC_OID_CAN_RX_MAILBOX == buffIdx) {
+//				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[2]); //接收报文并重新注册回调函数
+//				ENC_OID_CAN_RX_CALLBACK(&CAN_MSG[2]);
+//			}
+//			else if (GREEN_TRAN_CAN_RX_MAILBOX == buffIdx) {
+//				FLEXCAN_DRV_Receive(instance, buffIdx, &CAN_MSG[0]); //接收报文并重新注册回调函数
+//				GREEN_TRAN_CAN_RX_CALLBACK(&CAN_MSG[0]);
+//			}
+
 			break;
 		case FLEXCAN_EVENT_TX_COMPLETE: //发送完成事件
 //			if (GREEN_TRAN_CAN_TX_MAILBOX == buffIdx) {
@@ -112,37 +113,37 @@ void can0_init()
 
     FLEXCAN_DRV_SetRxMaskType(CAN_INS, FLEXCAN_RX_MASK_INDIVIDUAL);
 
-//  green tran motor CAN init
-    datainfo = &CAN_RECV_MB_CONFIG[0];
-    datainfo->data_length = GREEN_TRAN_CAN_RX_LENGTH;
-    datainfo->msg_id_type = GREEN_TRAN_CAN_RX_TYPE;
-    status = FLEXCAN_DRV_ConfigRxMb(CAN_INS, GREEN_TRAN_CAN_RX_MAILBOX, datainfo, Rx_Filter);
-    DEV_ASSERT(status == STATUS_SUCCESS);
-    status = FLEXCAN_DRV_SetRxIndividualMask(CAN_INS, GREEN_TRAN_CAN_RX_TYPE, GREEN_TRAN_CAN_RX_MAILBOX, GREEN_TRAN_CAN_RX_MASK);
-    DEV_ASSERT(status == STATUS_SUCCESS);
-    status = FLEXCAN_DRV_Receive(CAN_INS, GREEN_TRAN_CAN_RX_MAILBOX, &CAN_MSG[0]);
-    DEV_ASSERT(status == STATUS_SUCCESS);
+////  green tran motor CAN init
+//    datainfo = &CAN_RECV_MB_CONFIG[0];
+//    datainfo->data_length = GREEN_TRAN_CAN_RX_LENGTH;
+//    datainfo->msg_id_type = GREEN_TRAN_CAN_RX_TYPE;
+//    status = FLEXCAN_DRV_ConfigRxMb(CAN_INS, GREEN_TRAN_CAN_RX_MAILBOX, datainfo, Rx_Filter);
+//    DEV_ASSERT(status == STATUS_SUCCESS);
+//    status = FLEXCAN_DRV_SetRxIndividualMask(CAN_INS, GREEN_TRAN_CAN_RX_TYPE, GREEN_TRAN_CAN_RX_MAILBOX, GREEN_TRAN_CAN_RX_MASK);
+//    DEV_ASSERT(status == STATUS_SUCCESS);
+//    status = FLEXCAN_DRV_Receive(CAN_INS, GREEN_TRAN_CAN_RX_MAILBOX, &CAN_MSG[0]);
+//    DEV_ASSERT(status == STATUS_SUCCESS);
 
-//  oid encoder CAN init
-	datainfo = &CAN_RECV_MB_CONFIG[2];
-	datainfo->data_length = ENC_OID_CAN_RX_LENGTH;
-	datainfo->msg_id_type = ENC_OID_CAN_RX_TYPE;
-	status = FLEXCAN_DRV_ConfigRxMb(CAN_INS, ENC_OID_CAN_RX_MAILBOX, datainfo, Rx_Filter);
-	DEV_ASSERT(status == STATUS_SUCCESS);
-	status = FLEXCAN_DRV_SetRxIndividualMask(CAN_INS, ENC_OID_CAN_RX_TYPE, ENC_OID_CAN_RX_MAILBOX, ENC_OID_CAN_RX_MASK);
-	DEV_ASSERT(status == STATUS_SUCCESS);
-	status = FLEXCAN_DRV_Receive(CAN_INS, ENC_OID_CAN_RX_MAILBOX, &CAN_MSG[1]);
-	DEV_ASSERT(status == STATUS_SUCCESS);
+////  oid encoder CAN init
+//	datainfo = &CAN_RECV_MB_CONFIG[2];
+//	datainfo->data_length = ENC_OID_CAN_RX_LENGTH;
+//	datainfo->msg_id_type = ENC_OID_CAN_RX_TYPE;
+//	status = FLEXCAN_DRV_ConfigRxMb(CAN_INS, ENC_OID_CAN_RX_MAILBOX, datainfo, Rx_Filter);
+//	DEV_ASSERT(status == STATUS_SUCCESS);
+//	status = FLEXCAN_DRV_SetRxIndividualMask(CAN_INS, ENC_OID_CAN_RX_TYPE, ENC_OID_CAN_RX_MAILBOX, ENC_OID_CAN_RX_MASK);
+//	DEV_ASSERT(status == STATUS_SUCCESS);
+//	status = FLEXCAN_DRV_Receive(CAN_INS, ENC_OID_CAN_RX_MAILBOX, &CAN_MSG[1]);
+//	DEV_ASSERT(status == STATUS_SUCCESS);
 
 //  keya motor CAN init
-	datainfo = &CAN_RECV_MB_CONFIG[3];
+	datainfo = &CAN_RECV_MB_CONFIG[KEYA_1T1_MOTOR_CAN_MSG_BUFF_ID];
 	datainfo->data_length = KEYA_1T1_MOTOR_CAN_RX_LENGTH;
 	datainfo->msg_id_type = KEYA_1T1_MOTOR_CAN_RX_TYPE;
 	status = FLEXCAN_DRV_ConfigRxMb(CAN_INS, KEYA_1T1_MOTOR_CAN_RX_MAILBOX, datainfo, Rx_Filter);
 	DEV_ASSERT(status == STATUS_SUCCESS);
 	status = FLEXCAN_DRV_SetRxIndividualMask(CAN_INS, KEYA_1T1_MOTOR_CAN_RX_TYPE, KEYA_1T1_MOTOR_CAN_RX_MAILBOX, KEYA_1T1_MOTOR_CAN_RX_MASK);
 	DEV_ASSERT(status == STATUS_SUCCESS);
-	status = FLEXCAN_DRV_Receive(CAN_INS, KEYA_1T1_MOTOR_CAN_RX_MAILBOX, &CAN_MSG[0]);
+	status = FLEXCAN_DRV_Receive(CAN_INS, KEYA_1T1_MOTOR_CAN_RX_MAILBOX, &CAN_MSG[KEYA_1T1_MOTOR_CAN_MSG_BUFF_ID]);
 	DEV_ASSERT(status == STATUS_SUCCESS);
 }
 

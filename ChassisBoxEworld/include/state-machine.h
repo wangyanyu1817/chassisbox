@@ -9,19 +9,19 @@
 #define INCLUDE_STATE_MACHINE_H_
 
 typedef enum {
-	start,
-	establish = 1, // device communication establish
-//	charge, // motor charging complete
-	operate,
+	start = 1,
+	charge, // motor charge
+	establish, // device communication establish
 	halt,
+	operate,
 	fault,
 	emergency, // emergency input, such as button or remoter signal
 }State;
 
 typedef enum {
-	self_check = 1,
+	self_check_ok = 1,
+	motor_charged,
 	dev_online,
-	motor_charge,
 	speed_up,
 	remoter_offline,
 	dev_offline, // device communication time out
@@ -47,10 +47,19 @@ typedef struct {
 	StateTransForm *form;
 }StateMachine;
 
-#define STATE_MACHINE_TRANS_CNT (5U)
+#define STATE_MACHINE_TRANS_CNT (13U)
+
+#define STATE_MACHINE_DEVICE_MONITOR_INTERVAL (10) //ms
 
 void state_machine_init();
 State state_machine_get_state();
 void state_machine_update(const EventID evt);
+void state_machine_dev_online_check();
+
+void state_machine_dev_online_check();
+static void reset_handle();
+static void default_handle();
+static void self_check_ok_handle();
+//static void motor_charged_handle();
 
 #endif /* INCLUDE_STATE_MACHINE_H_ */

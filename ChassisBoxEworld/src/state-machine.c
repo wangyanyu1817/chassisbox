@@ -9,7 +9,10 @@
 #include <stdint.h>
 #include "sdk_project_config.h"
 #include "can-remoter.h"
+#include "util.h"
 #include <state-machine.h>
+#include "drv-keya-1t1.h"
+#include "enc-oid.h"
 
 #if 1
 static void test_dev_online(void *arg);
@@ -23,14 +26,55 @@ static void test_reset(void *arg);
 
 static StateMachine STATTE_MACHINE;
 const static StateTransForm STATE_MACHINE_TARNS_FROM[STATE_MACHINE_TRANS_CNT] = {
-		{start, self_check, establish, can_remoter_send_state, NULL},
-		{establish, dev_online, halt, can_remoter_send_state, NULL},
-		{halt, motor_charge, operate, can_remoter_send_state, NULL},
-		{operate, dev_fault, fault, can_remoter_send_state, NULL},
-		{operate, remoter_offline, halt, can_remoter_send_state, NULL},
-		{fault, reset, halt, can_remoter_send_state, NULL},
-		{operate, estop_enable, emergency, can_remoter_send_state, NULL},
+		{start, self_check_ok, charge, self_check_ok_handle, NULL},
+		{charge, motor_charged, establish, default_handle, NULL},
+		{establish, dev_online, halt, state_machine_dev_online_check, NULL},
+		{halt, dev_offline, establish, default_handle, NULL},
+		{halt, speed_up, operate, default_handle, NULL},
+		{operate, dev_offline, establish, default_handle, NULL},
+		{operate, dev_fault, fault, default_handle, NULL},
+		{operate, remoter_offline, halt, default_handle, NULL},
+		{operate, estop_enable, emergency, default_handle, NULL},
+		{fault, dev_offline, establish, default_handle, NULL},
+		{fault, reset, charge, reset_handle, NULL},
+		{emergency, dev_offline, establish, default_handle, NULL},
+		{emergency, estop_disable, halt, default_handle, NULL},
 };
+static void default_handle()
+{
+//	can_remoter_send_state();
+	log_printf("State machine switch to %d\n", state_machine_get_state());
+}
+
+static void self_check_ok_handle()
+{
+	keya_start(); //motor start  precharge
+//	state_machine_update(self_check_ok);
+	default_handle();
+}
+
+
+static void reset_handle()
+{
+	keya_reset();
+	default_handle();
+}
+
+void state_machine_dev_online_check()
+{
+	if(establish > state_machine_get_state()) {
+		return;
+	}
+	if(enc_oid_is_online() == false) {
+		state_machine_update(dev_offline);
+		return;
+	}
+	if(keya_is_online() == false) {
+		state_machine_update(dev_offline);
+		return;
+	}
+	default_handle();
+}
 
 static StateTransForm* state_machine_find_trans(StateMachine* sm,  const EventID evt)
 {
@@ -74,6 +118,7 @@ static void state_machine_struct_update(StateMachine* sm,  const EventID evt)
 void state_machine_init()
 {
 	state_machine_struct_init(&STATTE_MACHINE, STATE_MACHINE_TARNS_FROM, STATE_MACHINE_TRANS_CNT);
+//	state_machine_update(self_check_ok);
 }
 void state_machine_device_monitor()
 {

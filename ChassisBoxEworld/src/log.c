@@ -96,7 +96,7 @@ void u1_printf(char *fmt,...)
 
 }
 
-void print_float(float value)
+void log_print_float(float value)
 {
    int tmp,tmp1,tmp2,tmp3,tmp4,tmp5,tmp6;
    tmp = (int)value;
@@ -107,9 +107,9 @@ void print_float(float value)
    tmp5=abs((int)((value-tmp)*100000)%10);
    tmp6=abs((int)((value-tmp)*1000000)%10);
 
-#if (LOG_OUTPUT == LOG_UART)
+#if (LOG_OUTPUT == LOG_OUTPUT_UART)
    u1_printf("%d.%d%d%d%d%d%d",tmp,tmp1,tmp2,tmp3,tmp4,tmp5,tmp6);
-#elif (LOG_OUTPUT == LOG_CAN)
+#elif (LOG_OUTPUT == LOG_OUTPUT_CAN)
    can2_printf("%d.%d%d%d%d%d%d",tmp,tmp1,tmp2,tmp3,tmp4,tmp5,tmp6);
 #endif
 

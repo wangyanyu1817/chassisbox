@@ -63,7 +63,7 @@ typedef struct {
 void led_toggle(void);
 void enc_oid_update();
 
-#define TASK_CNT (2)
+#define TASK_CNT (4)
 time_task_t tasks[TASK_CNT] = {
 //		{
 //				.dev_update = green_tran_update,
@@ -77,7 +77,12 @@ time_task_t tasks[TASK_CNT] = {
 //		},
 		{
 				.dev_update = led_toggle,
-				.interval = 200,
+				.interval = 500,
+				.tick_cnt = 0
+		},
+		{
+				.dev_update = state_machine_dev_online_check,
+				.interval = STATE_MACHINE_DEVICE_MONITOR_INTERVAL,
 				.tick_cnt = 0
 		},
 //		{
@@ -107,16 +112,16 @@ time_task_t tasks[TASK_CNT] = {
 //				.tick_cnt = 0
 //		},
 
-//		{
-//				.dev_update = keya_update,
-//				.interval = MOTOR_DEV_UPDATE_INTERVAL,
-//				.tick_cnt = 0
-//		},
-//		{
-//				.dev_update = enc_oid_update,
-//				.interval = ENC_OID_DEV_TIMEOUT,
-//				.tick_cnt = 0
-//		},
+		{
+				.dev_update = keya_update,
+				.interval = MOTOR_DEV_UPDATE_INTERVAL,
+				.tick_cnt = 0
+		},
+		{
+				.dev_update = enc_oid_update,
+				.interval = ENC_OID_DEV_TIMEOUT,
+				.tick_cnt = 0
+		},
 
 //		{
 //				.dev_update = uart_remoter_update,
@@ -169,6 +174,12 @@ void led_toggle(void)
 {
 //	log_printf("led toggle\n");
 	PINS_DRV_TogglePins(PTD, 1 << 10);
+//	PINS_DRV_TogglePins(PTB, 1 << 8);
+//	PINS_DRV_TogglePins(PTA, 1 << 0);
+//	PINS_DRV_TogglePins(PTA, 1 << 14);
+//	PINS_DRV_TogglePins(PTA, 1 << 13);
+//	PINS_DRV_TogglePins(PTA, 1 << 12);
+//	PINS_DRV_TogglePins(PTA, 1 << 11);
 }
 int main(void)
 {
@@ -197,7 +208,7 @@ int main(void)
 
 	print_version();
 
-	state_machine_update(self_check);
+	state_machine_update(self_check_ok);
 
 
 //	analog_output_init();

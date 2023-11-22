@@ -42,9 +42,9 @@ void encoder_oid_can_callback( flexcan_msgbuff_t *msg );
 #define ENC_OID_CAN_RX_MASK (~(0x6ff))
 // TODO: modify this
 #define ENC_OID_CAN_RX_LENGTH (6U)
-#define ENC_OID_CAN_RX_MAILBOX (4U)
+#define ENC_OID_CAN_RX_MAILBOX (0U)
 #define ENC_OID_DEGREE_CAN_BASE 0x20
-#define ENC_OID_CAN_SEND_MAILBOX	(5U)
+#define ENC_OID_CAN_TX_MAILBOX	(2U)
 #define ENC_OID_CAN_MSG_BUFF_ID (1) // one device have only one id. do not share id between different devices. ref line 14
 
 void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg );
@@ -52,9 +52,9 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg );
 #define KEYA_1T1_MOTOR_CAN_INS (INST_FLEXCAN_CONFIG_1)
 #define KEYA_1T1_MOTOR_CAN_RX_TYPE (FLEXCAN_MSG_ID_STD)
 #define KEYA_1T1_MOTOR_CAN_RX_LENGTH (8U)
-#define KEYA_1T1_MOTOR_CAN_RX_MAILBOX (6U)
-#define KEYA_1T1_MOTOR_CAN_SEND_MAILBOX	(7U)
-#define KEYA_1T1_MOTOR_CAN_SEND_TIMEOUT (3)
+#define KEYA_1T1_MOTOR_CAN_RX_MAILBOX (1U)
+#define KEYA_1T1_MOTOR_CAN_TX_MAILBOX	(3U)
+#define KEYA_1T1_MOTOR_CAN_TX_TIMEOUT (3)
 #define KEYA_1T1_MOTOR_CAN_MSG_BUFF_ID (0) // one device have only one id. do not share id between different devices. ref line 14
 
 #define KEYA_1T1_MOTOR_MOVE_CAN_BASE 		0x180

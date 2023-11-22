@@ -66,9 +66,9 @@ void enc_oid_start()
     };
 
     /* Configure TX message buffer with index TX_MSG_ID and TX_MAILBOX*/
-    FLEXCAN_DRV_ConfigTxMb(ENC_OID_CAN_INS, ENC_OID_CAN_SEND_MAILBOX, &dataInfo, msg_id);
+    FLEXCAN_DRV_ConfigTxMb(ENC_OID_CAN_INS, ENC_OID_CAN_TX_MAILBOX, &dataInfo, msg_id);
     /* Execute send non-blocking */
-    FLEXCAN_DRV_SendBlocking(ENC_OID_CAN_INS, ENC_OID_CAN_SEND_MAILBOX, &dataInfo, msg_id, data, ENC_OID_CAN_TIMEOUT);
+    FLEXCAN_DRV_SendBlocking(ENC_OID_CAN_INS, ENC_OID_CAN_TX_MAILBOX, &dataInfo, msg_id, data, ENC_OID_CAN_TIMEOUT);
 
 }
 
@@ -158,10 +158,10 @@ Result_t enc_oid_clear_zero(size_t id)
     uint32_t msg_id = ENCOID[id].addr + ENC_OID_DEGREE_CAN_BASE;
 
     /* Configure TX message buffer with index TX_MSG_ID and TX_MAILBOX*/
-    FLEXCAN_DRV_ConfigTxMb(ENC_OID_CAN_INS, ENC_OID_CAN_SEND_MAILBOX, &dataInfo, msg_id);
+    FLEXCAN_DRV_ConfigTxMb(ENC_OID_CAN_INS, ENC_OID_CAN_TX_MAILBOX, &dataInfo, msg_id);
 
     /* Execute send non-blocking */
-    FLEXCAN_DRV_SendBlocking(ENC_OID_CAN_INS, ENC_OID_CAN_SEND_MAILBOX, &dataInfo, msg_id, clear_data, ENC_OID_CAN_TIMEOUT);
+    FLEXCAN_DRV_SendBlocking(ENC_OID_CAN_INS, ENC_OID_CAN_TX_MAILBOX, &dataInfo, msg_id, clear_data, ENC_OID_CAN_TIMEOUT);
 	return status;
 }
 void enc_oid_update()

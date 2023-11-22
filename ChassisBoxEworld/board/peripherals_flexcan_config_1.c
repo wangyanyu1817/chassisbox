@@ -55,7 +55,7 @@ instance:
       - flexcan_cfg_time_segments2:
         - flexcan_cfg_bitrate:
           - flexcan_cfg_rJumpwidth: '1'
-          - input_nominal_bitrate: '250'
+          - input_nominal_bitrate: '500'
           - input_nominal_sampling: '87.5'
     - flexcanPN:
       - pnOn: 'false'
@@ -88,7 +88,7 @@ const flexcan_user_config_t flexcanInitConfig0 = {
     .propSeg = 7UL,
     .phaseSeg1 = 4UL,
     .phaseSeg2 = 1UL,
-    .preDivider = 1UL,
+    .preDivider = 0UL,
     .rJumpwidth = 1UL
   }
 };

@@ -22,7 +22,7 @@
 char KEYANAME[] = "keya motor";
 uint8_t MOTORADDR[MOTOR_CNT]; // 默认地址是序号+1，如果其他地址保存到这个变量中
 KeYaState MOTORKEYA[MOTOR_CNT];
-uint32_t KEYA_CAN_SEND_BLOCK_TIMEOUT = KEYA_1T1_MOTOR_CAN_SEND_TIMEOUT;
+uint32_t KEYA_CAN_SEND_BLOCK_TIMEOUT = KEYA_1T1_MOTOR_CAN_TX_TIMEOUT;
 uint32_t KEYA_DEV_TIMEOUT_MS = MOTOR_DEV_TIMEOUT;
 static bool keya_init_flag = false;
 
@@ -51,9 +51,9 @@ static inline status_t yeka_send_can()
 {
 	status_t status;
 	/* Configure TX message buffer with index TX_MSG_ID and TX_MAILBOX*/
-    FLEXCAN_DRV_ConfigTxMb(KEYA_1T1_MOTOR_CAN_INS, KEYA_1T1_MOTOR_CAN_RX_MAILBOX, &can_msg_data_info, can_msg_id);
+    FLEXCAN_DRV_ConfigTxMb(KEYA_1T1_MOTOR_CAN_INS, KEYA_1T1_MOTOR_CAN_TX_MAILBOX, &can_msg_data_info, can_msg_id);
     /* Execute send non-blocking */
-    status = FLEXCAN_DRV_SendBlocking(KEYA_1T1_MOTOR_CAN_INS, KEYA_1T1_MOTOR_CAN_RX_MAILBOX, &can_msg_data_info, can_msg_id, can_msg_data, KEYA_1T1_MOTOR_CAN_SEND_TIMEOUT);
+    status = FLEXCAN_DRV_SendBlocking(KEYA_1T1_MOTOR_CAN_INS, KEYA_1T1_MOTOR_CAN_TX_MAILBOX, &can_msg_data_info, can_msg_id, can_msg_data, KEYA_1T1_MOTOR_CAN_TX_TIMEOUT);
     return status;
 }
 
@@ -117,7 +117,10 @@ void keya_update()
 //			keya_send_speed(i, 500);
 //		}
 //	}
-
+	if(keya_init_flag != true) {
+		keya_init();
+		keya_init_flag = true;
+	}
 	switch(state_machine_get_state()) {
 	case start:
 		return;
@@ -154,10 +157,7 @@ void keya_update()
 	default:
 		break;
 	}
-//	if(keya_init_flag != true) {
-//		keya_init();
-//		keya_start();
-//	}
+
 //	for(uint8_t i = 0; i < MOTOR_CNT; i++) {
 //		instance = &MOTORKEYA[i];
 //		if(false == dev_online_check(&instance->online, KEYA_DEV_TIMEOUT_MS)) {

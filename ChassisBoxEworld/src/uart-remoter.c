@@ -53,6 +53,7 @@ void uart_remoter_update()
 	// send state
 //	LPUART_DRV_SendDataBlocking(UART_REMOTER_INS, ins->control.data, REMOTER_MSG_SEND_MAX_LEN, REMOTER_UART_SEND_BLOCK_TIMEOUT);
 	LPUART_DRV_SendDataBlocking(UART_REMOTER_INS, data, REMOTER_MSG_SEND_MAX_LEN, REMOTER_UART_SEND_BLOCK_TIMEOUT);
+	OSIF_TimeDelay(40);
 	// recv ctrl
 	LPUART_DRV_ReceiveDataBlocking(UART_REMOTER_INS, ins->state.data, REMOTER_MSG_RECV_MAX_LEN, REMOTER_UART_RECV_BLOCK_TIMEOUT);
 //	memcpy(&ins->state.data, test_recv_data, REMOTER_MSG_RECV_MAX_LEN);

@@ -34,6 +34,7 @@ flexcan_data_info_t can_msg_data_info =
 uint32_t can_msg_id;
 
 Dev_Online CHARGE_STATE_MACHINE;
+Dev_Online DISPRECHARGE_STATE_MACHINE;
 
 static inline int yeka_check_can_arg(uint32_t* id, uint8_t data[], uint32_t *data_len)
 {
@@ -127,6 +128,13 @@ void keya_update()
 	case charge:
 		if(dev_online_check(&CHARGE_STATE_MACHINE, KAYA_1T1_MOTOR_PERCHARGE_TIME) == false) {
 			charge_driver();
+
+			dev_online_update(&DISPRECHARGE_STATE_MACHINE, KAYA_1T1_MOTOR_DISPERCHARGE_TIME);
+			state_machine_update(motor_percharged);
+		}
+		return;
+	case dispercharge:
+		if(dev_online_check(&DISPRECHARGE_STATE_MACHINE, KAYA_1T1_MOTOR_DISPERCHARGE_TIME) == false) {
 			unprecharge_driver();
 			state_machine_update(motor_charged);
 		}
@@ -275,7 +283,7 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 //			log_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->msgId, KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE);
 			return;
 		}
-
+		dev_online_update(&ins->online, KEYA_DEV_TIMEOUT_MS);
 	} else if(msg->msgId > KEYA_1T1_MOTOR_DEV_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_DEV_CAN_BASE + MAX_CAN_NODE)) { // 设备报文，包括错误码，使能标志，电压
 		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_DEV_CAN_BASE);
 		if(ins == NULL) {
@@ -287,6 +295,7 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 		dev->enable = (data[0] & 0x01) != 0 ? 0 : 1;
 		dev->vol = (data[5] << 8) | data[4];
 		dev->tem = data[6];
+		dev_online_update(&ins->online, KEYA_DEV_TIMEOUT_MS);
 
 	} else if(msg->msgId > KEYA_1T1_MOTOR_MOVE_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_MOVE_CAN_BASE + MAX_CAN_NODE)) { // 运动报文，包括速度、电流、脉冲
 		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_MOVE_CAN_BASE);
@@ -298,6 +307,8 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 		move->speed = data[1] << 8 | data[0];
 		move->current = data[3] << 8 | data[2];
 		move->poi = data[7] << 24 | data[6] << 16 | data[5] << 8 | data[4];
+
+		dev_online_update(&ins->online, KEYA_DEV_TIMEOUT_MS);
 	} else if(msg->msgId > KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE && msg->msgId < (KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE + MAX_CAN_NODE)) { // sdo 应答
 		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE);
 		if(ins == NULL) {
@@ -317,12 +328,13 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 //				log_printf("0x%x ",msg->data[i]);
 //			}
 		}
+		dev_online_update(&ins->online, KEYA_DEV_TIMEOUT_MS);
 	} else if(msg->msgId > KEYA_1T1_MOTOR_UNUSE_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_UNUSE_CAN_BASE + MAX_CAN_NODE)) { // 不需要处理
 
 	} else {
 //		log_printf("unknown id. 0x%lx\r\n", msg->msgId);
 	}
-	dev_online_update(&ins->online, KEYA_DEV_TIMEOUT_MS);
+
 }
 
 static void keya_set_pdo_period(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len)

@@ -140,7 +140,7 @@ time_task_t tasks[TASK_CNT] = {
 void timer_init(void)
 {
 	volatile uint32_t tick_now = OSIF_GetMilliseconds();
-	OSIF_TimeDelay(1);
+	OSIF_TimeDelay(0);
 	for(int i = 0; i < TASK_CNT; i++) {
 		tasks[i].tick_cnt = tasks[i].tick_cnt + tick_now + i; // same period tasks offset  phase
 	}

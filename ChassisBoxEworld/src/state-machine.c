@@ -27,7 +27,8 @@ static void test_reset(void *arg);
 static StateMachine STATTE_MACHINE;
 const static StateTransForm STATE_MACHINE_TARNS_FROM[STATE_MACHINE_TRANS_CNT] = {
 		{start, self_check_ok, charge, self_check_ok_handle, NULL},
-		{charge, motor_charged, establish, default_handle, NULL},
+		{charge, motor_percharged, dispercharge, default_handle, NULL},
+		{dispercharge, motor_charged, establish, default_handle, NULL},
 		{establish, dev_online, halt, state_machine_dev_online_check, NULL},
 		{halt, dev_offline, establish, default_handle, NULL},
 		{halt, speed_up, operate, default_handle, NULL},
@@ -73,7 +74,10 @@ void state_machine_dev_online_check()
 		state_machine_update(dev_offline);
 		return;
 	}
-	default_handle();
+	if(establish == state_machine_get_state()) {
+		state_machine_update(dev_online);
+		default_handle();
+	}
 }
 
 static StateTransForm* state_machine_find_trans(StateMachine* sm,  const EventID evt)

@@ -1068,7 +1068,7 @@
                            <struct name="flexcan_cfg_time_segments2">
                               <struct name="flexcan_cfg_bitrate">
                                  <setting name="flexcan_cfg_rJumpwidth" value="1"/>
-                                 <setting name="input_nominal_bitrate" value="500"/>
+                                 <setting name="input_nominal_bitrate" value="250"/>
                                  <setting name="input_nominal_sampling" value="87.5"/>
                               </struct>
                            </struct>

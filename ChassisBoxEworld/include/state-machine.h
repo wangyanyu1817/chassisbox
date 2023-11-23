@@ -10,6 +10,7 @@
 
 typedef enum {
 	start = 1,
+	dispercharge,
 	charge, // motor charge
 	establish, // device communication establish
 	halt,
@@ -20,6 +21,7 @@ typedef enum {
 
 typedef enum {
 	self_check_ok = 1,
+	motor_percharged,
 	motor_charged,
 	dev_online,
 	speed_up,
@@ -56,7 +58,6 @@ State state_machine_get_state();
 void state_machine_update(const EventID evt);
 void state_machine_dev_online_check();
 
-void state_machine_dev_online_check();
 static void reset_handle();
 static void default_handle();
 static void self_check_ok_handle();

@@ -20,7 +20,8 @@
 #include "can-mailbox.h"
 
 static uint8_t SendData[REMOTER_MSG_SEND_MAX_LEN];
-static uint8_t RecvData[REMOTER_MSG_RECV_MAX_LEN];
+//static uint8_t RecvData[REMOTER_MSG_RECV_MAX_LEN];
+static uint8_t recv_data;
 
 static const uint32_t UART_REMOTER_TIMEOUT_MS = 500;
 
@@ -32,31 +33,72 @@ typedef struct {
 
 static UART_Remoter_Eworld CAN_REMOTER_EWORLD;
 
+static bool uart_remoter_init_flag = false;
+
+static uint8_t rxBuffer[UART_REMOTER_RX_BUFFER_SIZE];   /* Circular buffer for Rx */
+static RingQueue ring = {
+		.head = 0,
+		.length = 0,
+		.size = UART_REMOTER_RX_BUFFER_SIZE,
+		.array = rxBuffer,
+};
+//		0,
+//		0,
+//		UART_REMOTER_RX_BUFFER_SIZE,
+//		{
+//			0,0,0,0,0,0,
+//			0,0,0,0,0,0,
+//			0,0,0,0,0,0,
+//			0,0,0,0,0,0,
+//			0,0,0,0,0,0,
+//		}
+//};
 
 int uart_remoter_init()
 {
+	status_t status;
 	UART_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
+//	INT_SYS_SetPriority(LPUART1_RxTx_IRQn,configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY);
+	status = LPUART_DRV_Init(INST_LPUART_1, &lpUartState0, &lpuart_0_InitConfig0);
 
+	LPUART_DRV_InstallRxCallback(UART_REMOTER_INS, uart_remoter_callback, (void *)&ring);
+	LPUART_DRV_ReceiveData(UART_REMOTER_INS, &recv_data, 1U);
 
 	dev_online_update(&ins->online, REMOTER_CONFIG_ONLINE_TIMEOUT);
 
 	return SUCCESS;
 }
 
-void uart_remoter_update()
+void uart_remoter_callback(void *driverState, uart_event_t event, void *userData)
 {
-	uint8_t data[REMOTER_MSG_SEND_MAX_LEN] = {0xaa, 0x55, 0x01, 0x00, 0x00, 0x00, 0x00, 0x20, 0xcf};
-	uint8_t test_recv_data[REMOTER_MSG_RECV_MAX_LEN] = {0xaa, 0x55, 0x81, 0xff, 0xe0, 0x7f, 0x7f, 0x66, 0x63, 0xe, };
+	RingQueue *rq;
+    rq = (RingQueue *) userData;
 
+    (void)driverState;
+
+    if (event == UART_EVENT_RX_FULL)
+    {
+
+        /* Set new RX buffer */
+//        LPUART_DRV_SetRxBuffer(&UART_REMOTER_INS, &(rxBuffer[(rq->head + rq->length) % rq->size]), 1UL);
+    	ring_queue_write(rq, &recv_data, 1UL);
+
+    	LPUART_DRV_ReceiveData(UART_REMOTER_INS, &recv_data, 1U);
+    }
+}
+void uart_remoter_rx_handle()
+{
 	UART_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
-
-	// send state
-//	LPUART_DRV_SendDataBlocking(UART_REMOTER_INS, ins->control.data, REMOTER_MSG_SEND_MAX_LEN, REMOTER_UART_SEND_BLOCK_TIMEOUT);
-	LPUART_DRV_SendDataBlocking(UART_REMOTER_INS, data, REMOTER_MSG_SEND_MAX_LEN, REMOTER_UART_SEND_BLOCK_TIMEOUT);
-	OSIF_TimeDelay(40);
+	int recv_len;
+	uint8_t head[2] = {0xaa, 0x55};
 	// recv ctrl
-	LPUART_DRV_ReceiveDataBlocking(UART_REMOTER_INS, ins->state.data, REMOTER_MSG_RECV_MAX_LEN, REMOTER_UART_RECV_BLOCK_TIMEOUT);
+//	LPUART_DRV_ReceiveDataBlocking(UART_REMOTER_INS, ins->state.data, REMOTER_MSG_RECV_MAX_LEN, REMOTER_UART_RECV_BLOCK_TIMEOUT);
 //	memcpy(&ins->state.data, test_recv_data, REMOTER_MSG_RECV_MAX_LEN);
+	recv_len = ring_queue_read(&ring, head, 2, ins->state.data, REMOTER_MSG_RECV_MAX_LEN);
+	if(recv_len != REMOTER_MSG_RECV_MAX_LEN){
+		return;
+	}
+	log_printf("uart remoter recv: %d\r\n", recv_len);
 	if(do_crc(ins->state.data, REMOTER_MSG_RECV_MAX_LEN) == 0) {
 		dev_online_update(&ins->online, REMOTER_CONFIG_ONLINE_TIMEOUT);
 	}
@@ -78,6 +120,22 @@ void uart_remoter_update()
 //	print_senddata(&ins->control.bit, REMOTER_MSG_SEND_MAX_LEN);
 	print_recv_data(&ins->state.bit,REMOTER_MSG_RECV_MAX_LEN);
 //	test_union_mmap();
+}
+void uart_remoter_update()
+{
+	uint8_t data[REMOTER_MSG_SEND_MAX_LEN] = {0xaa, 0x55, 0x01, 0x00, 0x00, 0x00, 0x00, 0x20, 0xcf};
+	uint8_t test_recv_data[REMOTER_MSG_RECV_MAX_LEN] = {0xaa, 0x55, 0x81, 0xff, 0xe0, 0x7f, 0x7f, 0x66, 0x63, 0xe, };
+
+	UART_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
+	if(uart_remoter_init_flag == false) {
+		uart_remoter_init();
+		uart_remoter_init_flag = true;
+	}
+	// send state
+//	LPUART_DRV_SendDataBlocking(UART_REMOTER_INS, ins->control.data, REMOTER_MSG_SEND_MAX_LEN, REMOTER_UART_SEND_BLOCK_TIMEOUT);
+	LPUART_DRV_SendDataBlocking(UART_REMOTER_INS, data, REMOTER_MSG_SEND_MAX_LEN, REMOTER_UART_SEND_BLOCK_TIMEOUT);
+//	OSIF_TimeDelay(40);
+
 }
 
 void uart_remoter_get_arg(uint8_t *speed, uint8_t *angle)

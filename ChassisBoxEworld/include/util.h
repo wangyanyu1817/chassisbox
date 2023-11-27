@@ -35,6 +35,19 @@ void dev_online_update(Dev_Online *ins, uint32_t timeout);
 // check online, device is online return true otherwise return false.
 uint8_t dev_online_check(Dev_Online *ins, uint32_t timeout);
 
+typedef struct {
+	unsigned int head;
+	unsigned int length;
+	unsigned int size;
+	unsigned char *array;
+}RingQueue;
+
+int ring_queue_init(RingQueue * rq, uint32_t size);
+int ring_queue_write(RingQueue * rq, uint8_t buff[], uint32_t len);
+int ring_queue_read(RingQueue * rq, uint8_t flag[], uint32_t flag_len, uint8_t data[], uint32_t data_len);
+void ring_queue_clear(RingQueue * rq);
+void ring_queue_test();
+
 unsigned short do_crc(unsigned char *ptr, int len);
 
 #endif /* UTIL_H_ */

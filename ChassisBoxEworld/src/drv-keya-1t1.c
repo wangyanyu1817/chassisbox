@@ -166,28 +166,6 @@ void keya_update()
 		break;
 	}
 
-//	for(uint8_t i = 0; i < MOTOR_CNT; i++) {
-//		instance = &MOTORKEYA[i];
-//		if(false == dev_online_check(&instance->online, KEYA_DEV_TIMEOUT_MS)) {
-//			state_machine_update(dev_offline);
-//		}
-//
-//		if(instance->dev.enable == 0 || instance->dev.error != 0){
-//			keya_net_node_start(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
-//			yeka_send_can();
-//
-//			keya_disable(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
-//			yeka_send_can();
-//
-//			keya_enable(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
-//			yeka_send_can();
-//
-//			keya_set_pdo_period(instance->addr, &can_msg_id, can_msg_data, &(can_msg_data_info.data_length));
-//			yeka_send_can();
-//
-//			state_machine_update(dev_fault);
-//		}
-//	}
 }
 
 void keya_reset()

@@ -63,7 +63,7 @@ typedef struct {
 void led_toggle(void);
 void enc_oid_update();
 
-#define TASK_CNT (4)
+#define TASK_CNT (6)
 time_task_t tasks[TASK_CNT] = {
 //		{
 //				.dev_update = green_tran_update,
@@ -122,12 +122,16 @@ time_task_t tasks[TASK_CNT] = {
 				.interval = ENC_OID_DEV_TIMEOUT,
 				.tick_cnt = 0
 		},
-
-//		{
-//				.dev_update = uart_remoter_update,
-//				.interval = REMOTER_CONFIG_ONLINE_TIMEOUT,
-//				.tick_cnt = 0
-//		},
+		{
+				.dev_update = uart_remoter_update,
+				.interval = REMOTER_CAN_TX_INTER,
+				.tick_cnt = 0
+		},
+		{
+				.dev_update = uart_remoter_rx_handle,
+				.interval = REMOTER_CAN_RX_INTER,
+				.tick_cnt = 0
+		},
 
 
 //		{
@@ -195,10 +199,10 @@ int main(void)
     status = PINS_DRV_Init(NUM_OF_CONFIGURED_PINS0, g_pin_mux_InitConfigArr0);
 	DEV_ASSERT(status == STATUS_SUCCESS);
 
-	status = u1_init();
-	DEV_ASSERT(status == STATUS_SUCCESS);
+//	status = u1_init();
+//	DEV_ASSERT(status == STATUS_SUCCESS);
 
-	uart_remoter_init();
+//	uart_remoter_init();
 
 	state_machine_init();
 
@@ -209,6 +213,8 @@ int main(void)
 	print_version();
 
 	state_machine_update(self_check_ok);
+
+//	ring_queue_test();
 
 
 //	analog_output_init();

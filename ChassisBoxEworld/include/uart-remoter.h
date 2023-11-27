@@ -32,7 +32,11 @@
 #define REMOTER_SEND_ESTOP (4U)
 
 
-#define REMOTER_CAN_SEND_ANGLE_INTER  (200U)
+#define REMOTER_CAN_TX_INTER  (100U)
+#define REMOTER_CAN_RX_INTER  (50U)
+
+#define UART_REMOTER_RX_BUFFER_SIZE (30U)
+
 
 
 #pragma pack(push, 1)
@@ -115,10 +119,13 @@ typedef union {
 }RemoterState;
 #pragma pack(pop)
 
+int uart_remoter_init();
 void uart_remoter_update();
 //int uart_remoter_send_state();
+void uart_remoter_rx_handle();
 static void print_senddata(const uint8_t data[], size_t length);
 static void print_recv_data(const uint8_t data[], size_t length);
 static void test_union_mmap();
 void uart_remoter_get_arg(uint8_t *speed, uint8_t *angle);
+void uart_remoter_callback(void *driverState, uart_event_t event, void *userData);
 #endif /* CAN_REMOTER_H_ */

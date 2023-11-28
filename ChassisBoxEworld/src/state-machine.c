@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "sdk_project_config.h"
 #include "can-remoter.h"
+#include "uart-remoter.h"
 #include "util.h"
 #include <state-machine.h>
 #include "drv-keya-1t1.h"
@@ -73,6 +74,9 @@ void state_machine_dev_online_check()
 	if(keya_is_online() == false) {
 		state_machine_update(dev_offline);
 		return;
+	}
+	if(uart_remoter_is_online() == false) {
+		log_printf("uart remotor offline\r\n");
 	}
 	if(establish == state_machine_get_state()) {
 		state_machine_update(dev_online);

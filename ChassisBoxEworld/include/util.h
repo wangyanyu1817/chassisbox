@@ -42,7 +42,8 @@ typedef struct {
 	unsigned char *array;
 }RingQueue;
 
-int ring_queue_init(RingQueue * rq, uint32_t size);
+void print_ring_queue(RingQueue *rq);
+int ring_queue_init(RingQueue * rq, uint8_t array[], uint32_t size);
 int ring_queue_write(RingQueue * rq, uint8_t buff[], uint32_t len);
 int ring_queue_read(RingQueue * rq, uint8_t flag[], uint32_t flag_len, uint8_t data[], uint32_t data_len);
 void ring_queue_clear(RingQueue * rq);

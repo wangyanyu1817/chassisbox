@@ -28,15 +28,32 @@ uint8_t dev_online_check(Dev_Online *ins, uint32_t timeout)
     return ins->online;
 }
 
-int ring_queue_init(RingQueue * rq, uint32_t size)
+int ring_queue_init(RingQueue * rq, uint8_t array[], uint32_t size)
 {
 	assert(rq != NULL);
-	if(rq->array != NULL) {
-		return 0;
-	} else {
-		return -1;
-	}
+	assert(array != NULL);
+//	if(array != NULL) {
+//		return 0;
+//	} else {
+//		return -1;
+//	}
+	rq->array = array;
 	rq->size = size;
+}
+void print_ring_queue(RingQueue *rq)
+{
+	log_printf("show ring queue. head = %d, length = %d, size = %d\r\n",
+			rq->head,
+			rq->length,
+			rq->size
+			);
+	log_printf("array = [ ");
+	for(uint32_t i = 0; i < rq->size; i++){
+		log_printf("0x%x ", rq->array[i]);
+		if(i > 0 && i % 5 == 0)
+			log_printf("\r\n");
+	}
+	log_printf("]\r\n");
 }
 int ring_queue_write(RingQueue * rq, uint8_t buff[], uint32_t len)
 {
@@ -45,6 +62,7 @@ int ring_queue_write(RingQueue * rq, uint8_t buff[], uint32_t len)
 	uint8_t *data;
 	uint8_t flow = false;
 	assert(rq != NULL);
+	assert(rq->array != NULL);
 	assert(buff != NULL);
 
 	if(len >= rq->size ) {
@@ -56,7 +74,7 @@ int ring_queue_write(RingQueue * rq, uint8_t buff[], uint32_t len)
 		memcpy(&(rq->array[write_id]), buff, temp_write_len);
 		memcpy(rq->array, buff + temp_write_len, len - temp_write_len);
 	} else {
-		memcpy(&rq->array[write_id], buff, len);
+		memcpy(&(rq->array[write_id]), buff, len);
 	}
 	// handle overflow
 	if(rq->length > 0) {
@@ -94,22 +112,22 @@ int ring_queue_read(RingQueue * rq, uint8_t flag[], uint32_t flag_len, uint8_t d
 	if (rq->length < data_len) {
 		return -1;
 	}
-	if(rq->length == data_len) { // queue just have one frame data
-		for(i = 0; i < flag_len; i++) {
-			temp_id = (rq->head + i) % rq->size;
-			if(rq->array[temp_id] != flag[i]) {
-				find_flag = false;
-				break;
-			}
-		}
-
-		if(find_flag == true) {
-			memcpy(data, &(rq->array[rq->head]), rq->length);
-			rq->head = (rq->head + rq->length) % rq->size;
-			return rq->length;
-		}
-		return 0;
-	}
+//	if(rq->length == data_len) { // queue just have one frame data
+//		for(i = 0; i < flag_len; i++) {
+//			temp_id = (rq->head + i) % rq->size;
+//			if(rq->array[temp_id] != flag[i]) {
+//				find_flag = false;
+//				break;
+//			}
+//		}
+//
+//		if(find_flag == true) {
+//			memcpy(data, &(rq->array[rq->head]), rq->length);
+//			rq->head = (rq->head + rq->length) % rq->size;
+//			return rq->length;
+//		}
+//		return 0;
+//	}
 
 	for(i = 0; i < rq->length; i++) {
 		temp_id = (rq->head + i) % rq->size;
@@ -129,7 +147,7 @@ int ring_queue_read(RingQueue * rq, uint8_t flag[], uint32_t flag_len, uint8_t d
 					memcpy(data, &(rq->array[rq->head]), (rq->size - rq->head));
 					memcpy(data + (rq->size - rq->head), rq->array, data_len - (rq->size - rq->head));
 				} else {
-					memcpy(data, rq->array[rq->head], data_len);
+					memcpy(data, &(rq->array[rq->head]), data_len);
 				}
 				rq->length -= data_len;
 				rq->head = (rq->head + data_len) % rq->size;
@@ -157,7 +175,7 @@ void ring_queue_test()
 //				0,0,0,0,0
 //			},
 	};
-	ring_queue_init(&rq, 10);
+	ring_queue_init(&rq, test_read_buff, 8);
 
 	ring_queue_write(&rq, test_write_buff, 8);
 	ring_queue_write(&rq, test_write_buff, 8);

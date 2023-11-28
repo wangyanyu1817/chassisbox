@@ -33,7 +33,7 @@
 
 
 #define REMOTER_CAN_TX_INTER  (100U)
-#define REMOTER_CAN_RX_INTER  (50U)
+#define REMOTER_CAN_RX_INTER  (10U)
 
 #define UART_REMOTER_RX_BUFFER_SIZE (30U)
 
@@ -120,6 +120,7 @@ typedef union {
 #pragma pack(pop)
 
 int uart_remoter_init();
+bool uart_remoter_is_online();
 void uart_remoter_update();
 //int uart_remoter_send_state();
 void uart_remoter_rx_handle();

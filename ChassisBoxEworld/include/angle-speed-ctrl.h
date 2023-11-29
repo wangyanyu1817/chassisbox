@@ -18,19 +18,22 @@
 
 #define ANGLE_SPPED_CTRL_WHEELS_DISTANCE (2.0f)
 #define ANGLE_SPPED_CTRL_ANGLE_MAX (45f)
-#define ANGLE_SPPED_CTRL_ANGLE_P (0.1f)
-#define ANGLE_SPEED_CTRL_SPEED_P (0.1)
+#define ANGLE_SPPED_CTRL_ANGLE_P (0.5f)
+#define ANGLE_SPEED_CTRL_SPEED_P (0.1f)
 #define ANGLE_SPEED_CTRL_OMEGA_MAX (0.1) // 0 ~ 1
 //#define ANGLE_SPPED_CTRL_SPEED_MAX (10)
 #define ANGLE_SPEED_CTRL_MOTOR_DISTANCE (0.5f)
 
 #define PI (3.1415926f)
+
+#define ANGLE_RAD(angle) ( angle / 180 * PI)
+#define RAD_ANGLE(rad) (rad / PI * 180)
 #define MIN(a, b) ((a >= b) ? b : a)
 
 #define ANGLE_SPEED_CTRL_WHEEL_CNT (4)
 #define ANGLE_SPEED_CTRL_MOTOR_CNT (8)
 
-#define ANGLE_SPEED_CTRL_UPDATE_MS (5U)
+#define ANGLE_SPEED_CTRL_UPDATE_MS (20U)
 
 typedef struct {
 	float target_angle;
@@ -54,10 +57,13 @@ typedef struct {
 	State (*get_state)();
 	void (*get_target)(float *angle, float *speed);
 	void (*get_angle)(float angle[], uint8_t cnt);
-	void (*get_speed)(float speed[], uint8_t cnt);
-	void (*set_motor_speed)(uint32_t motor_speed[], uint8_t cnt);
+	void (*get_speed)(int32_t speed[], uint8_t cnt);
+	void (*set_motor_speed)(int32_t motor_speed[], uint8_t cnt);
 }angle_speed_ctrl;
 
 void angle_speed_ctrl_init();
 void angle_speed_ctrl_update();
+
+static void angle_speed_ctrl_calc(angle_speed_ctrl *ctrl);
+static void angel_speed_ctrl_speed_normailzation(angle_speed_ctrl *ctrl);
 #endif /* INCLUDE_ANGLE_SPEED_CTRL_H_ */

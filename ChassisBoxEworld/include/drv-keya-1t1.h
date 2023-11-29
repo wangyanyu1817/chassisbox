@@ -95,9 +95,9 @@ typedef enum {
 }KeYaGetArg;
 
 typedef struct {
-	uint16_t speed; // 当前速度 TODO: 电流和速度是有符号数
-	uint16_t current;  // 当前电流
-	uint32_t poi; // 电机脉冲位置
+	int16_t speed; // 当前速度 TODO: 电流和速度是有符号数
+	int16_t current;  // 当前电流
+	int32_t poi; // 电机脉冲位置
 }KeYaMove;
 
 typedef struct {
@@ -124,8 +124,8 @@ void keya_start();
 void keya_stop();
 void keya_get_state(KeYaGetArg req, uint32_t buf[], size_t len);
 //int keya_send_speed_once(size_t i, Speed speed);
-void keya_send_speed(uint32_t speed[], uint8_t cnt);
-void keya_get_speed(float speed[], uint8_t cnt);
+void keya_send_speed(int32_t speed[], uint8_t cnt);
+void keya_get_speed(int32_t speed[], uint8_t cnt);
 bool keya_is_online();
 void keya_update();
 static void keya_reset_one(size_t i);

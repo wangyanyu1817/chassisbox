@@ -32,15 +32,18 @@ const static StateTransForm STATE_MACHINE_TARNS_FROM[STATE_MACHINE_TRANS_CNT] = 
 		{dispercharge, motor_charged, establish, default_handle, NULL},
 		{establish, dev_online, halt, state_machine_dev_online_check, NULL},
 		{halt, dev_offline, establish, default_handle, NULL},
+
 		{halt, speed_up, operate, default_handle, NULL},
 		{operate, dev_offline, establish, default_handle, NULL},
 		{operate, dev_fault, fault, default_handle, NULL},
 		{operate, remoter_offline, halt, default_handle, NULL},
 		{operate, estop_enable, emergency, default_handle, NULL},
+
 		{fault, dev_offline, establish, default_handle, NULL},
 		{fault, reset, charge, reset_handle, NULL},
 		{emergency, dev_offline, establish, default_handle, NULL},
 		{emergency, estop_disable, halt, default_handle, NULL},
+		{emergency, remoter_offline, halt, default_handle, NULL},
 };
 static void default_handle()
 {
@@ -64,6 +67,7 @@ static void reset_handle()
 
 void state_machine_dev_online_check()
 {
+	static last_remoter_online;
 	if(establish > state_machine_get_state()) {
 		return;
 	}
@@ -75,9 +79,13 @@ void state_machine_dev_online_check()
 		state_machine_update(dev_offline);
 		return;
 	}
-	if(uart_remoter_is_online() == false) {
+	if(uart_remoter_is_online() == false && last_remoter_online == true) {
 		log_printf("uart remotor offline\r\n");
 	}
+	if(uart_remoter_is_online() == true && last_remoter_online == false) {
+		log_printf("uart remotor online\r\n");
+	}
+	last_remoter_online = uart_remoter_is_online();
 	if(establish == state_machine_get_state()) {
 		state_machine_update(dev_online);
 		default_handle();

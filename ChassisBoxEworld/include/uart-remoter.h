@@ -127,6 +127,6 @@ void uart_remoter_rx_handle();
 static void print_senddata(const uint8_t data[], size_t length);
 static void print_recv_data(const uint8_t data[], size_t length);
 static void test_union_mmap();
-void uart_remoter_get_arg(uint8_t *speed, uint8_t *angle);
+void uart_remoter_get_arg(float *speed, float *angle);
 void uart_remoter_callback(void *driverState, uart_event_t event, void *userData);
 #endif /* CAN_REMOTER_H_ */

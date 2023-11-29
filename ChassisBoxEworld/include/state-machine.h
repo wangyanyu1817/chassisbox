@@ -26,6 +26,7 @@ typedef enum {
 	dev_online,
 	speed_up,
 	remoter_offline,
+//	remoter_online,
 	dev_offline, // device communication time out
 	dev_fault, // device report fault code
 	reset,
@@ -49,7 +50,7 @@ typedef struct {
 	StateTransForm *form;
 }StateMachine;
 
-#define STATE_MACHINE_TRANS_CNT (13U)
+#define STATE_MACHINE_TRANS_CNT (15U)
 
 #define STATE_MACHINE_DEVICE_MONITOR_INTERVAL (10) //ms
 

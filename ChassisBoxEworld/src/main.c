@@ -63,7 +63,7 @@ typedef struct {
 void led_toggle(void);
 void enc_oid_update();
 
-#define TASK_CNT (6)
+#define TASK_CNT (7)
 time_task_t tasks[TASK_CNT] = {
 //		{
 //				.dev_update = green_tran_update,
@@ -75,16 +75,6 @@ time_task_t tasks[TASK_CNT] = {
 //				.interval = 200,
 //				.tick_cnt = 0
 //		},
-		{
-				.dev_update = led_toggle,
-				.interval = 500,
-				.tick_cnt = 0
-		},
-		{
-				.dev_update = state_machine_dev_online_check,
-				.interval = STATE_MACHINE_DEVICE_MONITOR_INTERVAL,
-				.tick_cnt = 0
-		},
 //		{
 //				.dev_update = analog_output_test_timer_callback,
 //				.interval = ANANLOG_TEST_TIMER_UPDATE_INTERVAL,
@@ -105,12 +95,21 @@ time_task_t tasks[TASK_CNT] = {
 //				.interval = SOFT_SPI_TEST_INTERVAL,
 //				.tick_cnt = 0
 //		},
-
 //		{
 //				.dev_update = test_pin_out_timer_callback,
 //				.interval = PIN_OUT_TIMER_INTERVAL,
 //				.tick_cnt = 0
 //		},
+		{
+				.dev_update = led_toggle,
+				.interval = 500,
+				.tick_cnt = 0
+		},
+		{
+				.dev_update = state_machine_dev_online_check,
+				.interval = STATE_MACHINE_DEVICE_MONITOR_INTERVAL,
+				.tick_cnt = 0
+		},
 
 		{
 				.dev_update = keya_update,
@@ -132,13 +131,11 @@ time_task_t tasks[TASK_CNT] = {
 				.interval = REMOTER_CAN_RX_INTER,
 				.tick_cnt = 0
 		},
-
-
-//		{
-//				.dev_update = angle_speed_ctrl_update,
-//				.interval = ANGLE_SPEED_CTRL_UPDATE_MS,
-//				.tick_cnt = 0
-//		},
+		{
+				.dev_update = angle_speed_ctrl_update,
+				.interval = ANGLE_SPEED_CTRL_UPDATE_MS,
+				.tick_cnt = 0
+		},
 };
 
 void timer_init(void)

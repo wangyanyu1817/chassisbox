@@ -1,7 +1,7 @@
 /*
  * drv_keya_1t1.c
  *
- *  Created on: 2023Äê2ÔÂ10ÈÕ
+ *  Created on: 2023ï¿½ï¿½2ï¿½ï¿½10ï¿½ï¿½
  *      Author: wangyanyu
  */
 #include <log.h>
@@ -20,7 +20,7 @@
 
 
 char KEYANAME[] = "keya motor";
-uint8_t MOTORADDR[MOTOR_CNT]; // Ä¬ÈÏµØÖ·ÊÇÐòºÅ+1£¬Èç¹ûÆäËûµØÖ·±£´æµ½Õâ¸ö±äÁ¿ÖÐ
+uint8_t MOTORADDR[MOTOR_CNT]; // Ä¬ï¿½Ïµï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½+1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½æµ½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 KeYaState MOTORKEYA[MOTOR_CNT];
 uint32_t KEYA_CAN_SEND_BLOCK_TIMEOUT = KEYA_1T1_MOTOR_CAN_TX_TIMEOUT;
 uint32_t KEYA_DEV_TIMEOUT_MS = MOTOR_DEV_TIMEOUT;
@@ -63,7 +63,7 @@ int keya_init()
 	Result_t result = SUCCESS;
 
 	for(size_t i = 0; i < MOTOR_CNT; i++) {
-		MOTORKEYA[i].addr = i + 1; // TODO: ¸ÄµØÖ·
+		MOTORKEYA[i].addr = i + 1; // TODO: ï¿½Äµï¿½Ö·
 		MOTORKEYA[i].state = Installing;
 	}
 	keya_init_flag = true;
@@ -92,14 +92,15 @@ int keya_send_speed_once(size_t i, Speed speed)
 	status = yeka_send_can();
 	return (status == STATUS_SUCCESS) ? SUCCESS : MOTOR_SET_SPEED_FAILED_CODE;
 }
-void keya_send_speed(uint32_t speed[], uint8_t cnt)
+void keya_send_speed(int32_t speed[], uint8_t cnt)
 {
+	assert(speed != NULL);
 	assert(cnt >= MOTOR_CNT);
 	for(int i = 0; i < cnt; i++) {
 		keya_send_speed_once(i, speed[i]);
 	}
 }
-void keya_get_speed(float speed[], uint8_t cnt)
+void keya_get_speed(int32_t speed[], uint8_t cnt)
 {
 	assert(cnt >= MOTOR_CNT);
 	for(size_t i = 0; i < MOTOR_CNT; i++) {
@@ -113,9 +114,9 @@ void keya_update()
 	KeYaState *instance;
 //	for(size_t i = 0; i < MOTOR_CNT; i++) {
 //		if(i % 2 == 0){
-//			keya_send_speed(i, -500);
+//			keya_send_speed_once(i, -500);
 //		} else {
-//			keya_send_speed(i, 500);
+//			keya_send_speed_once(i, 500);
 //		}
 //	}
 	if(keya_init_flag != true) {
@@ -254,15 +255,15 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 	KeYaState *ins = NULL;
 	uint8_t *data = msg->data;
 
-	//²éÕÒ±äÁ¿
-	if(msg->msgId > KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE + MAX_CAN_NODE)) { // ÐÄÌø±¨ÎÄ
+	//ï¿½ï¿½ï¿½Ò±ï¿½ï¿½ï¿½
+	if(msg->msgId > KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE + MAX_CAN_NODE)) { // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE);
 		if(ins == NULL) {
 //			log_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->msgId, KEYA_1T1_MOTOR_HEARTBEAT_CAN_BASE);
 			return;
 		}
 		dev_online_update(&ins->online, KEYA_DEV_TIMEOUT_MS);
-	} else if(msg->msgId > KEYA_1T1_MOTOR_DEV_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_DEV_CAN_BASE + MAX_CAN_NODE)) { // Éè±¸±¨ÎÄ£¬°üÀ¨´íÎóÂë£¬Ê¹ÄÜ±êÖ¾£¬µçÑ¹
+	} else if(msg->msgId > KEYA_1T1_MOTOR_DEV_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_DEV_CAN_BASE + MAX_CAN_NODE)) { // ï¿½è±¸ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ë£¬Ê¹ï¿½Ü±ï¿½Ö¾ï¿½ï¿½ï¿½ï¿½Ñ¹
 		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_DEV_CAN_BASE);
 		if(ins == NULL) {
 //			log_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->msgId, KEYA_1T1_MOTOR_DEV_CAN_BASE);
@@ -275,7 +276,7 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 		dev->tem = data[6];
 		dev_online_update(&ins->online, KEYA_DEV_TIMEOUT_MS);
 
-	} else if(msg->msgId > KEYA_1T1_MOTOR_MOVE_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_MOVE_CAN_BASE + MAX_CAN_NODE)) { // ÔË¶¯±¨ÎÄ£¬°üÀ¨ËÙ¶È¡¢µçÁ÷¡¢Âö³å
+	} else if(msg->msgId > KEYA_1T1_MOTOR_MOVE_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_MOVE_CAN_BASE + MAX_CAN_NODE)) { // ï¿½Ë¶ï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ù¶È¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_MOVE_CAN_BASE);
 		if(ins == NULL) {
 //			log_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->msgId, KEYA_1T1_MOTOR_MOVE_CAN_BASE);
@@ -287,7 +288,7 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 		move->poi = data[7] << 24 | data[6] << 16 | data[5] << 8 | data[4];
 
 		dev_online_update(&ins->online, KEYA_DEV_TIMEOUT_MS);
-	} else if(msg->msgId > KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE && msg->msgId < (KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE + MAX_CAN_NODE)) { // sdo Ó¦´ð
+	} else if(msg->msgId > KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE && msg->msgId < (KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE + MAX_CAN_NODE)) { // sdo Ó¦ï¿½ï¿½
 		ins = CanFindIns(msg->msgId - KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE);
 		if(ins == NULL) {
 //			log_printf("keya can callback not find id 0x%lx, base id 0x%x\r\n", msg->msgId, KEYA_1T1_MOTOR_DEV_CAN_SDO_ACK_BASE);
@@ -307,7 +308,7 @@ void motor_keya_1t1_can_callback( flexcan_msgbuff_t *msg )
 //			}
 		}
 		dev_online_update(&ins->online, KEYA_DEV_TIMEOUT_MS);
-	} else if(msg->msgId > KEYA_1T1_MOTOR_UNUSE_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_UNUSE_CAN_BASE + MAX_CAN_NODE)) { // ²»ÐèÒª´¦Àí
+	} else if(msg->msgId > KEYA_1T1_MOTOR_UNUSE_CAN_BASE && msg->msgId < (KEYA_1T1_MOTOR_UNUSE_CAN_BASE + MAX_CAN_NODE)) { // ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½
 
 	} else {
 //		log_printf("unknown id. 0x%lx\r\n", msg->msgId);
@@ -368,13 +369,13 @@ static void keya_disable(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t
 static void keya_pdo_speed(Speed s, uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len)
 {
 
-	if(!((uint32_t)abs(s) <= MOTOR_MAX_SPEED)) {
-		log_printf("keya speed should less than %d, its %ld failed", MOTOR_MAX_SPEED ,s);
+	if(((int32_t)abs(s) > MOTOR_MAX_SPEED)) {
+		log_printf("keya speed should less than %d, its %ld \r\n", MOTOR_MAX_SPEED ,s);
 	}
 	if(s > 1500) s = 1500;
 	if(s < -1500 ) s = -1500;
 //	assert((uint32_t)abs(s) <= MOTOR_MAX_SPEED);
-	Speed target = (int)round((float)s / MOTOR_MAX_SPEED * 10000); // TODO: ËÙ¶È¹éÒ»»¯
+	Speed target = (int)round((float)s / MOTOR_MAX_SPEED * 10000); // TODO: ï¿½Ù¶È¹ï¿½Ò»ï¿½ï¿½
 //	Speed target = s;
 	assert(yeka_check_can_arg(id, data, data_len) != 0);
 	*id = dev_id + 0x200;

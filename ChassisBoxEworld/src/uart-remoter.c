@@ -19,6 +19,7 @@
 
 #include "can-mailbox.h"
 
+uint8_t DEF_REMOTER[REMOTER_MSG_RECV_MAX_LEN] = {0xaa, 0x55, 0x81, 0xff, 0xe0, 0x7f, 0x7f, 0x66, 0x63, 0xe, };
 static uint8_t SendData[REMOTER_MSG_SEND_MAX_LEN];
 static uint8_t RecvData[REMOTER_MSG_RECV_MAX_LEN];
 static uint8_t recv_data;
@@ -146,32 +147,31 @@ void uart_remoter_rx_handle()
 //	if(status != STATUS_SUCCESS){
 //		return;
 //	}
-	log_printf("uart remoter recv: %d, interrupt cnt %d\r\n", recv_len, interrupt_cnt);
+//	log_printf("uart remoter recv: %d, interrupt cnt %d\r\n", recv_len, interrupt_cnt);
 	if(recv_len != REMOTER_MSG_RECV_MAX_LEN){
 		return;
 	}
+//	log_printf("uart remoter recv: %d, interrupt cnt %d\r\n", recv_len, interrupt_cnt);
 	if(do_crc(ins->state.data, REMOTER_MSG_RECV_MAX_LEN) == 0) {
 		dev_online_update(&ins->online, REMOTER_CONFIG_ONLINE_TIMEOUT);
 	} else {
 		log_printf("uart remoter crc failed\r\n");
 		print_recv_data(&ins->state.bit,REMOTER_MSG_RECV_MAX_LEN);
+		memcpy(ins->state.data, DEF_REMOTER, REMOTER_MSG_RECV_MAX_LEN);
 		return;
 	}
-
-    if(false == dev_online_check(&ins->online, REMOTER_CONFIG_ONLINE_TIMEOUT)) {
-//    	if(operate == state_machine_get_state() || emergency == state_machine_get_state()) {
-    		state_machine_update(remoter_offline);
-//    	}
-    }
-	if(ins->state.bit.button.bit.estop == true) {
-		if(state_machine_get_state() == operate) {
-			state_machine_update(estop_enable);
-		}
-	} else {
+	ins->state.bit.button.bit.estop = ((ins->state.bit.button.bit.estop == false) ? true : false);
+	if(ins->state.bit.button.bit.estop == false) {
 		if(state_machine_get_state() == emergency) {
 			state_machine_update(estop_disable);
 		}
+	} else {
+		if(state_machine_get_state() == operate) {
+//			print_recv_data(&ins->state.bit,REMOTER_MSG_RECV_MAX_LEN);
+			state_machine_update(estop_enable);
+		}
 	}
+
 //	log_printf(" ")
 //	print_senddata(&ins->control.bit, REMOTER_MSG_SEND_MAX_LEN);
 //	print_recv_data(&ins->state.bit,REMOTER_MSG_RECV_MAX_LEN);
@@ -192,16 +192,33 @@ void uart_remoter_update()
 
 	LPUART_DRV_SendDataBlocking(UART_REMOTER_INS, data, REMOTER_MSG_SEND_MAX_LEN, REMOTER_UART_SEND_BLOCK_TIMEOUT);
 
+    if(false == dev_online_check(&ins->online, REMOTER_CONFIG_ONLINE_TIMEOUT)) {
+		state_machine_update(remoter_offline);
+		return;
+    }
+	if(state_machine_get_state() == halt) {
+		if(ins->state.bit.rocke_left > 130 || ins->state.bit.rocke_left < 125) {
+			state_machine_update(speed_up);
+		}
+	}
 //	LPUART_DRV_ReceiveDataPolling(UART_REMOTER_INS, ins->state.data, REMOTER_MSG_RECV_MAX_LEN);
 //	log_printf("start recv poll\r\n");
 //	log_printf("end uart tx\r\n");
 }
 
-void uart_remoter_get_arg(uint8_t *speed, uint8_t *angle)
+void uart_remoter_get_arg(float *speed, float *angle)
 {
 	UART_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
-	*speed = ins->state.bit.rocke_left;
-	*angle = ins->state.bit.rocke_right;
+	uint8_t data = 0;
+	float temp = 0.0;
+
+	temp = (((float)(ins->state.bit.rocke_left) / 128) - 1);
+	temp /= 0.75;
+	*speed = (abs(temp) < 0.1 ) ? 0.0 : temp;
+
+	temp = (((float)(ins->state.bit.rocke_left) / 128) - 1);
+	temp /= 0.75;
+	*angle = (abs(temp) < 0.1 ) ? 0.0 : temp;
 }
 
 static void print_senddata(const uint8_t data[], size_t length)

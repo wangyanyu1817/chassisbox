@@ -12,19 +12,27 @@
 #define ANGLE_SPEED_CTRL_ACCELERATION (1f)
 #define ANGLE_SPEED_CTRL_DECELERATION (1f)
 
-#define ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE (2.0f)
+#define ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE (0.93f)
 //#define ANGLE_SPPED_CTRL_AXLE_BACK_CENTER_DISTANCE (2.0f) // 前后一样长
 #define ANGLE_SPPED_CTRL_WHEEL_DIAMETER (0.4f)
 
-#define ANGLE_SPPED_CTRL_WHEELS_DISTANCE (2.0f)
-#define ANGLE_SPPED_CTRL_ANGLE_MAX (45f)
-#define ANGLE_SPPED_CTRL_ANGLE_P (0.5f)
-#define ANGLE_SPEED_CTRL_SPEED_P (0.1f)
-#define ANGLE_SPEED_CTRL_OMEGA_MAX (0.1) // 0 ~ 1
+#define ANGLE_SPPED_CTRL_WHEELS_DISTANCE (0.99f)
+#define ANGLE_SPPED_CTRL_ANGLE_MAX (30.0)
+#define ANGLE_SPPED_CTRL_ANGLE_P (0.25f)
+#define ANGLE_SPPED_CTRL_ANGLE_I (0.002f)
+
+#define ANGLE_SPEED_CTRL_SPEED_P (0.15f)
+#define ANGLE_SPEED_CTRL_SPEED_I (0.002f)
+
+#define ANGLE_SPEED_CTRL_OMEGA_MAX (1) // 0 ~ 1
 //#define ANGLE_SPPED_CTRL_SPEED_MAX (10)
 #define ANGLE_SPEED_CTRL_MOTOR_DISTANCE (0.5f)
 
-#define PI (3.1415926f)
+#define ANGLE_SPEED_CTRL_ANGLE_READY_MAX (0.19634f) // 5 deg to rad
+#define ANGLE_SPEED_CTRL_ANGLE_ADJUST_SPEED_MAX (1.5707f) // 90 deg ~ 1500 motor adjust speed
+
+//#define PI (3.1415926f)
+#define PI (acos(-1))
 
 #define ANGLE_RAD(angle) ( angle / 180 * PI)
 #define RAD_ANGLE(rad) (rad / PI * 180)
@@ -33,13 +41,15 @@
 #define ANGLE_SPEED_CTRL_WHEEL_CNT (4)
 #define ANGLE_SPEED_CTRL_MOTOR_CNT (8)
 
-#define ANGLE_SPEED_CTRL_UPDATE_MS (20U)
+#define ANGLE_SPEED_CTRL_UPDATE_MS (3U)
 
 typedef struct {
 	float target_angle;
 	float target_speed;
+	float last_front_axle_center_angle_diff[3];
 	float cur_front_axle_center_angle;
 	float next_front_axle_center_angle;
+	float last_front_axle_center_speed_diff[3];
 	float cur_front_axle_center_speed;
 	float next_front_axle_center_speed;
 

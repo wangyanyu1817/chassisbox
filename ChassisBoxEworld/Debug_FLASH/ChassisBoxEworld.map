@@ -1,29 +1,45 @@
 Archive member included to satisfy reference by file (symbol)
 
-D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_atan.o)
-                              ./src/angle-speed-ctrl.o (atan)
-D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_cos.o)
-                              ./src/angle-speed-ctrl.o (cos)
-D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
-                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_atan.o) (fabs)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_atan.o)
+                              ./src/angle-speed-ctrl.o (atanf)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_cos.o)
+                              ./src/angle-speed-ctrl.o (cosf)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_fabs.o)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_atan.o) (fabsf)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_sin.o)
+                              ./src/angle-speed-ctrl.o (sinf)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_tan.o)
+                              ./src/angle-speed-ctrl.o (tanf)
 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_round.o)
                               ./src/angle-speed-ctrl.o (round)
 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o)
                               ./src/angle-speed-ctrl.o (sin)
-D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_tan.o)
-                              ./src/angle-speed-ctrl.o (tan)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-ef_rem_pio2.o)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_cos.o) (__ieee754_rem_pio2f)
 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
-                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_cos.o) (__ieee754_rem_pio2)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o) (__ieee754_rem_pio2)
 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_cos.o)
-                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_cos.o) (__kernel_cos)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o) (__kernel_cos)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_cos.o)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_cos.o) (__kernel_cosf)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-ef_rem_pio2.o) (__kernel_rem_pio2f)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_sin.o)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_cos.o) (__kernel_sinf)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_tan.o)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_tan.o) (__kernel_tanf)
 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
                               D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o) (__kernel_rem_pio2)
 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_sin.o)
-                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_cos.o) (__kernel_sin)
-D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_tan.o)
-                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_tan.o) (__kernel_tan)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o) (__kernel_sin)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o) (fabs)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_floor.o)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o) (floorf)
 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_floor.o)
                               D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o) (floor)
+D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_scalbn.o)
+                              D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o) (scalbnf)
 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_scalbn.o)
                               D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o) (scalbn)
 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_addsubdf3.o)
@@ -42,8 +58,6 @@ d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/a
                               d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_aeabi_uldivmod.o) (__udivmoddi4)
 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_dvmd_tls.o)
                               d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_aeabi_uldivmod.o) (__aeabi_ldiv0)
-D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abs.o)
-                              ./src/uart-remoter.o (abs)
 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
                               ./src/adc-ad7190.o (__assert_func)
 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-exit.o)
@@ -3210,6 +3224,12 @@ Discarded input sections
  .text          0x00000000        0x0 ./src/angle-speed-ctrl.o
  .data          0x00000000        0x0 ./src/angle-speed-ctrl.o
  .bss           0x00000000        0x0 ./src/angle-speed-ctrl.o
+ .data.ANGLE_DIR
+                0x00000000       0x10 ./src/angle-speed-ctrl.o
+ .text.angel_speed_ctrl_speed_normailzation
+                0x00000000       0x94 ./src/angle-speed-ctrl.o
+ .rodata.__func__.10457
+                0x00000000       0x25 ./src/angle-speed-ctrl.o
  .debug_macro   0x00000000      0x8d4 ./src/angle-speed-ctrl.o
  .debug_macro   0x00000000       0x22 ./src/angle-speed-ctrl.o
  .debug_macro   0x00000000       0x4c ./src/angle-speed-ctrl.o
@@ -4049,7 +4069,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x64 ./src/main.o
  .debug_macro   0x00000000       0x28 ./src/main.o
  .debug_macro   0x00000000       0x16 ./src/main.o
- .debug_macro   0x00000000       0x70 ./src/main.o
+ .debug_macro   0x00000000       0x88 ./src/main.o
  .debug_macro   0x00000000       0x76 ./src/main.o
  .group         0x00000000        0xc ./src/pin-ctrl.o
  .group         0x00000000        0xc ./src/pin-ctrl.o
@@ -4503,10 +4523,14 @@ Discarded input sections
                 0x00000000       0x78 ./src/uart-remoter.o
  .text.test_union_mmap
                 0x00000000      0x4c4 ./src/uart-remoter.o
+ .text.print_recv_data
+                0x00000000      0x17c ./src/uart-remoter.o
  .bss.last_status.10066
                 0x00000000        0x2 ./src/uart-remoter.o
- .rodata.__func__.10089
+ .rodata.__func__.10088
                 0x00000000        0xf ./src/uart-remoter.o
+ .rodata.__func__.10170
+                0x00000000       0x10 ./src/uart-remoter.o
  .debug_macro   0x00000000      0x8d4 ./src/uart-remoter.o
  .debug_macro   0x00000000       0x22 ./src/uart-remoter.o
  .debug_macro   0x00000000       0x56 ./src/uart-remoter.o
@@ -4610,10 +4634,6 @@ Discarded input sections
                 0x00000000       0x90 ./src/util.o
  .text.ring_queue_test
                 0x00000000       0xd8 ./src/util.o
- .text.ring_queue_clear
-                0x00000000       0x3c ./src/util.o
- .rodata.__func__.9461
-                0x00000000       0x11 ./src/util.o
  .debug_macro   0x00000000      0x8d4 ./src/util.o
  .debug_macro   0x00000000       0x10 ./src/util.o
  .debug_macro   0x00000000       0x79 ./src/util.o
@@ -4719,42 +4739,66 @@ Discarded input sections
  .debug_macro   0x00000000       0x9a ./src/version.o
  .debug_macro   0x00000000       0x28 ./src/version.o
  .debug_macro   0x00000000       0x16 ./src/version.o
- .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_atan.o)
- .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_atan.o)
- .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_atan.o)
- .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_cos.o)
- .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_cos.o)
- .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_cos.o)
- .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
- .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
- .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_atan.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_atan.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_atan.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_cos.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_cos.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_cos.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_fabs.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_fabs.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_fabs.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_sin.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_sin.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_sin.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_tan.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_tan.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_tan.o)
  .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_round.o)
  .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_round.o)
  .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_round.o)
  .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o)
  .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o)
  .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o)
- .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_tan.o)
- .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_tan.o)
- .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_tan.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-ef_rem_pio2.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-ef_rem_pio2.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-ef_rem_pio2.o)
  .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
  .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
  .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
  .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_cos.o)
  .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_cos.o)
  .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_cos.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_cos.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_cos.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_cos.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_sin.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_sin.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_sin.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_tan.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_tan.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_tan.o)
  .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
  .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
  .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
  .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_sin.o)
  .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_sin.o)
  .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_sin.o)
- .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_tan.o)
- .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_tan.o)
- .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_tan.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_floor.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_floor.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_floor.o)
  .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_floor.o)
  .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_floor.o)
  .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_floor.o)
+ .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_scalbn.o)
+ .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_scalbn.o)
+ .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_scalbn.o)
  .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_scalbn.o)
  .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_scalbn.o)
  .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_scalbn.o)
@@ -4787,9 +4831,6 @@ Discarded input sections
  .bss           0x00000000        0x0 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_dvmd_tls.o)
  .ARM.attributes
                 0x00000000       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_dvmd_tls.o)
- .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abs.o)
- .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abs.o)
- .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abs.o)
  .text          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
  .data          0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
  .bss           0x00000000        0x0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
@@ -5109,7 +5150,7 @@ LOAD d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/
  .FlashConfig   0x00000400       0x10 ./Project_Settings/Startup_Code/startup_S32K144.o
                 0x00000410                . = ALIGN (0x4)
 
-.text           0x00000410    0x10520
+.text           0x00000410    0x10e58
                 0x00000410                . = ALIGN (0x4)
  *(.text)
  .text          0x00000410       0x6c ./Project_Settings/Startup_Code/startup_S32K144.o
@@ -6176,594 +6217,616 @@ LOAD d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/
  .text.angle_speed_ctrl_init
                 0x0000a500       0xa0 ./src/angle-speed-ctrl.o
                 0x0000a500                angle_speed_ctrl_init
- .text.angel_speed_ctrl_speed_normailzation
-                0x0000a5a0       0x94 ./src/angle-speed-ctrl.o
  .text.angle_speed_ctrl_update
-                0x0000a634       0xc8 ./src/angle-speed-ctrl.o
-                0x0000a634                angle_speed_ctrl_update
- *fill*         0x0000a6fc        0x4 
+                0x0000a5a0       0xb0 ./src/angle-speed-ctrl.o
+                0x0000a5a0                angle_speed_ctrl_update
  .text.angle_speed_ctrl_calc
-                0x0000a700      0x610 ./src/angle-speed-ctrl.o
+                0x0000a650      0x718 ./src/angle-speed-ctrl.o
  .text.DevAssert
-                0x0000ad10       0x22 ./src/can0.o
- *fill*         0x0000ad32        0x2 
+                0x0000ad68       0x22 ./src/can0.o
+ *fill*         0x0000ad8a        0x2 
  .text.can0_event_callback
-                0x0000ad34       0x4c ./src/can0.o
-                0x0000ad34                can0_event_callback
+                0x0000ad8c       0x4c ./src/can0.o
+                0x0000ad8c                can0_event_callback
  .text.can0_error_callback
-                0x0000ad80       0x2c ./src/can0.o
-                0x0000ad80                can0_error_callback
+                0x0000add8       0x2c ./src/can0.o
+                0x0000add8                can0_error_callback
  .text.can0_init
-                0x0000adac       0xc0 ./src/can0.o
-                0x0000adac                can0_init
+                0x0000ae04       0xc0 ./src/can0.o
+                0x0000ae04                can0_init
  .text.DevAssert
-                0x0000ae6c       0x22 ./src/can1.o
- *fill*         0x0000ae8e        0x2 
+                0x0000aec4       0x22 ./src/can1.o
+ *fill*         0x0000aee6        0x2 
  .text.can1_event_callback
-                0x0000ae90       0x4c ./src/can1.o
-                0x0000ae90                can1_event_callback
+                0x0000aee8       0x4c ./src/can1.o
+                0x0000aee8                can1_event_callback
  .text.can1_error_callback
-                0x0000aedc       0x2c ./src/can1.o
-                0x0000aedc                can1_error_callback
+                0x0000af34       0x2c ./src/can1.o
+                0x0000af34                can1_error_callback
  .text.can1_init
-                0x0000af08       0xc4 ./src/can1.o
-                0x0000af08                can1_init
+                0x0000af60       0xc4 ./src/can1.o
+                0x0000af60                can1_init
  .text.can2_event_callback
-                0x0000afcc       0x30 ./src/can2.o
-                0x0000afcc                can2_event_callback
+                0x0000b024       0x30 ./src/can2.o
+                0x0000b024                can2_event_callback
  .text.can2_error_callback
-                0x0000affc       0x2c ./src/can2.o
-                0x0000affc                can2_error_callback
+                0x0000b054       0x2c ./src/can2.o
+                0x0000b054                can2_error_callback
  .text.can2_init
-                0x0000b028       0x40 ./src/can2.o
-                0x0000b028                can2_init
+                0x0000b080       0x40 ./src/can2.o
+                0x0000b080                can2_init
  .text.yeka_check_can_arg
-                0x0000b068       0x40 ./src/drv-keya-1t1.o
+                0x0000b0c0       0x40 ./src/drv-keya-1t1.o
  .text.yeka_send_can
-                0x0000b0a8       0x48 ./src/drv-keya-1t1.o
+                0x0000b100       0x48 ./src/drv-keya-1t1.o
  .text.keya_init
-                0x0000b0f0       0x68 ./src/drv-keya-1t1.o
-                0x0000b0f0                keya_init
+                0x0000b148       0x68 ./src/drv-keya-1t1.o
+                0x0000b148                keya_init
  .text.keya_start
-                0x0000b158       0x3c ./src/drv-keya-1t1.o
-                0x0000b158                keya_start
+                0x0000b1b0       0x3c ./src/drv-keya-1t1.o
+                0x0000b1b0                keya_start
  .text.keya_send_speed_once
-                0x0000b194       0x58 ./src/drv-keya-1t1.o
-                0x0000b194                keya_send_speed_once
+                0x0000b1ec       0x58 ./src/drv-keya-1t1.o
+                0x0000b1ec                keya_send_speed_once
  .text.keya_send_speed
-                0x0000b1ec       0x70 ./src/drv-keya-1t1.o
-                0x0000b1ec                keya_send_speed
+                0x0000b244       0x70 ./src/drv-keya-1t1.o
+                0x0000b244                keya_send_speed
  .text.keya_get_speed
-                0x0000b25c       0x64 ./src/drv-keya-1t1.o
-                0x0000b25c                keya_get_speed
+                0x0000b2b4       0x64 ./src/drv-keya-1t1.o
+                0x0000b2b4                keya_get_speed
  .text.keya_update
-                0x0000b2c0      0x15c ./src/drv-keya-1t1.o
-                0x0000b2c0                keya_update
+                0x0000b318      0x15c ./src/drv-keya-1t1.o
+                0x0000b318                keya_update
  .text.keya_reset
-                0x0000b41c       0x28 ./src/drv-keya-1t1.o
-                0x0000b41c                keya_reset
+                0x0000b474       0x28 ./src/drv-keya-1t1.o
+                0x0000b474                keya_reset
  .text.keya_reset_one
-                0x0000b444       0x1c ./src/drv-keya-1t1.o
+                0x0000b49c       0x1c ./src/drv-keya-1t1.o
  .text.keya_stop
-                0x0000b460       0x28 ./src/drv-keya-1t1.o
-                0x0000b460                keya_stop
+                0x0000b4b8       0x28 ./src/drv-keya-1t1.o
+                0x0000b4b8                keya_stop
  .text.keya_stop_one
-                0x0000b488       0x6c ./src/drv-keya-1t1.o
-                0x0000b488                keya_stop_one
+                0x0000b4e0       0x6c ./src/drv-keya-1t1.o
+                0x0000b4e0                keya_stop_one
  .text.keya_is_online
-                0x0000b4f4       0x4c ./src/drv-keya-1t1.o
-                0x0000b4f4                keya_is_online
+                0x0000b54c       0x4c ./src/drv-keya-1t1.o
+                0x0000b54c                keya_is_online
  .text.CanFindIns
-                0x0000b540       0x68 ./src/drv-keya-1t1.o
-                0x0000b540                CanFindIns
+                0x0000b598       0x68 ./src/drv-keya-1t1.o
+                0x0000b598                CanFindIns
  .text.motor_keya_1t1_can_callback
-                0x0000b5a8      0x210 ./src/drv-keya-1t1.o
-                0x0000b5a8                motor_keya_1t1_can_callback
+                0x0000b600      0x210 ./src/drv-keya-1t1.o
+                0x0000b600                motor_keya_1t1_can_callback
  .text.keya_set_pdo_period
-                0x0000b7b8       0x90 ./src/drv-keya-1t1.o
+                0x0000b810       0x90 ./src/drv-keya-1t1.o
  .text.keya_net_node_start
-                0x0000b848       0x36 ./src/drv-keya-1t1.o
- *fill*         0x0000b87e        0x2 
+                0x0000b8a0       0x36 ./src/drv-keya-1t1.o
+ *fill*         0x0000b8d6        0x2 
  .text.keya_enable
-                0x0000b880       0x90 ./src/drv-keya-1t1.o
+                0x0000b8d8       0x90 ./src/drv-keya-1t1.o
  .text.keya_disable
-                0x0000b910       0x90 ./src/drv-keya-1t1.o
+                0x0000b968       0x90 ./src/drv-keya-1t1.o
  .text.keya_pdo_speed
-                0x0000b9a0      0x124 ./src/drv-keya-1t1.o
+                0x0000b9f8      0x120 ./src/drv-keya-1t1.o
  .text.enc_oid_init
-                0x0000bac4       0x64 ./src/enc-oid.o
-                0x0000bac4                enc_oid_init
+                0x0000bb18       0x64 ./src/enc-oid.o
+                0x0000bb18                enc_oid_init
  .text.enc_oid_start
-                0x0000bb28       0x50 ./src/enc-oid.o
-                0x0000bb28                enc_oid_start
+                0x0000bb7c       0x50 ./src/enc-oid.o
+                0x0000bb7c                enc_oid_start
+ *fill*         0x0000bbcc        0x4 
  .text.encoder_oid_can_callback
-                0x0000bb78      0x118 ./src/enc-oid.o
-                0x0000bb78                encoder_oid_can_callback
+                0x0000bbd0      0x118 ./src/enc-oid.o
+                0x0000bbd0                encoder_oid_can_callback
  .text.enc_oid_get_degree
-                0x0000bc90       0x78 ./src/enc-oid.o
-                0x0000bc90                enc_oid_get_degree
+                0x0000bce8       0x78 ./src/enc-oid.o
+                0x0000bce8                enc_oid_get_degree
  .text.enc_oid_is_online
-                0x0000bd08       0x50 ./src/enc-oid.o
-                0x0000bd08                enc_oid_is_online
+                0x0000bd60       0x50 ./src/enc-oid.o
+                0x0000bd60                enc_oid_is_online
  .text.enc_oid_update
-                0x0000bd58       0x24 ./src/enc-oid.o
-                0x0000bd58                enc_oid_update
+                0x0000bdb0       0x24 ./src/enc-oid.o
+                0x0000bdb0                enc_oid_update
  .text.can2_printf
-                0x0000bd7c       0xb0 ./src/log.o
-                0x0000bd7c                can2_printf
+                0x0000bdd4       0xb0 ./src/log.o
+                0x0000bdd4                can2_printf
  .text.DevAssert
-                0x0000be2c       0x22 ./src/main.o
- *fill*         0x0000be4e        0x2 
+                0x0000be84       0x22 ./src/main.o
+ *fill*         0x0000bea6        0x2 
  .text.timer_run
-                0x0000be50      0x118 ./src/main.o
-                0x0000be50                timer_run
+                0x0000bea8      0x118 ./src/main.o
+                0x0000bea8                timer_run
  .text.led_toggle
-                0x0000bf68       0x18 ./src/main.o
-                0x0000bf68                led_toggle
- .text.main     0x0000bf80       0x90 ./src/main.o
-                0x0000bf80                main
+                0x0000bfc0       0x18 ./src/main.o
+                0x0000bfc0                led_toggle
+ .text.main     0x0000bfd8       0x90 ./src/main.o
+                0x0000bfd8                main
  .text.default_handle
-                0x0000c010       0x1c ./src/state-machine.o
+                0x0000c068       0x1c ./src/state-machine.o
  .text.self_check_ok_handle
-                0x0000c02c       0x10 ./src/state-machine.o
+                0x0000c084       0x10 ./src/state-machine.o
  .text.reset_handle
-                0x0000c03c       0x10 ./src/state-machine.o
+                0x0000c094       0x10 ./src/state-machine.o
  .text.state_machine_dev_online_check
-                0x0000c04c       0xa0 ./src/state-machine.o
-                0x0000c04c                state_machine_dev_online_check
+                0x0000c0a4       0xa0 ./src/state-machine.o
+                0x0000c0a4                state_machine_dev_online_check
  .text.state_machine_find_trans
-                0x0000c0ec       0x76 ./src/state-machine.o
- *fill*         0x0000c162        0x2 
+                0x0000c144       0x76 ./src/state-machine.o
+ *fill*         0x0000c1ba        0x2 
  .text.state_machine_struct_init
-                0x0000c164       0x5c ./src/state-machine.o
+                0x0000c1bc       0x5c ./src/state-machine.o
  .text.state_machine_struct_update
-                0x0000c1c0       0x4c ./src/state-machine.o
+                0x0000c218       0x4c ./src/state-machine.o
  .text.state_machine_init
-                0x0000c20c       0x1c ./src/state-machine.o
-                0x0000c20c                state_machine_init
+                0x0000c264       0x1c ./src/state-machine.o
+                0x0000c264                state_machine_init
  .text.state_machine_update
-                0x0000c228       0x20 ./src/state-machine.o
-                0x0000c228                state_machine_update
+                0x0000c280       0x20 ./src/state-machine.o
+                0x0000c280                state_machine_update
  .text.state_machine_get_state
-                0x0000c248       0x18 ./src/state-machine.o
-                0x0000c248                state_machine_get_state
+                0x0000c2a0       0x18 ./src/state-machine.o
+                0x0000c2a0                state_machine_get_state
  .text.uart_remoter_is_online
-                0x0000c260       0x30 ./src/uart-remoter.o
-                0x0000c260                uart_remoter_is_online
+                0x0000c2b8       0x30 ./src/uart-remoter.o
+                0x0000c2b8                uart_remoter_is_online
  .text.uart_remoter_init
-                0x0000c290       0x68 ./src/uart-remoter.o
-                0x0000c290                uart_remoter_init
+                0x0000c2e8       0x68 ./src/uart-remoter.o
+                0x0000c2e8                uart_remoter_init
  .text.uart_remoter_callback
-                0x0000c2f8       0x48 ./src/uart-remoter.o
-                0x0000c2f8                uart_remoter_callback
+                0x0000c350       0x48 ./src/uart-remoter.o
+                0x0000c350                uart_remoter_callback
  .text.uart_remoter_rx_handle
-                0x0000c340       0xe8 ./src/uart-remoter.o
-                0x0000c340                uart_remoter_rx_handle
+                0x0000c398       0xe0 ./src/uart-remoter.o
+                0x0000c398                uart_remoter_rx_handle
  .text.uart_remoter_update
-                0x0000c428       0x98 ./src/uart-remoter.o
-                0x0000c428                uart_remoter_update
+                0x0000c478       0x98 ./src/uart-remoter.o
+                0x0000c478                uart_remoter_update
  .text.uart_remoter_get_arg
-                0x0000c4c0      0x100 ./src/uart-remoter.o
-                0x0000c4c0                uart_remoter_get_arg
- .text.print_recv_data
-                0x0000c5c0      0x17c ./src/uart-remoter.o
+                0x0000c510       0xe8 ./src/uart-remoter.o
+                0x0000c510                uart_remoter_get_arg
  .text.dev_online_update
-                0x0000c73c       0x5c ./src/util.o
-                0x0000c73c                dev_online_update
+                0x0000c5f8       0x5c ./src/util.o
+                0x0000c5f8                dev_online_update
  .text.dev_online_check
-                0x0000c798       0x7c ./src/util.o
-                0x0000c798                dev_online_check
+                0x0000c654       0x7c ./src/util.o
+                0x0000c654                dev_online_check
  .text.ring_queue_init
-                0x0000c814       0x58 ./src/util.o
-                0x0000c814                ring_queue_init
+                0x0000c6d0       0x58 ./src/util.o
+                0x0000c6d0                ring_queue_init
  .text.ring_queue_write
-                0x0000c86c      0x17c ./src/util.o
-                0x0000c86c                ring_queue_write
+                0x0000c728      0x17c ./src/util.o
+                0x0000c728                ring_queue_write
  .text.ring_queue_read
-                0x0000c9e8      0x1c0 ./src/util.o
-                0x0000c9e8                ring_queue_read
- .text.do_crc   0x0000cba8       0x70 ./src/util.o
-                0x0000cba8                do_crc
+                0x0000c8a4      0x1c0 ./src/util.o
+                0x0000c8a4                ring_queue_read
+ .text.ring_queue_clear
+                0x0000ca64       0x3c ./src/util.o
+                0x0000ca64                ring_queue_clear
+ .text.do_crc   0x0000caa0       0x70 ./src/util.o
+                0x0000caa0                do_crc
  .text.print_version
-                0x0000cc18       0x6c ./src/version.o
-                0x0000cc18                print_version
- *fill*         0x0000cc84        0x4 
- .text.atan     0x0000cc88      0x350 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_atan.o)
-                0x0000cc88                atan
- .text.cos      0x0000cfd8       0x88 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_cos.o)
-                0x0000cfd8                cos
- .text.fabs     0x0000d060        0xe D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
-                0x0000d060                fabs
- *fill*         0x0000d06e        0x2 
- .text.round    0x0000d070       0x94 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_round.o)
-                0x0000d070                round
- *fill*         0x0000d104        0x4 
- .text.sin      0x0000d108       0x90 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o)
-                0x0000d108                sin
- .text.tan      0x0000d198       0x60 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_tan.o)
-                0x0000d198                tan
+                0x0000cb10       0x6c ./src/version.o
+                0x0000cb10                print_version
+ .text.atanf    0x0000cb7c      0x1a4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_atan.o)
+                0x0000cb7c                atanf
+ .text.cosf     0x0000cd20       0x80 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_cos.o)
+                0x0000cd20                cosf
+ .text.fabsf    0x0000cda0        0xe D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_fabs.o)
+                0x0000cda0                fabsf
+ *fill*         0x0000cdae        0x2 
+ .text.sinf     0x0000cdb0       0x84 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_sin.o)
+                0x0000cdb0                sinf
+ .text.tanf     0x0000ce34       0x50 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_tan.o)
+                0x0000ce34                tanf
+ .text.round    0x0000ce84       0x94 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_round.o)
+                0x0000ce84                round
+ .text.sin      0x0000cf18       0x90 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o)
+                0x0000cf18                sin
+ .text.__ieee754_rem_pio2f
+                0x0000cfa8      0x258 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-ef_rem_pio2.o)
+                0x0000cfa8                __ieee754_rem_pio2f
  .text.__ieee754_rem_pio2
-                0x0000d1f8      0x3e4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
-                0x0000d1f8                __ieee754_rem_pio2
- *fill*         0x0000d5dc        0x4 
+                0x0000d200      0x3e4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
+                0x0000d200                __ieee754_rem_pio2
+ *fill*         0x0000d5e4        0x4 
  .text.__kernel_cos
-                0x0000d5e0      0x1cc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_cos.o)
-                0x0000d5e0                __kernel_cos
- *fill*         0x0000d7ac        0x4 
+                0x0000d5e8      0x1cc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_cos.o)
+                0x0000d5e8                __kernel_cos
+ .text.__kernel_cosf
+                0x0000d7b4       0xbc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_cos.o)
+                0x0000d7b4                __kernel_cosf
+ .text.__kernel_rem_pio2f
+                0x0000d870      0x4bc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o)
+                0x0000d870                __kernel_rem_pio2f
+ .text.__kernel_sinf
+                0x0000dd2c       0x90 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_sin.o)
+                0x0000dd2c                __kernel_sinf
+ .text.__kernel_tanf
+                0x0000ddbc      0x1c8 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_tan.o)
+                0x0000ddbc                __kernel_tanf
+ *fill*         0x0000df84        0x4 
  .text.__kernel_rem_pio2
-                0x0000d7b0      0x69c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
-                0x0000d7b0                __kernel_rem_pio2
- *fill*         0x0000de4c        0x4 
+                0x0000df88      0x69c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
+                0x0000df88                __kernel_rem_pio2
+ *fill*         0x0000e624        0x4 
  .text.__kernel_sin
-                0x0000de50      0x174 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_sin.o)
-                0x0000de50                __kernel_sin
- *fill*         0x0000dfc4        0x4 
- .text.__kernel_tan
-                0x0000dfc8      0x3a0 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_tan.o)
-                0x0000dfc8                __kernel_tan
- .text.floor    0x0000e368      0x108 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_floor.o)
-                0x0000e368                floor
- .text.scalbn   0x0000e470      0x10c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_scalbn.o)
-                0x0000e470                scalbn
- .text.abs      0x0000e57c        0x8 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abs.o)
-                0x0000e57c                abs
+                0x0000e628      0x174 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_sin.o)
+                0x0000e628                __kernel_sin
+ .text.fabs     0x0000e79c        0xe D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
+                0x0000e79c                fabs
+ *fill*         0x0000e7aa        0x2 
+ .text.floorf   0x0000e7ac       0x84 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_floor.o)
+                0x0000e7ac                floorf
+ .text.floor    0x0000e830      0x108 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_floor.o)
+                0x0000e830                floor
+ .text.scalbnf  0x0000e938       0xe4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_scalbn.o)
+                0x0000e938                scalbnf
+ *fill*         0x0000ea1c        0x4 
+ .text.scalbn   0x0000ea20      0x10c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_scalbn.o)
+                0x0000ea20                scalbn
  .text.__assert_func
-                0x0000e584       0x3c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
-                0x0000e584                __assert_func
- .text.fprintf  0x0000e5c0       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fprintf.o)
-                0x0000e5c0                fiprintf
-                0x0000e5c0                fprintf
- .text.memcpy   0x0000e5e4       0x1c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memcpy-stub.o)
-                0x0000e5e4                memcpy
- .text.memset   0x0000e600       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memset.o)
-                0x0000e600                memset
+                0x0000eb2c       0x3c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
+                0x0000eb2c                __assert_func
+ .text.fprintf  0x0000eb68       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fprintf.o)
+                0x0000eb68                fiprintf
+                0x0000eb68                fprintf
+ .text.memcpy   0x0000eb8c       0x1c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memcpy-stub.o)
+                0x0000eb8c                memcpy
+ .text.memset   0x0000eba8       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memset.o)
+                0x0000eba8                memset
  .text.__sfputc_r
-                0x0000e610       0x30 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
+                0x0000ebb8       0x30 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
  .text.__sfputs_r
-                0x0000e640       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
-                0x0000e640                __sfputs_r
+                0x0000ebe8       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
+                0x0000ebe8                __sfputs_r
  .text._vfprintf_r
-                0x0000e664      0x22c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
-                0x0000e664                _vfprintf_r
-                0x0000e664                _vfiprintf_r
+                0x0000ec0c      0x22c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
+                0x0000ec0c                _vfprintf_r
+                0x0000ec0c                _vfiprintf_r
  .text._vsprintf_r
-                0x0000e890       0x30 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-vsprintf.o)
-                0x0000e890                _vsprintf_r
-                0x0000e890                _vsiprintf_r
+                0x0000ee38       0x30 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-vsprintf.o)
+                0x0000ee38                _vsprintf_r
+                0x0000ee38                _vsiprintf_r
  .text.vsprintf
-                0x0000e8c0       0x14 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-vsprintf.o)
-                0x0000e8c0                vsiprintf
-                0x0000e8c0                vsprintf
+                0x0000ee68       0x14 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-vsprintf.o)
+                0x0000ee68                vsiprintf
+                0x0000ee68                vsprintf
  .text.__swbuf_r
-                0x0000e8d4       0xa4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wbuf.o)
-                0x0000e8d4                __swbuf_r
+                0x0000ee7c       0xa4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wbuf.o)
+                0x0000ee7c                __swbuf_r
  .text.__swsetup_r
-                0x0000e978       0xdc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wsetup.o)
-                0x0000e978                __swsetup_r
- .text.abort    0x0000ea54        0xe D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abort.o)
-                0x0000ea54                abort
- *fill*         0x0000ea62        0x2 
+                0x0000ef20       0xdc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wsetup.o)
+                0x0000ef20                __swsetup_r
+ .text.abort    0x0000effc        0xe D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abort.o)
+                0x0000effc                abort
+ *fill*         0x0000f00a        0x2 
  .text.__sflush_r
-                0x0000ea64      0x110 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fflush.o)
-                0x0000ea64                __sflush_r
+                0x0000f00c      0x110 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fflush.o)
+                0x0000f00c                __sflush_r
  .text._fflush_r
-                0x0000eb74       0x54 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fflush.o)
-                0x0000eb74                _fflush_r
- .text.std      0x0000ebc8       0x48 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
+                0x0000f11c       0x54 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fflush.o)
+                0x0000f11c                _fflush_r
+ .text.std      0x0000f170       0x48 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
  .text._cleanup_r
-                0x0000ec10        0xc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
-                0x0000ec10                _cleanup_r
+                0x0000f1b8        0xc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
+                0x0000f1b8                _cleanup_r
  .text.__sfmoreglue
-                0x0000ec1c       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
-                0x0000ec1c                __sfmoreglue
- .text.__sinit  0x0000ec48       0x60 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
-                0x0000ec48                __sinit
- .text.__sfp    0x0000eca8       0x78 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
-                0x0000eca8                __sfp
+                0x0000f1c4       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
+                0x0000f1c4                __sfmoreglue
+ .text.__sinit  0x0000f1f0       0x60 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
+                0x0000f1f0                __sinit
+ .text.__sfp    0x0000f250       0x78 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
+                0x0000f250                __sfp
  .text._fwalk_reent
-                0x0000ed20       0x3c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fwalk.o)
-                0x0000ed20                _fwalk_reent
+                0x0000f2c8       0x3c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fwalk.o)
+                0x0000f2c8                _fwalk_reent
  .text.__swhatbuf_r
-                0x0000ed5c       0x48 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-makebuf.o)
-                0x0000ed5c                __swhatbuf_r
+                0x0000f304       0x48 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-makebuf.o)
+                0x0000f304                __swhatbuf_r
  .text.__smakebuf_r
-                0x0000eda4       0x80 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-makebuf.o)
-                0x0000eda4                __smakebuf_r
- .text.memmove  0x0000ee24       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memmove.o)
-                0x0000ee24                memmove
- .text._free_r  0x0000ee58       0x9c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-freer.o)
-                0x0000ee58                _free_r
+                0x0000f34c       0x80 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-makebuf.o)
+                0x0000f34c                __smakebuf_r
+ .text.memmove  0x0000f3cc       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memmove.o)
+                0x0000f3cc                memmove
+ .text._free_r  0x0000f400       0x9c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-freer.o)
+                0x0000f400                _free_r
  .text._malloc_r
-                0x0000eef4       0xbc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-mallocr.o)
-                0x0000eef4                _malloc_r
+                0x0000f49c       0xbc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-mallocr.o)
+                0x0000f49c                _malloc_r
  .text._realloc_r
-                0x0000efb0       0x4c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-reallocr.o)
-                0x0000efb0                _realloc_r
+                0x0000f558       0x4c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-reallocr.o)
+                0x0000f558                _realloc_r
  .text.__ssputs_r
-                0x0000effc       0xb6 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-svfprintf.o)
-                0x0000effc                __ssputs_r
- *fill*         0x0000f0b2        0x2 
+                0x0000f5a4       0xb6 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-svfprintf.o)
+                0x0000f5a4                __ssputs_r
+ *fill*         0x0000f65a        0x2 
  .text._svfprintf_r
-                0x0000f0b4      0x1ec D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-svfprintf.o)
-                0x0000f0b4                _svfiprintf_r
-                0x0000f0b4                _svfprintf_r
+                0x0000f65c      0x1ec D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-svfprintf.o)
+                0x0000f65c                _svfiprintf_r
+                0x0000f65c                _svfprintf_r
  .text._printf_common
-                0x0000f2a0       0xec D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o)
-                0x0000f2a0                _printf_common
+                0x0000f848       0xec D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x0000f848                _printf_common
  .text._printf_i
-                0x0000f38c      0x240 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o)
-                0x0000f38c                _printf_i
- .text._sbrk_r  0x0000f5cc       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-sbrkr.o)
-                0x0000f5cc                _sbrk_r
+                0x0000f934      0x240 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x0000f934                _printf_i
+ .text._sbrk_r  0x0000fb74       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-sbrkr.o)
+                0x0000fb74                _sbrk_r
  .text._raise_r
-                0x0000f5ec       0x50 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signal.o)
-                0x0000f5ec                _raise_r
- .text.raise    0x0000f63c       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signal.o)
-                0x0000f63c                raise
- .text._kill_r  0x0000f64c       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signalr.o)
-                0x0000f64c                _kill_r
+                0x0000fb94       0x50 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signal.o)
+                0x0000fb94                _raise_r
+ .text.raise    0x0000fbe4       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signal.o)
+                0x0000fbe4                raise
+ .text._kill_r  0x0000fbf4       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signalr.o)
+                0x0000fbf4                _kill_r
  .text._getpid_r
-                0x0000f670        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signalr.o)
-                0x0000f670                _getpid_r
- .text.__sread  0x0000f674       0x22 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
-                0x0000f674                __sread
+                0x0000fc18        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signalr.o)
+                0x0000fc18                _getpid_r
+ .text.__sread  0x0000fc1c       0x22 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
+                0x0000fc1c                __sread
  .text.__swrite
-                0x0000f696       0x38 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
-                0x0000f696                __swrite
- .text.__sseek  0x0000f6ce       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
-                0x0000f6ce                __sseek
+                0x0000fc3e       0x38 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
+                0x0000fc3e                __swrite
+ .text.__sseek  0x0000fc76       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
+                0x0000fc76                __sseek
  .text.__sclose
-                0x0000f6f2        0x8 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
-                0x0000f6f2                __sclose
- *fill*         0x0000f6fa        0x2 
+                0x0000fc9a        0x8 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
+                0x0000fc9a                __sclose
+ *fill*         0x0000fca2        0x2 
  .text._write_r
-                0x0000f6fc       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-writer.o)
-                0x0000f6fc                _write_r
+                0x0000fca4       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-writer.o)
+                0x0000fca4                _write_r
  .text._close_r
-                0x0000f720       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-closer.o)
-                0x0000f720                _close_r
+                0x0000fcc8       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-closer.o)
+                0x0000fcc8                _close_r
  .text._fstat_r
-                0x0000f740       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fstatr.o)
-                0x0000f740                _fstat_r
+                0x0000fce8       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fstatr.o)
+                0x0000fce8                _fstat_r
  .text._isatty_r
-                0x0000f764       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-isattyr.o)
-                0x0000f764                _isatty_r
+                0x0000fd0c       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-isattyr.o)
+                0x0000fd0c                _isatty_r
  .text._lseek_r
-                0x0000f784       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-lseekr.o)
-                0x0000f784                _lseek_r
+                0x0000fd2c       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-lseekr.o)
+                0x0000fd2c                _lseek_r
  .text.__malloc_lock
-                0x0000f7a8        0x2 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-mlock.o)
-                0x0000f7a8                __malloc_lock
+                0x0000fd50        0x2 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-mlock.o)
+                0x0000fd50                __malloc_lock
  .text.__malloc_unlock
-                0x0000f7aa        0x2 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-mlock.o)
-                0x0000f7aa                __malloc_unlock
+                0x0000fd52        0x2 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-mlock.o)
+                0x0000fd52                __malloc_unlock
  .text._malloc_usable_size_r
-                0x0000f7ac       0x12 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-msizer.o)
-                0x0000f7ac                _malloc_usable_size_r
- *fill*         0x0000f7be        0x2 
- .text._read_r  0x0000f7c0       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-readr.o)
-                0x0000f7c0                _read_r
- .text._close   0x0000f7e4       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(close.o)
-                0x0000f7e4                _close
- .text._fstat   0x0000f7f4       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(fstat.o)
-                0x0000f7f4                _fstat
- .text._getpid  0x0000f804       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(getpid.o)
-                0x0000f804                _getpid
- .text._isatty  0x0000f814       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(isatty.o)
-                0x0000f814                _isatty
- .text._kill    0x0000f824       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(kill.o)
-                0x0000f824                _kill
- .text._lseek   0x0000f834       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(lseek.o)
-                0x0000f834                _lseek
- .text._read    0x0000f844       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(read.o)
-                0x0000f844                _read
- .text._sbrk    0x0000f854       0x1c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(sbrk.o)
-                0x0000f854                _sbrk
- .text._write   0x0000f870       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(write.o)
-                0x0000f870                _write
- .text._exit    0x0000f880        0x2 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(_exit.o)
-                0x0000f880                _exit
+                0x0000fd54       0x12 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-msizer.o)
+                0x0000fd54                _malloc_usable_size_r
+ *fill*         0x0000fd66        0x2 
+ .text._read_r  0x0000fd68       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-readr.o)
+                0x0000fd68                _read_r
+ .text._close   0x0000fd8c       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(close.o)
+                0x0000fd8c                _close
+ .text._fstat   0x0000fd9c       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(fstat.o)
+                0x0000fd9c                _fstat
+ .text._getpid  0x0000fdac       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(getpid.o)
+                0x0000fdac                _getpid
+ .text._isatty  0x0000fdbc       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(isatty.o)
+                0x0000fdbc                _isatty
+ .text._kill    0x0000fdcc       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(kill.o)
+                0x0000fdcc                _kill
+ .text._lseek   0x0000fddc       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(lseek.o)
+                0x0000fddc                _lseek
+ .text._read    0x0000fdec       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(read.o)
+                0x0000fdec                _read
+ .text._sbrk    0x0000fdfc       0x1c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(sbrk.o)
+                0x0000fdfc                _sbrk
+ .text._write   0x0000fe18       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(write.o)
+                0x0000fe18                _write
+ .text._exit    0x0000fe28        0x2 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(_exit.o)
+                0x0000fe28                _exit
  *(.rodata)
- *fill*         0x0000f882        0x2 
- .rodata        0x0000f884       0x2a ./src/angle-speed-ctrl.o
- *fill*         0x0000f8ae        0x2 
- .rodata        0x0000f8b0      0x15b ./src/drv-keya-1t1.o
- *fill*         0x0000fa0b        0x1 
- .rodata        0x0000fa0c       0x64 ./src/enc-oid.o
- .rodata        0x0000fa70       0x7d ./src/state-machine.o
- *fill*         0x0000faed        0x3 
- .rodata        0x0000faf0      0x3d3 ./src/uart-remoter.o
- *fill*         0x0000fec3        0x1 
- .rodata        0x0000fec4       0xf2 ./src/util.o
- *fill*         0x0000ffb6        0x2 
- .rodata        0x0000ffb8       0xbc ./src/version.o
+ *fill*         0x0000fe2a        0x2 
+ .rodata        0x0000fe2c       0x2a ./src/angle-speed-ctrl.o
+ *fill*         0x0000fe56        0x2 
+ .rodata        0x0000fe58      0x15b ./src/drv-keya-1t1.o
+ *fill*         0x0000ffb3        0x1 
+ .rodata        0x0000ffb4       0x64 ./src/enc-oid.o
+ .rodata        0x00010018       0x7d ./src/state-machine.o
+ *fill*         0x00010095        0x3 
+ .rodata        0x00010098      0x3d3 ./src/uart-remoter.o
+ *fill*         0x0001046b        0x1 
+ .rodata        0x0001046c       0xf2 ./src/util.o
+ *fill*         0x0001055e        0x2 
+ .rodata        0x00010560       0xbc ./src/version.o
  *(.rodata*)
  .rodata.clockNameMappings
-                0x00010074       0x9e ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
-                0x00010074                clockNameMappings
- *fill*         0x00010112        0x2 
+                0x0001061c       0x9e ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
+                0x0001061c                clockNameMappings
+ *fill*         0x000106ba        0x2 
  .rodata.peripheralFeaturesList
-                0x00010114       0x4f ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
-                0x00010114                peripheralFeaturesList
- *fill*         0x00010163        0x1 
+                0x000106bc       0x4f ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
+                0x000106bc                peripheralFeaturesList
+ *fill*         0x0001070b        0x1 
  .rodata.tmpSysClk.7585
-                0x00010164        0xc ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
+                0x0001070c        0xc ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
  .rodata.tmpSysClk.7592
-                0x00010170        0xc ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
+                0x00010718        0xc ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
  .rodata.maxSysClksInRUN.7630
-                0x0001017c       0x54 ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
+                0x00010724       0x54 ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
  .rodata.maxSysClksInVLPR.7629
-                0x000101d0       0x54 ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
+                0x00010778       0x54 ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
  .rodata.maxSysClksInHSRUN.7631
-                0x00010224       0x54 ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
+                0x000107cc       0x54 ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
  .rodata.fircFreq.7674
-                0x00010278        0x4 ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
+                0x00010820        0x4 ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
  .rodata.g_flexcanBase
-                0x0001027c        0xc ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
+                0x00010824        0xc ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
  .rodata.g_flexcanWakeUpIrqId
-                0x00010288        0x3 ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
- *fill*         0x0001028b        0x1 
+                0x00010830        0x3 ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
+ *fill*         0x00010833        0x1 
  .rodata.g_flexcanErrorIrqId
-                0x0001028c        0x3 ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
- *fill*         0x0001028f        0x1 
+                0x00010834        0x3 ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
+ *fill*         0x00010837        0x1 
  .rodata.g_flexcanBusOffIrqId
-                0x00010290        0x3 ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
- *fill*         0x00010293        0x1 
+                0x00010838        0x3 ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
+ *fill*         0x0001083b        0x1 
  .rodata.g_flexcanOredMessageBufferIrqId
-                0x00010294        0x6 ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
- *fill*         0x0001029a        0x2 
+                0x0001083c        0x6 ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
+ *fill*         0x00010842        0x2 
  .rodata.fdInstances.7260
-                0x0001029c        0x3 ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
- *fill*         0x0001029f        0x1 
+                0x00010844        0x3 ./SDK/platform/drivers/src/flexcan/flexcan_driver.o
+ *fill*         0x00010847        0x1 
  .rodata.payload_code.7358
-                0x000102a0       0x41 ./SDK/platform/drivers/src/flexcan/flexcan_hw_access.o
- *fill*         0x000102e1        0x3 
+                0x00010848       0x41 ./SDK/platform/drivers/src/flexcan/flexcan_hw_access.o
+ *fill*         0x00010889        0x3 
  .rodata.flexcanBase.7377
-                0x000102e4        0xc ./SDK/platform/drivers/src/flexcan/flexcan_hw_access.o
+                0x0001088c        0xc ./SDK/platform/drivers/src/flexcan/flexcan_hw_access.o
  .rodata.maxMbNum.7378
-                0x000102f0        0xc ./SDK/platform/drivers/src/flexcan/flexcan_hw_access.o
+                0x00010898        0xc ./SDK/platform/drivers/src/flexcan/flexcan_hw_access.o
  .rodata.s_lpuartBase
-                0x000102fc        0xc ./SDK/platform/drivers/src/lpuart/lpuart_driver.o
+                0x000108a4        0xc ./SDK/platform/drivers/src/lpuart/lpuart_driver.o
  .rodata.s_lpuartRxTxIrqId
-                0x00010308        0x3 ./SDK/platform/drivers/src/lpuart/lpuart_driver.o
- *fill*         0x0001030b        0x1 
+                0x000108b0        0x3 ./SDK/platform/drivers/src/lpuart/lpuart_driver.o
+ *fill*         0x000108b3        0x1 
  .rodata.s_lpuartClkNames
-                0x0001030c        0x3 ./SDK/platform/drivers/src/lpuart/lpuart_driver.o
- *fill*         0x0001030f        0x1 
+                0x000108b4        0x3 ./SDK/platform/drivers/src/lpuart/lpuart_driver.o
+ *fill*         0x000108b7        0x1 
  .rodata.flexcanInitConfig0
-                0x00010310       0x38 ./board/peripherals_flexcan_config_1.o
-                0x00010310                flexcanInitConfig0
+                0x000108b8       0x38 ./board/peripherals_flexcan_config_1.o
+                0x000108b8                flexcanInitConfig0
  .rodata.flexcanInitConfig1
-                0x00010348       0x38 ./board/peripherals_flexcan_config_2.o
-                0x00010348                flexcanInitConfig1
+                0x000108f0       0x38 ./board/peripherals_flexcan_config_2.o
+                0x000108f0                flexcanInitConfig1
  .rodata.flexcanInitConfig2
-                0x00010380       0x38 ./board/peripherals_flexcan_config_3.o
-                0x00010380                flexcanInitConfig2
+                0x00010928       0x38 ./board/peripherals_flexcan_config_3.o
+                0x00010928                flexcanInitConfig2
  .rodata.lpuart_0_InitConfig0
-                0x000103b8        0xc ./board/peripherals_lpuart_1.o
-                0x000103b8                lpuart_0_InitConfig0
- .rodata.__func__.10454
-                0x000103c4       0x25 ./src/angle-speed-ctrl.o
- *fill*         0x000103e9        0x3 
- .rodata.__func__.10468
-                0x000103ec       0x16 ./src/angle-speed-ctrl.o
- *fill*         0x00010402        0x2 
+                0x00010960        0xc ./board/peripherals_lpuart_1.o
+                0x00010960                lpuart_0_InitConfig0
+ .rodata.__func__.10471
+                0x0001096c       0x16 ./src/angle-speed-ctrl.o
+ *fill*         0x00010982        0x2 
  .rodata.__func__.10277
-                0x00010404       0x10 ./src/drv-keya-1t1.o
+                0x00010984       0x10 ./src/drv-keya-1t1.o
  .rodata.__func__.10286
-                0x00010414        0xf ./src/drv-keya-1t1.o
- *fill*         0x00010423        0x1 
+                0x00010994        0xf ./src/drv-keya-1t1.o
+ *fill*         0x000109a3        0x1 
  .rodata.__func__.10372
-                0x00010424       0x14 ./src/drv-keya-1t1.o
+                0x000109a4       0x14 ./src/drv-keya-1t1.o
  .rodata.__func__.10385
-                0x00010438        0xc ./src/drv-keya-1t1.o
+                0x000109b8        0xc ./src/drv-keya-1t1.o
  .rodata.__func__.10392
-                0x00010444        0xd ./src/drv-keya-1t1.o
- *fill*         0x00010451        0x3 
+                0x000109c4        0xd ./src/drv-keya-1t1.o
+ *fill*         0x000109d1        0x3 
  .rodata.__func__.10401
-                0x00010454        0xf ./src/drv-keya-1t1.o
- *fill*         0x00010463        0x1 
+                0x000109d4        0xf ./src/drv-keya-1t1.o
+ *fill*         0x000109e3        0x1 
  .rodata.__func__.9934
-                0x00010464       0x13 ./src/enc-oid.o
- *fill*         0x00010477        0x1 
+                0x000109e4       0x13 ./src/enc-oid.o
+ *fill*         0x000109f7        0x1 
  .rodata.STATE_MACHINE_TARNS_FROM
-                0x00010478       0xb4 ./src/state-machine.o
+                0x000109f8       0xb4 ./src/state-machine.o
  .rodata.__func__.9639
-                0x0001052c       0x1a ./src/state-machine.o
- *fill*         0x00010546        0x2 
- .rodata.__func__.10171
-                0x00010548       0x10 ./src/uart-remoter.o
+                0x00010aac       0x1a ./src/state-machine.o
+ *fill*         0x00010ac6        0x2 
  .rodata.__func__.9395
-                0x00010558       0x12 ./src/util.o
- *fill*         0x0001056a        0x2 
+                0x00010ac8       0x12 ./src/util.o
+ *fill*         0x00010ada        0x2 
  .rodata.__func__.9400
-                0x0001056c       0x11 ./src/util.o
- *fill*         0x0001057d        0x3 
+                0x00010adc       0x11 ./src/util.o
+ *fill*         0x00010aed        0x3 
  .rodata.__func__.9406
-                0x00010580       0x10 ./src/util.o
+                0x00010af0       0x10 ./src/util.o
  .rodata.__func__.9423
-                0x00010590       0x11 ./src/util.o
- *fill*         0x000105a1        0x3 
+                0x00010b00       0x11 ./src/util.o
+ *fill*         0x00010b11        0x3 
  .rodata.__func__.9440
-                0x000105a4       0x10 ./src/util.o
+                0x00010b14       0x10 ./src/util.o
+ .rodata.__func__.9461
+                0x00010b24       0x11 ./src/util.o
+ *fill*         0x00010b35        0x3 
  .rodata.VERSION
-                0x000105b4        0xe ./src/version.o
-                0x000105b4                VERSION
- *fill*         0x000105c2        0x2 
+                0x00010b38        0xe ./src/version.o
+                0x00010b38                VERSION
+ *fill*         0x00010b46        0x2 
  .rodata.VERSION_INFO
-                0x000105c4       0x29 ./src/version.o
-                0x000105c4                VERSION_INFO
- *fill*         0x000105ed        0x3 
+                0x00010b48       0x29 ./src/version.o
+                0x00010b48                VERSION_INFO
+ *fill*         0x00010b71        0x3 
  .rodata.app_info
-                0x000105f0       0x48 ./src/version.o
-                0x000105f0                app_info
+                0x00010b74       0x48 ./src/version.o
+                0x00010b74                app_info
  .rodata.atanhi
-                0x00010638       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_atan.o)
+                0x00010bbc       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_atan.o)
  .rodata.atanlo
-                0x00010658       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_atan.o)
+                0x00010bcc       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_atan.o)
  .rodata.npio2_hw
-                0x00010678       0x80 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
+                0x00010bdc       0x80 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-ef_rem_pio2.o)
  .rodata.two_over_pi
-                0x000106f8      0x108 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
- .rodata.PIo2   0x00010800       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
+                0x00010c5c      0x318 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-ef_rem_pio2.o)
+ .rodata.npio2_hw
+                0x00010f74       0x80 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
+ .rodata.two_over_pi
+                0x00010ff4      0x108 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
+ .rodata.PIo2   0x000110fc       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o)
  .rodata.init_jk
-                0x00010840       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
+                0x00011128        0xc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o)
+ *fill*         0x00011134        0x4 
+ .rodata.PIo2   0x00011138       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
+ .rodata.init_jk
+                0x00011178       0x10 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
  .rodata.__assert_func.str1.1
-                0x00010850       0x3c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
+                0x00011188       0x3c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
                                  0x3d (size before relaxing)
  .rodata._global_impure_ptr
-                0x0001088c        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-impure.o)
-                0x0001088c                _global_impure_ptr
+                0x000111c4        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-impure.o)
+                0x000111c4                _global_impure_ptr
  .rodata._vfprintf_r.str1.1
-                0x00010890       0x11 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
- *fill*         0x000108a1        0x3 
+                0x000111c8       0x11 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
+ *fill*         0x000111d9        0x3 
  .rodata.__sf_fake_stderr
-                0x000108a4       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
-                0x000108a4                __sf_fake_stderr
+                0x000111dc       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
+                0x000111dc                __sf_fake_stderr
  .rodata.__sf_fake_stdin
-                0x000108c4       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
-                0x000108c4                __sf_fake_stdin
+                0x000111fc       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
+                0x000111fc                __sf_fake_stdin
  .rodata.__sf_fake_stdout
-                0x000108e4       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
-                0x000108e4                __sf_fake_stdout
+                0x0001121c       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
+                0x0001121c                __sf_fake_stdout
  .rodata._svfprintf_r.str1.1
-                0x00010904       0x11 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-svfprintf.o)
+                0x0001123c       0x11 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-svfprintf.o)
  .rodata._printf_i.str1.1
-                0x00010904       0x22 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x0001123c       0x22 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o)
  *(.init)
- *fill*         0x00010926        0x2 
- .init          0x00010928        0x4 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard/crti.o
-                0x00010928                _init
+ *fill*         0x0001125e        0x2 
+ .init          0x00011260        0x4 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard/crti.o
+                0x00011260                _init
  *(.fini)
- .fini          0x0001092c        0x4 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard/crti.o
-                0x0001092c                _fini
+ .fini          0x00011264        0x4 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard/crti.o
+                0x00011264                _fini
  *(.eh_frame)
-                0x00010930                . = ALIGN (0x4)
+                0x00011268                . = ALIGN (0x4)
 
-.glue_7         0x00010930        0x0
- .glue_7        0x00010930        0x0 linker stubs
+.glue_7         0x00011268        0x0
+ .glue_7        0x00011268        0x0 linker stubs
 
-.glue_7t        0x00010930        0x0
- .glue_7t       0x00010930        0x0 linker stubs
+.glue_7t        0x00011268        0x0
+ .glue_7t       0x00011268        0x0 linker stubs
 
-.vfp11_veneer   0x00010930        0x0
- .vfp11_veneer  0x00010930        0x0 linker stubs
+.vfp11_veneer   0x00011268        0x0
+ .vfp11_veneer  0x00011268        0x0 linker stubs
 
-.v4_bx          0x00010930        0x0
- .v4_bx         0x00010930        0x0 linker stubs
+.v4_bx          0x00011268        0x0
+ .v4_bx         0x00011268        0x0 linker stubs
 
-.iplt           0x00010930        0x0
- .iplt          0x00010930        0x0 ./Project_Settings/Startup_Code/startup_S32K144.o
+.iplt           0x00011268        0x0
+ .iplt          0x00011268        0x0 ./Project_Settings/Startup_Code/startup_S32K144.o
 
-.rel.dyn        0x00010930        0x0
- .rel.iplt      0x00010930        0x0 ./Project_Settings/Startup_Code/startup_S32K144.o
+.rel.dyn        0x00011268        0x0
+ .rel.iplt      0x00011268        0x0 ./Project_Settings/Startup_Code/startup_S32K144.o
 
-.ARM            0x00010930        0x0
-                0x00010930                __exidx_start = .
+.ARM            0x00011268        0x0
+                0x00011268                __exidx_start = .
  *(.ARM.exidx*)
-                0x00010930                __exidx_end = .
-                0x00010930                __etext = .
-                0x00010930                __DATA_ROM = .
+                0x00011268                __exidx_end = .
+                0x00011268                __etext = .
+                0x00011268                __DATA_ROM = .
 
 .interrupts_ram
                 0x1fff8000      0x400
@@ -6779,7 +6842,7 @@ LOAD d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/
                 0x1fff8000                __VECTOR_RAM = DEFINED (__flash_vector_table__)?ORIGIN (m_interrupts):__VECTOR_RAM__
                 0x00000400                __RAM_VECTOR_TABLE_SIZE = DEFINED (__flash_vector_table__)?0x0:(__interrupts_ram_end__ - __interrupts_ram_start__)
 
-.data           0x1fff8400      0xab0 load address 0x00010930
+.data           0x1fff8400      0xab0 load address 0x00011268
                 0x1fff8400                . = ALIGN (0x4)
                 0x1fff8400                __DATA_RAM = .
                 0x1fff8400                __data_start__ = .
@@ -6830,13 +6893,13 @@ LOAD d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/
                 0x1fff8e50       0x60 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-impure.o)
                 0x1fff8eb0                . = ALIGN (0x4)
                 0x1fff8eb0                __data_end__ = .
-                0x000113e0                __DATA_END = (__DATA_ROM + (__data_end__ - __data_start__))
-                0x000113e0                __CODE_ROM = __DATA_END
+                0x00011d18                __DATA_END = (__DATA_ROM + (__data_end__ - __data_start__))
+                0x00011d18                __CODE_ROM = __DATA_END
 
-.igot.plt       0x1fff8eb0        0x0 load address 0x000113e0
+.igot.plt       0x1fff8eb0        0x0 load address 0x00011d18
  .igot.plt      0x1fff8eb0        0x0 ./Project_Settings/Startup_Code/startup_S32K144.o
 
-.code           0x1fff8eb0        0x0 load address 0x000113e0
+.code           0x1fff8eb0        0x0 load address 0x00011d18
                 0x1fff8eb0                . = ALIGN (0x4)
                 0x1fff8eb0                __CODE_RAM = .
                 0x1fff8eb0                __code_start__ = .
@@ -6845,18 +6908,18 @@ LOAD d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/
                 0x1fff8eb0                . = ALIGN (0x4)
                 0x1fff8eb0                __code_end__ = .
                 0x1fff8eb0                __code_ram_end__ = .
-                0x000113e0                __CODE_END = (__CODE_ROM + (__code_end__ - __code_start__))
-                0x000113e0                __CUSTOM_ROM = __CODE_END
+                0x00011d18                __CODE_END = (__CODE_ROM + (__code_end__ - __code_start__))
+                0x00011d18                __CUSTOM_ROM = __CODE_END
 
 .customSectionBlock
-                0x20000000        0x0 load address 0x000113e0
+                0x20000000        0x0 load address 0x00011d18
                 0x20000000                __customSection_start__ = .
  *(.customSection)
                 0x20000000                __customSection_end__ = .
-                0x000113e0                __CUSTOM_END = (__CUSTOM_ROM + (__customSection_end__ - __customSection_start__))
-                0x000113e0                __rom_end = __CUSTOM_END
+                0x00011d18                __CUSTOM_END = (__CUSTOM_ROM + (__customSection_end__ - __customSection_start__))
+                0x00011d18                __rom_end = __CUSTOM_END
 
-.bss            0x20000000      0x96c
+.bss            0x20000000      0x984
                 0x20000000                . = ALIGN (0x4)
                 0x20000000                __BSS_START = .
                 0x20000000                __bss_start__ = .
@@ -6917,96 +6980,96 @@ LOAD d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/
                 0x20000448        0x1 ./src/angle-speed-ctrl.o
  *fill*         0x20000449        0x3 
  .bss.ANGLE_SPEED_CTRL
-                0x2000044c       0x50 ./src/angle-speed-ctrl.o
+                0x2000044c       0x68 ./src/angle-speed-ctrl.o
                 0x2000044c                ANGLE_SPEED_CTRL
- .bss.CAN_MSG   0x2000049c       0x98 ./src/can0.o
-                0x2000049c                CAN_MSG
+ .bss.CAN_MSG   0x200004b4       0x98 ./src/can0.o
+                0x200004b4                CAN_MSG
  .bss.CAN_RECV_MB_CONFIG
-                0x20000534       0x18 ./src/can0.o
-                0x20000534                CAN_RECV_MB_CONFIG
+                0x2000054c       0x18 ./src/can0.o
+                0x2000054c                CAN_RECV_MB_CONFIG
  .bss.CAN0_ERROR_CNT
-                0x2000054c        0x4 ./src/can0.o
-                0x2000054c                CAN0_ERROR_CNT
+                0x20000564        0x4 ./src/can0.o
+                0x20000564                CAN0_ERROR_CNT
  .bss.CAN1_ERROR_CNT
-                0x20000550        0x4 ./src/can1.o
-                0x20000550                CAN1_ERROR_CNT
+                0x20000568        0x4 ./src/can1.o
+                0x20000568                CAN1_ERROR_CNT
  .bss.CAN2_ERROR_CNT
-                0x20000554        0x4 ./src/can2.o
-                0x20000554                CAN2_ERROR_CNT
+                0x2000056c        0x4 ./src/can2.o
+                0x2000056c                CAN2_ERROR_CNT
  .bss.MOTORKEYA
-                0x20000558      0x120 ./src/drv-keya-1t1.o
-                0x20000558                MOTORKEYA
+                0x20000570      0x120 ./src/drv-keya-1t1.o
+                0x20000570                MOTORKEYA
  .bss.keya_init_flag
-                0x20000678        0x1 ./src/drv-keya-1t1.o
- *fill*         0x20000679        0x3 
+                0x20000690        0x1 ./src/drv-keya-1t1.o
+ *fill*         0x20000691        0x3 
  .bss.can_msg_data_info
-                0x2000067c        0xc ./src/drv-keya-1t1.o
-                0x2000067c                can_msg_data_info
+                0x20000694        0xc ./src/drv-keya-1t1.o
+                0x20000694                can_msg_data_info
  .bss.can_msg_id
-                0x20000688        0x4 ./src/drv-keya-1t1.o
-                0x20000688                can_msg_id
+                0x200006a0        0x4 ./src/drv-keya-1t1.o
+                0x200006a0                can_msg_id
  .bss.CHARGE_STATE_MACHINE
-                0x2000068c        0xc ./src/drv-keya-1t1.o
-                0x2000068c                CHARGE_STATE_MACHINE
+                0x200006a4        0xc ./src/drv-keya-1t1.o
+                0x200006a4                CHARGE_STATE_MACHINE
  .bss.DISPRECHARGE_STATE_MACHINE
-                0x20000698        0xc ./src/drv-keya-1t1.o
-                0x20000698                DISPRECHARGE_STATE_MACHINE
- .bss.ENCOID    0x200006a4       0x50 ./src/enc-oid.o
-                0x200006a4                ENCOID
+                0x200006b0        0xc ./src/drv-keya-1t1.o
+                0x200006b0                DISPRECHARGE_STATE_MACHINE
+ .bss.ENCOID    0x200006bc       0x50 ./src/enc-oid.o
+                0x200006bc                ENCOID
  .bss.enc_oid_init_flag
-                0x200006f4        0x1 ./src/enc-oid.o
- *fill*         0x200006f5        0x3 
+                0x2000070c        0x1 ./src/enc-oid.o
+ *fill*         0x2000070d        0x3 
  .bss.LOG_TX_BUF
-                0x200006f8      0x200 ./src/log.o
+                0x20000710      0x200 ./src/log.o
  .bss.log_can_msg_data_info
-                0x200008f8        0xc ./src/log.o
-                0x200008f8                log_can_msg_data_info
+                0x20000910        0xc ./src/log.o
+                0x20000910                log_can_msg_data_info
  .bss.STATTE_MACHINE
-                0x20000904        0x8 ./src/state-machine.o
+                0x2000091c        0x8 ./src/state-machine.o
  .bss.last_remoter_online.9621
-                0x2000090c        0x4 ./src/state-machine.o
+                0x20000924        0x4 ./src/state-machine.o
  .bss.recv_data
-                0x20000910        0x1 ./src/uart-remoter.o
- *fill*         0x20000911        0x3 
+                0x20000928        0x1 ./src/uart-remoter.o
+ *fill*         0x20000929        0x3 
  .bss.CAN_REMOTER_EWORLD
-                0x20000914       0x20 ./src/uart-remoter.o
+                0x2000092c       0x20 ./src/uart-remoter.o
  .bss.uart_remoter_init_flag
-                0x20000934        0x1 ./src/uart-remoter.o
- *fill*         0x20000935        0x3 
- .bss.rxBuffer  0x20000938       0x1e ./src/uart-remoter.o
- *fill*         0x20000956        0x2 
+                0x2000094c        0x1 ./src/uart-remoter.o
+ *fill*         0x2000094d        0x3 
+ .bss.rxBuffer  0x20000950       0x1e ./src/uart-remoter.o
+ *fill*         0x2000096e        0x2 
  .bss.interrupt_cnt
-                0x20000958        0x4 ./src/uart-remoter.o
-                0x20000958                interrupt_cnt
+                0x20000970        0x4 ./src/uart-remoter.o
+                0x20000970                interrupt_cnt
  .bss.__malloc_free_list
-                0x2000095c        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-mallocr.o)
-                0x2000095c                __malloc_free_list
+                0x20000974        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-mallocr.o)
+                0x20000974                __malloc_free_list
  .bss.__malloc_sbrk_start
-                0x20000960        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-mallocr.o)
-                0x20000960                __malloc_sbrk_start
- .bss.errno     0x20000964        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-reent.o)
-                0x20000964                errno
+                0x20000978        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-mallocr.o)
+                0x20000978                __malloc_sbrk_start
+ .bss.errno     0x2000097c        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-reent.o)
+                0x2000097c                errno
  .bss.heap_end.5365
-                0x20000968        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(sbrk.o)
+                0x20000980        0x4 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(sbrk.o)
  *(COMMON)
-                0x2000096c                . = ALIGN (0x4)
-                0x2000096c                __bss_end__ = .
-                0x2000096c                __BSS_END = .
+                0x20000984                . = ALIGN (0x4)
+                0x20000984                __bss_end__ = .
+                0x20000984                __BSS_END = .
 
-.heap           0x2000096c      0x404
-                0x20000970                . = ALIGN (0x8)
- *fill*         0x2000096c        0x4 
-                0x20000970                __end__ = .
-                0x20000970                __heap_start__ = .
-                0x20000970                PROVIDE (end = .)
+.heap           0x20000984      0x404
+                0x20000988                . = ALIGN (0x8)
+ *fill*         0x20000984        0x4 
+                0x20000988                __end__ = .
+                0x20000988                __heap_start__ = .
+                0x20000988                PROVIDE (end = .)
                 [!provide]                PROVIDE (_end = .)
                 [!provide]                PROVIDE (__end = .)
-                0x20000970                __HeapBase = .
-                0x20000d70                . = (. + HEAP_SIZE)
- *fill*         0x20000970      0x400 
-                0x20000d70                __HeapLimit = .
-                0x20000d70                __heap_limit = .
-                0x20000d70                __heap_end__ = .
+                0x20000988                __HeapBase = .
+                0x20000d88                . = (. + HEAP_SIZE)
+ *fill*         0x20000988      0x400 
+                0x20000d88                __HeapLimit = .
+                0x20000d88                __heap_limit = .
+                0x20000d88                __heap_end__ = .
                 0x20007000                __StackTop = (ORIGIN (m_data_2) + LENGTH (m_data_2))
                 0x20006c00                __StackLimit = (__StackTop - STACK_SIZE)
                 0x20007000                PROVIDE (__stack = __StackTop)
@@ -7105,138 +7168,152 @@ LOAD d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/
  .ARM.attributes
                 0x000008b7       0x39 ./src/version.o
  .ARM.attributes
-                0x000008f0       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_atan.o)
+                0x000008f0       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_atan.o)
  .ARM.attributes
-                0x00000924       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_cos.o)
+                0x00000924       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_cos.o)
  .ARM.attributes
-                0x00000958       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
+                0x00000958       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_fabs.o)
  .ARM.attributes
-                0x0000098c       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_round.o)
+                0x0000098c       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_sin.o)
  .ARM.attributes
-                0x000009c0       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o)
+                0x000009c0       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_tan.o)
  .ARM.attributes
-                0x000009f4       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_tan.o)
+                0x000009f4       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_round.o)
  .ARM.attributes
-                0x00000a28       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
+                0x00000a28       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o)
  .ARM.attributes
-                0x00000a5c       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_cos.o)
+                0x00000a5c       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-ef_rem_pio2.o)
  .ARM.attributes
-                0x00000a90       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
+                0x00000a90       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
  .ARM.attributes
-                0x00000ac4       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_sin.o)
+                0x00000ac4       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_cos.o)
  .ARM.attributes
-                0x00000af8       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_tan.o)
+                0x00000af8       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_cos.o)
  .ARM.attributes
-                0x00000b2c       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_floor.o)
+                0x00000b2c       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o)
  .ARM.attributes
-                0x00000b60       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_scalbn.o)
+                0x00000b60       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_sin.o)
  .ARM.attributes
-                0x00000b94       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_addsubdf3.o)
+                0x00000b94       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_tan.o)
  .ARM.attributes
-                0x00000bb6       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_muldivdf3.o)
+                0x00000bc8       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
  .ARM.attributes
-                0x00000bd8       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_cmpdf2.o)
+                0x00000bfc       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_sin.o)
  .ARM.attributes
-                0x00000bfa       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_fixdfsi.o)
+                0x00000c30       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
  .ARM.attributes
-                0x00000c1c       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_truncdfsf2.o)
+                0x00000c64       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_floor.o)
  .ARM.attributes
-                0x00000c3e       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abs.o)
+                0x00000c98       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_floor.o)
  .ARM.attributes
-                0x00000c72       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
+                0x00000ccc       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_scalbn.o)
  .ARM.attributes
-                0x00000ca6       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fprintf.o)
+                0x00000d00       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_scalbn.o)
  .ARM.attributes
-                0x00000cda       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-impure.o)
+                0x00000d34       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_addsubdf3.o)
  .ARM.attributes
-                0x00000d0e       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memcpy-stub.o)
+                0x00000d56       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_muldivdf3.o)
  .ARM.attributes
-                0x00000d42       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memset.o)
+                0x00000d78       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_cmpdf2.o)
  .ARM.attributes
-                0x00000d76       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
+                0x00000d9a       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_fixdfsi.o)
  .ARM.attributes
-                0x00000daa       0x1b D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-strlen.o)
+                0x00000dbc       0x22 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_truncdfsf2.o)
  .ARM.attributes
-                0x00000dc5       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-vsprintf.o)
+                0x00000dde       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
  .ARM.attributes
-                0x00000df9       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wbuf.o)
+                0x00000e12       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fprintf.o)
  .ARM.attributes
-                0x00000e2d       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wsetup.o)
+                0x00000e46       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-impure.o)
  .ARM.attributes
-                0x00000e61       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abort.o)
+                0x00000e7a       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memcpy-stub.o)
  .ARM.attributes
-                0x00000e95       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fflush.o)
+                0x00000eae       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memset.o)
  .ARM.attributes
-                0x00000ec9       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
+                0x00000ee2       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
  .ARM.attributes
-                0x00000efd       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fwalk.o)
+                0x00000f16       0x1b D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-strlen.o)
  .ARM.attributes
-                0x00000f31       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-makebuf.o)
+                0x00000f31       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-vsprintf.o)
  .ARM.attributes
-                0x00000f65       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memchr.o)
+                0x00000f65       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wbuf.o)
  .ARM.attributes
-                0x00000f85       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memmove.o)
+                0x00000f99       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wsetup.o)
  .ARM.attributes
-                0x00000fb9       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-freer.o)
+                0x00000fcd       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abort.o)
  .ARM.attributes
-                0x00000fed       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-mallocr.o)
+                0x00001001       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fflush.o)
  .ARM.attributes
-                0x00001021       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-reallocr.o)
+                0x00001035       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
  .ARM.attributes
-                0x00001055       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-svfprintf.o)
+                0x00001069       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fwalk.o)
  .ARM.attributes
-                0x00001089       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x0000109d       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-makebuf.o)
  .ARM.attributes
-                0x000010bd       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-sbrkr.o)
+                0x000010d1       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memchr.o)
  .ARM.attributes
-                0x000010f1       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signal.o)
+                0x000010f1       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memmove.o)
  .ARM.attributes
-                0x00001125       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signalr.o)
+                0x00001125       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-freer.o)
  .ARM.attributes
-                0x00001159       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
+                0x00001159       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-mallocr.o)
  .ARM.attributes
-                0x0000118d       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-writer.o)
+                0x0000118d       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-reallocr.o)
  .ARM.attributes
-                0x000011c1       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-closer.o)
+                0x000011c1       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-svfprintf.o)
  .ARM.attributes
-                0x000011f5       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fstatr.o)
+                0x000011f5       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o)
  .ARM.attributes
-                0x00001229       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-isattyr.o)
+                0x00001229       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-sbrkr.o)
  .ARM.attributes
-                0x0000125d       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-lseekr.o)
+                0x0000125d       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signal.o)
  .ARM.attributes
-                0x00001291       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-mlock.o)
+                0x00001291       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signalr.o)
  .ARM.attributes
-                0x000012c5       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-msizer.o)
+                0x000012c5       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
  .ARM.attributes
-                0x000012f9       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-readr.o)
+                0x000012f9       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-writer.o)
  .ARM.attributes
-                0x0000132d       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-reent.o)
+                0x0000132d       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-closer.o)
  .ARM.attributes
-                0x00001361       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(close.o)
+                0x00001361       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fstatr.o)
  .ARM.attributes
-                0x00001395       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(fstat.o)
+                0x00001395       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-isattyr.o)
  .ARM.attributes
-                0x000013c9       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(getpid.o)
+                0x000013c9       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-lseekr.o)
  .ARM.attributes
-                0x000013fd       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(isatty.o)
+                0x000013fd       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-mlock.o)
  .ARM.attributes
-                0x00001431       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(kill.o)
+                0x00001431       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-msizer.o)
  .ARM.attributes
-                0x00001465       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(lseek.o)
+                0x00001465       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-readr.o)
  .ARM.attributes
-                0x00001499       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(read.o)
+                0x00001499       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-reent.o)
  .ARM.attributes
-                0x000014cd       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(sbrk.o)
+                0x000014cd       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(close.o)
  .ARM.attributes
-                0x00001501       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(write.o)
+                0x00001501       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(fstat.o)
  .ARM.attributes
-                0x00001535       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(_exit.o)
+                0x00001535       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(getpid.o)
+ .ARM.attributes
+                0x00001569       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(isatty.o)
+ .ARM.attributes
+                0x0000159d       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(kill.o)
+ .ARM.attributes
+                0x000015d1       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(lseek.o)
+ .ARM.attributes
+                0x00001605       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(read.o)
+ .ARM.attributes
+                0x00001639       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(sbrk.o)
+ .ARM.attributes
+                0x0000166d       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(write.o)
+ .ARM.attributes
+                0x000016a1       0x34 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(_exit.o)
                 0x00000001                ASSERT ((__rom_end <= (ORIGIN (m_text) + LENGTH (m_text))), Region m_text overflowed!)
                 0x00000001                ASSERT ((__StackLimit >= __HeapLimit), region m_data_2 overflowed with stack and heap)
 OUTPUT(ChassisBoxEworld.elf elf32-littlearm)
 
-.debug_line     0x00000000    0x1466d
+.debug_line     0x00000000    0x1465a
  .debug_line    0x00000000       0xcc ./Project_Settings/Startup_Code/startup_S32K144.o
  .debug_line    0x000000cc      0x433 ./SDK/platform/devices/S32K144/startup/system_S32K144.o
  .debug_line    0x000004ff      0x3bb ./SDK/platform/devices/startup.o
@@ -7265,20 +7342,20 @@ OUTPUT(ChassisBoxEworld.elf elf32-littlearm)
  .debug_line    0x0000c26b      0x415 ./board/peripherals_flexcan_config_3.o
  .debug_line    0x0000c680      0x478 ./board/peripherals_lpuart_1.o
  .debug_line    0x0000caf8      0x3ee ./board/pin_mux.o
- .debug_line    0x0000cee6      0xa85 ./src/angle-speed-ctrl.o
- .debug_line    0x0000d96b      0x98f ./src/can0.o
- .debug_line    0x0000e2fa      0x98c ./src/can1.o
- .debug_line    0x0000ec86      0x958 ./src/can2.o
- .debug_line    0x0000f5de      0xc8c ./src/drv-keya-1t1.o
- .debug_line    0x0001026a      0xa7b ./src/enc-oid.o
- .debug_line    0x00010ce5      0x98a ./src/log.o
- .debug_line    0x0001166f      0xac4 ./src/main.o
- .debug_line    0x00012133      0xaba ./src/state-machine.o
- .debug_line    0x00012bed      0xc7a ./src/uart-remoter.o
- .debug_line    0x00013867      0xa5f ./src/util.o
- .debug_line    0x000142c6      0x3a7 ./src/version.o
+ .debug_line    0x0000cee6      0xa82 ./src/angle-speed-ctrl.o
+ .debug_line    0x0000d968      0x98f ./src/can0.o
+ .debug_line    0x0000e2f7      0x98c ./src/can1.o
+ .debug_line    0x0000ec83      0x958 ./src/can2.o
+ .debug_line    0x0000f5db      0xc8c ./src/drv-keya-1t1.o
+ .debug_line    0x00010267      0xa7b ./src/enc-oid.o
+ .debug_line    0x00010ce2      0x98a ./src/log.o
+ .debug_line    0x0001166c      0xac4 ./src/main.o
+ .debug_line    0x00012130      0xaba ./src/state-machine.o
+ .debug_line    0x00012bea      0xc6a ./src/uart-remoter.o
+ .debug_line    0x00013854      0xa5f ./src/util.o
+ .debug_line    0x000142b3      0x3a7 ./src/version.o
 
-.debug_info     0x00000000    0x43680
+.debug_info     0x00000000    0x436f2
  .debug_info    0x00000000       0x26 ./Project_Settings/Startup_Code/startup_S32K144.o
  .debug_info    0x00000026      0x51e ./SDK/platform/devices/S32K144/startup/system_S32K144.o
  .debug_info    0x00000544      0x46d ./SDK/platform/devices/startup.o
@@ -7307,20 +7384,20 @@ OUTPUT(ChassisBoxEworld.elf elf32-littlearm)
  .debug_info    0x0001a61c      0x4fe ./board/peripherals_flexcan_config_3.o
  .debug_info    0x0001ab1a      0x5cd ./board/peripherals_lpuart_1.o
  .debug_info    0x0001b0e7      0x409 ./board/pin_mux.o
- .debug_info    0x0001b4f0     0x3aef ./src/angle-speed-ctrl.o
- .debug_info    0x0001efdf     0x36e6 ./src/can0.o
- .debug_info    0x000226c5     0x36cc ./src/can1.o
- .debug_info    0x00025d91     0x36a4 ./src/can2.o
- .debug_info    0x00029435     0x3ed2 ./src/drv-keya-1t1.o
- .debug_info    0x0002d307     0x3902 ./src/enc-oid.o
- .debug_info    0x00030c09     0x36fd ./src/log.o
- .debug_info    0x00034306     0x37ba ./src/main.o
- .debug_info    0x00037ac0     0x3ab6 ./src/state-machine.o
- .debug_info    0x0003b576     0x3e8b ./src/uart-remoter.o
- .debug_info    0x0003f401     0x3911 ./src/util.o
- .debug_info    0x00042d12      0x96e ./src/version.o
+ .debug_info    0x0001b4f0     0x3b6f ./src/angle-speed-ctrl.o
+ .debug_info    0x0001f05f     0x36e6 ./src/can0.o
+ .debug_info    0x00022745     0x36cc ./src/can1.o
+ .debug_info    0x00025e11     0x36a4 ./src/can2.o
+ .debug_info    0x000294b5     0x3ed1 ./src/drv-keya-1t1.o
+ .debug_info    0x0002d386     0x3902 ./src/enc-oid.o
+ .debug_info    0x00030c88     0x36fd ./src/log.o
+ .debug_info    0x00034385     0x37ba ./src/main.o
+ .debug_info    0x00037b3f     0x3ab6 ./src/state-machine.o
+ .debug_info    0x0003b5f5     0x3e7e ./src/uart-remoter.o
+ .debug_info    0x0003f473     0x3911 ./src/util.o
+ .debug_info    0x00042d84      0x96e ./src/version.o
 
-.debug_abbrev   0x00000000     0x511a
+.debug_abbrev   0x00000000     0x5104
  .debug_abbrev  0x00000000       0x14 ./Project_Settings/Startup_Code/startup_S32K144.o
  .debug_abbrev  0x00000014      0x123 ./SDK/platform/devices/S32K144/startup/system_S32K144.o
  .debug_abbrev  0x00000137      0x106 ./SDK/platform/devices/startup.o
@@ -7358,9 +7435,9 @@ OUTPUT(ChassisBoxEworld.elf elf32-littlearm)
  .debug_abbrev  0x000040de      0x280 ./src/log.o
  .debug_abbrev  0x0000435e      0x291 ./src/main.o
  .debug_abbrev  0x000045ef      0x32a ./src/state-machine.o
- .debug_abbrev  0x00004919      0x376 ./src/uart-remoter.o
- .debug_abbrev  0x00004c8f      0x2d2 ./src/util.o
- .debug_abbrev  0x00004f61      0x1b9 ./src/version.o
+ .debug_abbrev  0x00004919      0x360 ./src/uart-remoter.o
+ .debug_abbrev  0x00004c79      0x2d2 ./src/util.o
+ .debug_abbrev  0x00004f4b      0x1b9 ./src/version.o
 
 .debug_aranges  0x00000000     0x1a90
  .debug_aranges
@@ -7444,7 +7521,7 @@ OUTPUT(ChassisBoxEworld.elf elf32-littlearm)
  .debug_aranges
                 0x00001a70       0x20 ./src/version.o
 
-.debug_str      0x00000000    0x7d11b
+.debug_str      0x00000000    0x7d223
  .debug_str     0x00000000       0xc1 ./Project_Settings/Startup_Code/startup_S32K144.o
  .debug_str     0x000000c1    0x6881c ./SDK/platform/devices/S32K144/startup/system_S32K144.o
                               0x689a7 (size before relaxing)
@@ -7500,29 +7577,29 @@ OUTPUT(ChassisBoxEworld.elf elf32-littlearm)
                               0x696a9 (size before relaxing)
  .debug_str     0x000774dc       0x6f ./board/pin_mux.o
                               0x68e3f (size before relaxing)
- .debug_str     0x0007754b     0x2efe ./src/angle-speed-ctrl.o
-                              0x71d66 (size before relaxing)
- .debug_str     0x0007a449      0x491 ./src/can0.o
+ .debug_str     0x0007754b     0x3006 ./src/angle-speed-ctrl.o
+                              0x71e88 (size before relaxing)
+ .debug_str     0x0007a551      0x491 ./src/can0.o
                               0x7109e (size before relaxing)
- .debug_str     0x0007a8da       0x91 ./src/can1.o
+ .debug_str     0x0007a9e2       0x91 ./src/can1.o
                               0x7109e (size before relaxing)
- .debug_str     0x0007a96b       0x91 ./src/can2.o
+ .debug_str     0x0007aa73       0x91 ./src/can2.o
                               0x71094 (size before relaxing)
- .debug_str     0x0007a9fc      0x257 ./src/drv-keya-1t1.o
-                              0x71c88 (size before relaxing)
- .debug_str     0x0007ac53      0x119 ./src/enc-oid.o
+ .debug_str     0x0007ab04      0x257 ./src/drv-keya-1t1.o
+                              0x71c86 (size before relaxing)
+ .debug_str     0x0007ad5b      0x119 ./src/enc-oid.o
                               0x716aa (size before relaxing)
- .debug_str     0x0007ad6c      0x1b8 ./src/log.o
+ .debug_str     0x0007ae74      0x1b8 ./src/log.o
                               0x7167c (size before relaxing)
- .debug_str     0x0007af24     0x1b87 ./src/main.o
-                              0x73098 (size before relaxing)
- .debug_str     0x0007caab      0x2dc ./src/state-machine.o
-                              0x71543 (size before relaxing)
- .debug_str     0x0007cd87      0x23f ./src/uart-remoter.o
+ .debug_str     0x0007b02c     0x1b87 ./src/main.o
+                              0x73138 (size before relaxing)
+ .debug_str     0x0007cbb3      0x2dc ./src/state-machine.o
+                              0x71541 (size before relaxing)
+ .debug_str     0x0007ce8f      0x23f ./src/uart-remoter.o
                               0x71a65 (size before relaxing)
- .debug_str     0x0007cfc6       0xfa ./src/util.o
+ .debug_str     0x0007d0ce       0xfa ./src/util.o
                               0x70cac (size before relaxing)
- .debug_str     0x0007d0c0       0x5b ./src/version.o
+ .debug_str     0x0007d1c8       0x5b ./src/version.o
                                0x6f49 (size before relaxing)
 
 .debug_ranges   0x00000000     0x1818
@@ -7560,7 +7637,7 @@ OUTPUT(ChassisBoxEworld.elf elf32-littlearm)
  .debug_ranges  0x000017b8       0x50 ./src/util.o
  .debug_ranges  0x00001808       0x10 ./src/version.o
 
-.debug_macro    0x00000000    0x250f3
+.debug_macro    0x00000000    0x2510b
  .debug_macro   0x00000000       0xb6 ./SDK/platform/devices/S32K144/startup/system_S32K144.o
  .debug_macro   0x000000b6      0x8d4 ./SDK/platform/devices/S32K144/startup/system_S32K144.o
  .debug_macro   0x0000098a       0x10 ./SDK/platform/devices/S32K144/startup/system_S32K144.o
@@ -7637,32 +7714,32 @@ OUTPUT(ChassisBoxEworld.elf elf32-littlearm)
  .debug_macro   0x00022276       0x16 ./src/angle-speed-ctrl.o
  .debug_macro   0x0002228c       0x64 ./src/angle-speed-ctrl.o
  .debug_macro   0x000222f0       0x28 ./src/angle-speed-ctrl.o
- .debug_macro   0x00022318       0x70 ./src/angle-speed-ctrl.o
- .debug_macro   0x00022388       0x76 ./src/angle-speed-ctrl.o
- .debug_macro   0x000223fe      0x39a ./src/can0.o
- .debug_macro   0x00022798       0x16 ./src/can0.o
- .debug_macro   0x000227ae       0x97 ./src/can0.o
- .debug_macro   0x00022845       0xf6 ./src/can0.o
- .debug_macro   0x0002293b       0xa0 ./src/can0.o
- .debug_macro   0x000229db      0x39a ./src/can1.o
- .debug_macro   0x00022d75      0x39a ./src/can2.o
- .debug_macro   0x0002310f      0x3cd ./src/drv-keya-1t1.o
- .debug_macro   0x000234dc       0x9a ./src/drv-keya-1t1.o
- .debug_macro   0x00023576      0x3a3 ./src/enc-oid.o
- .debug_macro   0x00023919      0x3ca ./src/log.o
- .debug_macro   0x00023ce3       0x52 ./src/log.o
- .debug_macro   0x00023d35      0x423 ./src/main.o
- .debug_macro   0x00024158       0x16 ./src/main.o
- .debug_macro   0x0002416e       0xd6 ./src/main.o
- .debug_macro   0x00024244       0x2e ./src/main.o
- .debug_macro   0x00024272      0x1a2 ./src/main.o
- .debug_macro   0x00024414       0x10 ./src/main.o
- .debug_macro   0x00024424      0x392 ./src/state-machine.o
- .debug_macro   0x000247b6       0x6a ./src/state-machine.o
- .debug_macro   0x00024820      0x3b3 ./src/uart-remoter.o
- .debug_macro   0x00024bd3      0x375 ./src/util.o
- .debug_macro   0x00024f48       0x1c ./src/util.o
- .debug_macro   0x00024f64      0x18f ./src/version.o
+ .debug_macro   0x00022318       0x88 ./src/angle-speed-ctrl.o
+ .debug_macro   0x000223a0       0x76 ./src/angle-speed-ctrl.o
+ .debug_macro   0x00022416      0x39a ./src/can0.o
+ .debug_macro   0x000227b0       0x16 ./src/can0.o
+ .debug_macro   0x000227c6       0x97 ./src/can0.o
+ .debug_macro   0x0002285d       0xf6 ./src/can0.o
+ .debug_macro   0x00022953       0xa0 ./src/can0.o
+ .debug_macro   0x000229f3      0x39a ./src/can1.o
+ .debug_macro   0x00022d8d      0x39a ./src/can2.o
+ .debug_macro   0x00023127      0x3cd ./src/drv-keya-1t1.o
+ .debug_macro   0x000234f4       0x9a ./src/drv-keya-1t1.o
+ .debug_macro   0x0002358e      0x3a3 ./src/enc-oid.o
+ .debug_macro   0x00023931      0x3ca ./src/log.o
+ .debug_macro   0x00023cfb       0x52 ./src/log.o
+ .debug_macro   0x00023d4d      0x423 ./src/main.o
+ .debug_macro   0x00024170       0x16 ./src/main.o
+ .debug_macro   0x00024186       0xd6 ./src/main.o
+ .debug_macro   0x0002425c       0x2e ./src/main.o
+ .debug_macro   0x0002428a      0x1a2 ./src/main.o
+ .debug_macro   0x0002442c       0x10 ./src/main.o
+ .debug_macro   0x0002443c      0x392 ./src/state-machine.o
+ .debug_macro   0x000247ce       0x6a ./src/state-machine.o
+ .debug_macro   0x00024838      0x3b3 ./src/uart-remoter.o
+ .debug_macro   0x00024beb      0x375 ./src/util.o
+ .debug_macro   0x00024f60       0x1c ./src/util.o
+ .debug_macro   0x00024f7c      0x18f ./src/version.o
 
 .comment        0x00000000       0x7e
  .comment       0x00000000       0x7e ./SDK/platform/devices/S32K144/startup/system_S32K144.o
@@ -7706,7 +7783,7 @@ OUTPUT(ChassisBoxEworld.elf elf32-littlearm)
  .comment       0x0000007e       0x7f ./src/util.o
  .comment       0x0000007e       0x7f ./src/version.o
 
-.debug_frame    0x00000000     0x7bf8
+.debug_frame    0x00000000     0x7d0c
  .debug_frame   0x00000000       0x80 ./SDK/platform/devices/S32K144/startup/system_S32K144.o
  .debug_frame   0x00000080       0x38 ./SDK/platform/devices/startup.o
  .debug_frame   0x000000b8     0x1588 ./SDK/platform/drivers/src/clock/S32K1xx/clock_S32K1xx.o
@@ -7728,79 +7805,86 @@ OUTPUT(ChassisBoxEworld.elf elf32-littlearm)
  .debug_frame   0x00005334      0x6e8 ./SDK/platform/drivers/src/pins/pins_driver.o
  .debug_frame   0x00005a1c      0x11c ./SDK/platform/drivers/src/pins/pins_port_hw_access.o
  .debug_frame   0x00005b38      0x260 ./SDK/rtos/osif/osif_baremetal.o
- .debug_frame   0x00005d98       0xac ./src/angle-speed-ctrl.o
- .debug_frame   0x00005e44       0xf0 ./src/can0.o
- .debug_frame   0x00005f34       0xf0 ./src/can1.o
- .debug_frame   0x00006024       0xc4 ./src/can2.o
- .debug_frame   0x000060e8      0x314 ./src/drv-keya-1t1.o
- .debug_frame   0x000063fc      0x178 ./src/enc-oid.o
- .debug_frame   0x00006574       0xd4 ./src/log.o
- .debug_frame   0x00006648       0xbc ./src/main.o
- .debug_frame   0x00006704      0x284 ./src/state-machine.o
- .debug_frame   0x00006988      0x170 ./src/uart-remoter.o
- .debug_frame   0x00006af8      0x164 ./src/util.o
- .debug_frame   0x00006c5c       0x34 ./src/version.o
- .debug_frame   0x00006c90       0x38 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_atan.o)
- .debug_frame   0x00006cc8       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_cos.o)
- .debug_frame   0x00006cf4       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
- .debug_frame   0x00006d14       0x30 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_round.o)
- .debug_frame   0x00006d44       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o)
- .debug_frame   0x00006d70       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_tan.o)
- .debug_frame   0x00006d9c       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
- .debug_frame   0x00006ddc       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_cos.o)
- .debug_frame   0x00006e1c       0x54 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
- .debug_frame   0x00006e70       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_sin.o)
- .debug_frame   0x00006eb0       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_tan.o)
- .debug_frame   0x00006ef0       0x30 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_floor.o)
- .debug_frame   0x00006f20       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_scalbn.o)
- .debug_frame   0x00006f4c       0xac d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_addsubdf3.o)
- .debug_frame   0x00006ff8       0x50 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_muldivdf3.o)
- .debug_frame   0x00007048       0xc4 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_cmpdf2.o)
- .debug_frame   0x0000710c       0x24 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_fixdfsi.o)
- .debug_frame   0x00007130       0x24 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_truncdfsf2.o)
- .debug_frame   0x00007154       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abs.o)
- .debug_frame   0x00007174       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
- .debug_frame   0x000071b4       0x64 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fprintf.o)
- .debug_frame   0x00007218       0x28 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memcpy-stub.o)
- .debug_frame   0x00007240       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memset.o)
- .debug_frame   0x00007260       0xac D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
- .debug_frame   0x0000730c       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-vsprintf.o)
- .debug_frame   0x0000734c       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wbuf.o)
- .debug_frame   0x0000738c       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wsetup.o)
- .debug_frame   0x000073b8       0x28 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abort.o)
- .debug_frame   0x000073e0       0x68 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fflush.o)
- .debug_frame   0x00007448       0x9c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
- .debug_frame   0x000074e4       0x54 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fwalk.o)
- .debug_frame   0x00007538       0x58 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-makebuf.o)
- .debug_frame   0x00007590       0x28 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memmove.o)
- .debug_frame   0x000075b8       0x38 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-freer.o)
- .debug_frame   0x000075f0       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-mallocr.o)
- .debug_frame   0x0000761c       0x3c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-reallocr.o)
- .debug_frame   0x00007658       0x90 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-svfprintf.o)
- .debug_frame   0x000076e8       0x60 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o)
- .debug_frame   0x00007748       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-sbrkr.o)
- .debug_frame   0x00007774       0xcc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signal.o)
- .debug_frame   0x00007840       0x3c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signalr.o)
- .debug_frame   0x0000787c       0x88 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
- .debug_frame   0x00007904       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-writer.o)
- .debug_frame   0x00007930       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-closer.o)
- .debug_frame   0x0000795c       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fstatr.o)
- .debug_frame   0x00007988       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-isattyr.o)
- .debug_frame   0x000079b4       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-lseekr.o)
- .debug_frame   0x000079e0       0x30 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-mlock.o)
- .debug_frame   0x00007a10       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-msizer.o)
- .debug_frame   0x00007a30       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-readr.o)
- .debug_frame   0x00007a5c       0x5c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-reent.o)
- .debug_frame   0x00007ab8       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(close.o)
- .debug_frame   0x00007ad8       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(fstat.o)
- .debug_frame   0x00007af8       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(getpid.o)
- .debug_frame   0x00007b18       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(isatty.o)
- .debug_frame   0x00007b38       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(kill.o)
- .debug_frame   0x00007b58       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(lseek.o)
- .debug_frame   0x00007b78       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(read.o)
- .debug_frame   0x00007b98       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(sbrk.o)
- .debug_frame   0x00007bb8       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(write.o)
- .debug_frame   0x00007bd8       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(_exit.o)
+ .debug_frame   0x00005d98       0xa8 ./src/angle-speed-ctrl.o
+ .debug_frame   0x00005e40       0xf0 ./src/can0.o
+ .debug_frame   0x00005f30       0xf0 ./src/can1.o
+ .debug_frame   0x00006020       0xc4 ./src/can2.o
+ .debug_frame   0x000060e4      0x314 ./src/drv-keya-1t1.o
+ .debug_frame   0x000063f8      0x178 ./src/enc-oid.o
+ .debug_frame   0x00006570       0xd4 ./src/log.o
+ .debug_frame   0x00006644       0xbc ./src/main.o
+ .debug_frame   0x00006700      0x284 ./src/state-machine.o
+ .debug_frame   0x00006984      0x16c ./src/uart-remoter.o
+ .debug_frame   0x00006af0      0x164 ./src/util.o
+ .debug_frame   0x00006c54       0x34 ./src/version.o
+ .debug_frame   0x00006c88       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_atan.o)
+ .debug_frame   0x00006cb4       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_cos.o)
+ .debug_frame   0x00006ce0       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_fabs.o)
+ .debug_frame   0x00006d00       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_sin.o)
+ .debug_frame   0x00006d2c       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_tan.o)
+ .debug_frame   0x00006d58       0x30 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_round.o)
+ .debug_frame   0x00006d88       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_sin.o)
+ .debug_frame   0x00006db4       0x38 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-ef_rem_pio2.o)
+ .debug_frame   0x00006dec       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-e_rem_pio2.o)
+ .debug_frame   0x00006e2c       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_cos.o)
+ .debug_frame   0x00006e6c       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_cos.o)
+ .debug_frame   0x00006e8c       0x5c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_rem_pio2.o)
+ .debug_frame   0x00006ee8       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_sin.o)
+ .debug_frame   0x00006f08       0x28 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-kf_tan.o)
+ .debug_frame   0x00006f30       0x54 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_rem_pio2.o)
+ .debug_frame   0x00006f84       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-k_sin.o)
+ .debug_frame   0x00006fc4       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_fabs.o)
+ .debug_frame   0x00006fe4       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_floor.o)
+ .debug_frame   0x00007004       0x30 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_floor.o)
+ .debug_frame   0x00007034       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-sf_scalbn.o)
+ .debug_frame   0x00007054       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libm.a(lib_a-s_scalbn.o)
+ .debug_frame   0x00007080       0xac d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_addsubdf3.o)
+ .debug_frame   0x0000712c       0x50 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_muldivdf3.o)
+ .debug_frame   0x0000717c       0xc4 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_cmpdf2.o)
+ .debug_frame   0x00007240       0x24 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_fixdfsi.o)
+ .debug_frame   0x00007264       0x24 d:/nxp/s32ds.3.5/s32ds/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/fpv4-sp/hard\libgcc.a(_arm_truncdfsf2.o)
+ .debug_frame   0x00007288       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-assert.o)
+ .debug_frame   0x000072c8       0x64 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fprintf.o)
+ .debug_frame   0x0000732c       0x28 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memcpy-stub.o)
+ .debug_frame   0x00007354       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memset.o)
+ .debug_frame   0x00007374       0xac D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf.o)
+ .debug_frame   0x00007420       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-vsprintf.o)
+ .debug_frame   0x00007460       0x40 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wbuf.o)
+ .debug_frame   0x000074a0       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-wsetup.o)
+ .debug_frame   0x000074cc       0x28 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-abort.o)
+ .debug_frame   0x000074f4       0x68 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fflush.o)
+ .debug_frame   0x0000755c       0x9c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-findfp.o)
+ .debug_frame   0x000075f8       0x54 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fwalk.o)
+ .debug_frame   0x0000764c       0x58 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-makebuf.o)
+ .debug_frame   0x000076a4       0x28 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-memmove.o)
+ .debug_frame   0x000076cc       0x38 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-freer.o)
+ .debug_frame   0x00007704       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-mallocr.o)
+ .debug_frame   0x00007730       0x3c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-reallocr.o)
+ .debug_frame   0x0000776c       0x90 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-svfprintf.o)
+ .debug_frame   0x000077fc       0x60 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-vfprintf_i.o)
+ .debug_frame   0x0000785c       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-sbrkr.o)
+ .debug_frame   0x00007888       0xcc D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signal.o)
+ .debug_frame   0x00007954       0x3c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-signalr.o)
+ .debug_frame   0x00007990       0x88 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-stdio.o)
+ .debug_frame   0x00007a18       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-writer.o)
+ .debug_frame   0x00007a44       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-closer.o)
+ .debug_frame   0x00007a70       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-fstatr.o)
+ .debug_frame   0x00007a9c       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-isattyr.o)
+ .debug_frame   0x00007ac8       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-lseekr.o)
+ .debug_frame   0x00007af4       0x30 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-mlock.o)
+ .debug_frame   0x00007b24       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-nano-msizer.o)
+ .debug_frame   0x00007b44       0x2c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-readr.o)
+ .debug_frame   0x00007b70       0x5c D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libc_nano.a(lib_a-reent.o)
+ .debug_frame   0x00007bcc       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(close.o)
+ .debug_frame   0x00007bec       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(fstat.o)
+ .debug_frame   0x00007c0c       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(getpid.o)
+ .debug_frame   0x00007c2c       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(isatty.o)
+ .debug_frame   0x00007c4c       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(kill.o)
+ .debug_frame   0x00007c6c       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(lseek.o)
+ .debug_frame   0x00007c8c       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(read.o)
+ .debug_frame   0x00007cac       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(sbrk.o)
+ .debug_frame   0x00007ccc       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(write.o)
+ .debug_frame   0x00007cec       0x20 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(_exit.o)
 
 .stab           0x00000000       0xcc
  .stab          0x00000000       0x24 D:/NXP/S32DS.3.5/S32DS/build_tools/gcc_b1620/gcc-6.3-arm32-eabi/arm-none-eabi/newlib/lib/thumb/v7e-m/fpv4-sp/hard\libnosys.a(close.o)

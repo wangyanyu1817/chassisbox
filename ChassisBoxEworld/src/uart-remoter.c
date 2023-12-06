@@ -156,7 +156,8 @@ void uart_remoter_rx_handle()
 		dev_online_update(&ins->online, REMOTER_CONFIG_ONLINE_TIMEOUT);
 	} else {
 		log_printf("uart remoter crc failed\r\n");
-		print_recv_data(&ins->state.bit,REMOTER_MSG_RECV_MAX_LEN);
+//		print_recv_data(&ins->state.bit,REMOTER_MSG_RECV_MAX_LEN);
+		ring_queue_clear(&ring);
 		memcpy(ins->state.data, DEF_REMOTER, REMOTER_MSG_RECV_MAX_LEN);
 		return;
 	}
@@ -214,11 +215,11 @@ void uart_remoter_get_arg(float *speed, float *angle)
 
 	temp = (((float)(ins->state.bit.rocke_left) / 128) - 1);
 	temp /= 0.75;
-	*speed = (abs(temp) < 0.1 ) ? 0.0 : temp;
+	*speed = (fabsf(temp) < 0.1 ) ? 0.0 : temp;
 
-	temp = (((float)(ins->state.bit.rocke_left) / 128) - 1);
+	temp = (((float)(ins->state.bit.rocke_right) / 128) - 1);
 	temp /= 0.75;
-	*angle = (abs(temp) < 0.1 ) ? 0.0 : temp;
+	*angle = (fabsf(temp) < 0.1 ) ? 0.0 : temp;
 }
 
 static void print_senddata(const uint8_t data[], size_t length)

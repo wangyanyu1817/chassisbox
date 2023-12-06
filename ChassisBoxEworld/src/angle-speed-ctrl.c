@@ -23,6 +23,7 @@ static float CUR_ANGLE[ANGLE_SPEED_CTRL_WHEEL_CNT];
 static float NEXT_ANGLE[ANGLE_SPEED_CTRL_WHEEL_CNT];
 static float CUR_SPEED[ANGLE_SPEED_CTRL_WHEEL_CNT];
 static float NEXT_SPEED[ANGLE_SPEED_CTRL_WHEEL_CNT];
+static float ANGLE_DIR[ANGLE_SPEED_CTRL_WHEEL_CNT] = {1, 1, -1, -1};
 static int32_t CUR_MOTOR_SPEED[ANGLE_SPEED_CTRL_MOTOR_CNT];
 static int32_t NEXT_MOTOR_SPEED[ANGLE_SPEED_CTRL_MOTOR_CNT];
 
@@ -80,7 +81,7 @@ void angle_speed_ctrl_update()
 	state = ctrl->get_state();
 	ctrl->get_speed(ctrl->cur_motor_speed, ctrl->motor_cnt);
 	ctrl->get_angle(ctrl->cur_angle, ctrl->wheel_cnt);
-	ctrl->get_target(&ctrl->target_angle, &ctrl->target_speed);
+	ctrl->get_target( &ctrl->target_speed, &ctrl->target_angle);
 #if 0
 	log_printf("target speed angle:\r\n");
 	log_print_float(ctrl->target_speed);
@@ -111,7 +112,7 @@ void angle_speed_ctrl_update()
 	}
 	// must in operate state
 	// angle update
-	angel_speed_ctrl_speed_normailzation(ctrl);
+//	angel_speed_ctrl_speed_normailzation(ctrl);
 	angle_speed_ctrl_calc(ctrl);
 #if 0
 	log_printf("next speed = \r\n");
@@ -128,7 +129,7 @@ void angle_speed_ctrl_update()
 	log_printf("\r\n");
 #endif
 //	memset(ctrl->next_motor_speed, 0, ctrl->motor_cnt);
-	ctrl->set_motor_speed(ctrl->next_motor_speed, ctrl->motor_cnt);
+//	ctrl->set_motor_speed(ctrl->next_motor_speed, ctrl->motor_cnt);
 
 }
 
@@ -150,42 +151,51 @@ static void angle_speed_ctrl_calc(angle_speed_ctrl *ctrl)
 	float cur_angle[ANGLE_SPEED_CTRL_WHEEL_CNT]; // rad
 	float cur_speed[ANGLE_SPEED_CTRL_WHEEL_CNT]; // rad
 	float next_speed[ANGLE_SPEED_CTRL_WHEEL_CNT];
+	float next_target_speed[ANGLE_SPEED_CTRL_WHEEL_CNT];
+	float next_target_angle[ANGLE_SPEED_CTRL_WHEEL_CNT];
 	float next_angle[ANGLE_SPEED_CTRL_WHEEL_CNT];
-	int32_t next_motor_speed[ANGLE_SPEED_CTRL_MOTOR_CNT];
+	int32_t next_motor_speed[ANGLE_SPEED_CTRL_MOTOR_CNT] = {0};
 
 	float temp;
 	float target_speed, target_angle;
 	float factor = (MOTOR_MAX_SPEED * 2);
+	uint32_t angle_not_ready = 0; // 32 wheels max
 
-	target_angle = ANGLE_RAD(ctrl->target_angle);
+//	target_angle = ANGLE_RAD(ctrl->target_angle) * ANGLE_SPPED_CTRL_ANGLE_MAX;
+	target_angle = ctrl->target_angle / 2;
 	target_speed = ctrl->target_speed;
-//	target_speed = 1;
+
 	for(uint8_t i = 0; i < ANGLE_SPEED_CTRL_WHEEL_CNT; i++) {
 		cur_angle[i] = ANGLE_RAD(ctrl->cur_angle[i]);
 		cur_speed[i] = (-ctrl->cur_motor_speed[i * 2] + ctrl->cur_motor_speed[i * 2 + 1]) / factor;
 	}
 
 	// first wheel L
-	temp_l = ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / (tan(cur_angle[0]));
+	temp_l = ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / (tanf(cur_angle[0]));
 	cur_center_l = temp_l - (ANGLE_SPPED_CTRL_WHEELS_DISTANCE / 2);
 
 	// front axle center next angle
-	ctrl->cur_front_axle_center_angle = atan(ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / cur_center_l);
-	ctrl->next_front_axle_center_angle = ctrl->cur_front_axle_center_angle + (target_angle - ctrl->cur_front_axle_center_angle) * ANGLE_SPPED_CTRL_ANGLE_P;
+	ctrl->cur_front_axle_center_angle = atanf(ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / cur_center_l);
+	ctrl->last_front_axle_center_angle_diff[2] = ctrl->last_front_axle_center_angle_diff[1];
+	ctrl->last_front_axle_center_angle_diff[1] = ctrl->last_front_axle_center_angle_diff[0];
+	ctrl->last_front_axle_center_angle_diff[0] = (target_angle - ctrl->cur_front_axle_center_angle);
+	temp = (ctrl->last_front_axle_center_angle_diff[0] + ctrl->last_front_axle_center_angle_diff[1] + ctrl->last_front_axle_center_angle_diff[2]) * ANGLE_SPPED_CTRL_ANGLE_I;
+	ctrl->next_front_axle_center_angle = ctrl->cur_front_axle_center_angle + (target_angle - ctrl->cur_front_axle_center_angle) * ANGLE_SPPED_CTRL_ANGLE_P + (temp);
 
-	if(abs(ctrl->cur_front_axle_center_angle) > 1 ||  abs(ctrl->next_front_axle_center_angle) > 1) {
-		// turn mode limit speed for omega
-		ctrl->target_speed *= (1 - ANGLE_SPEED_CTRL_OMEGA_MAX); // save some speed for angle;
-	}
 	// front axle center next speed
-	temp_r = temp_l * cos(cur_angle[0]);
-	cur_center_radius = cur_center_l * cos(ctrl->cur_front_axle_center_angle);
+	temp_r = temp_l / cosf(cur_angle[0]);
+	cur_center_radius = cur_center_l / cosf(ctrl->cur_front_axle_center_angle);
 	ctrl->cur_front_axle_center_speed = cur_speed[0] * cur_center_radius / temp_r;
-	ctrl->next_front_axle_center_speed = ctrl->cur_front_axle_center_speed + (target_speed - ctrl->cur_front_axle_center_speed) * ANGLE_SPEED_CTRL_SPEED_P;
+
+	ctrl->last_front_axle_center_speed_diff[2] = ctrl->last_front_axle_center_speed_diff[1];
+	ctrl->last_front_axle_center_speed_diff[1] = ctrl->last_front_axle_center_speed_diff[0];
+	ctrl->last_front_axle_center_speed_diff[0] = ctrl->target_speed - ctrl->cur_front_axle_center_speed;
+	temp = (ctrl->last_front_axle_center_speed_diff[1] + ctrl->last_front_axle_center_speed_diff[2] + ctrl->last_front_axle_center_speed_diff[0]) * ANGLE_SPEED_CTRL_SPEED_I;
+	ctrl->next_front_axle_center_speed = ctrl->cur_front_axle_center_speed + (ctrl->last_front_axle_center_speed_diff[0]) * ANGLE_SPEED_CTRL_SPEED_P + temp;
 
 	// front axle center next radius
-	next_center_radius = ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / sin(ctrl->next_front_axle_center_angle);
-	next_center_l = next_center_radius * cos(ctrl->next_front_axle_center_angle);
+	next_center_radius = ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / sinf(ctrl->next_front_axle_center_angle);
+	next_center_l = next_center_radius * cosf(ctrl->next_front_axle_center_angle);
 
 	// distance between wheel and instantaneous
 	wheel_x[0] = next_center_l + (ANGLE_SPPED_CTRL_WHEELS_DISTANCE / 2);
@@ -196,18 +206,41 @@ static void angle_speed_ctrl_calc(angle_speed_ctrl *ctrl)
 	omega = ctrl->next_front_axle_center_speed / next_center_radius;
 
 	for(uint8_t i = 0; i < ctrl->wheel_cnt; i++) {
-		next_angle[i] = tan(ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / wheel_x[i]);
-		next_radius[i] = ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / sin(next_angle[i]);
-		next_speed[i] = next_radius[i] * omega;
-		angle_adjust_speed[i] = ANGLE_SPEED_CTRL_OMEGA_MAX * (next_angle[i] - ctrl->cur_angle[i]) / (180);
-		temp = (next_radius[i] + ANGLE_SPEED_CTRL_MOTOR_DISTANCE / 2) * omega + angle_adjust_speed[i];
-		next_motor_speed[2 * i] = -(int)round(MOTOR_MAX_SPEED * (temp));
-		temp = (next_radius[i] - ANGLE_SPEED_CTRL_MOTOR_DISTANCE / 2) * omega + angle_adjust_speed[i];
-		next_motor_speed[2 * i + 1] = (int)round(MOTOR_MAX_SPEED * (temp));
+		next_target_angle[i] = atanf(ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / wheel_x[i] );
+		if(fabsf(fabsf(next_target_angle[i]) - fabsf(cur_angle[i])) > ANGLE_SPEED_CTRL_ANGLE_READY_MAX) {
+			angle_not_ready |= (1 << i);
+		}
+		next_radius[i] = ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / sin(next_target_angle[i]);
+		next_target_speed[i] = next_radius[i] * omega;
+	}
+	for(uint8_t i = 0; i < ctrl->wheel_cnt; i++) {
+		if(angle_not_ready != 0) {
+			if(((angle_not_ready >> i) & (0x1)) != 0) { // wait to angle ready
+				temp = fabsf(ctrl->target_speed) * (next_target_angle[i] - cur_angle[i]) / ANGLE_SPEED_CTRL_ANGLE_ADJUST_SPEED_MAX;
+				next_motor_speed[2 * i] = (int)round(MOTOR_MAX_SPEED * (temp));
+				next_motor_speed[2 * i + 1] = (int)round(MOTOR_MAX_SPEED * (temp)); // temp max 0.5, incase angle adjust speed too fast
+			} else { // just control angle
+				next_motor_speed[2 * i] = 0;
+				next_motor_speed[2 * i + 1] = 0;
+			}
+		} else {
+//			angle_adjust_speed[i] = ANGLE_SPEED_CTRL_OMEGA_MAX * (next_target_angle[i] - cur_angle[i]) * ANGLE_DIR[i];
+			angle_adjust_speed[i] = ANGLE_SPEED_CTRL_OMEGA_MAX * (next_target_angle[i] - cur_angle[i]);
+			temp = (next_radius[i] + ANGLE_SPEED_CTRL_MOTOR_DISTANCE / 2) * omega - angle_adjust_speed[i];
+			next_motor_speed[2 * i] = -(int)round(MOTOR_MAX_SPEED * (temp));
+			temp = (next_radius[i] - ANGLE_SPEED_CTRL_MOTOR_DISTANCE / 2) * omega + angle_adjust_speed[i];
+			next_motor_speed[2 * i + 1] = (int)round(MOTOR_MAX_SPEED * (temp));
+		}
 	}
 	memcpy(ctrl->next_speed, next_speed, ANGLE_SPEED_CTRL_WHEEL_CNT * sizeof(float));
 	memcpy(ctrl->next_angle, next_angle, ANGLE_SPEED_CTRL_WHEEL_CNT * sizeof(float));
 	memcpy(ctrl->next_motor_speed, next_motor_speed, ANGLE_SPEED_CTRL_MOTOR_CNT * sizeof(int32_t));
+//	ctrl->last_front_axle_center_angle[2] = ctrl->last_front_axle_center_angle[1];
+//	ctrl->last_front_axle_center_angle[1] = ctrl->last_front_axle_center_angle[0];
+//	ctrl->last_front_axle_center_angle[0] = ctrl->cur_front_axle_center_angle;
+//	ctrl->last_front_axle_center_speed[2] = ctrl->last_front_axle_center_speed[1];
+//	ctrl->last_front_axle_center_speed[1] = ctrl->last_front_axle_center_speed[0];
+//	ctrl->last_front_axle_center_speed[0] = ctrl->cur_front_axle_center_speed;
 //	log_printf("omega = \r\n");
 //	log_print_float(omega);
 //	log_printf("\r\n");
@@ -217,11 +250,12 @@ static void angle_speed_ctrl_calc(angle_speed_ctrl *ctrl)
 //		log_print_float(angle_adjust_speed[i]);
 //	}
 //	log_printf("\r\n");
-//	log_printf("next speed = \r\n");
+//	log_printf("next speed: ");
 //	for(uint8_t i = 0; i < ctrl->motor_cnt; i++) {
-//		log_print_float(ctrl->next_speed[i]);
+//		log_printf("%d ",ctrl->next_motor_speed[i]);
 //	}
 //	log_printf("\r\n");
+
 #if 0
 	ctrl->next_angle[0] = tan(ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / wheel_x[0]);
 	ctrl->next_angle[1] = tan(ANGLE_SPEED_CTRL_AXLE_FRONT_CENTER_DISTANCE / wheel_x[1]);

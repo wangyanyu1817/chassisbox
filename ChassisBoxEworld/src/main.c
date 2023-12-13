@@ -32,6 +32,7 @@ int main(void)
 
 #else
 
+#include <math.h>
 #include "version.h"
 #include "util.h"
 #include <log.h>
@@ -58,12 +59,13 @@ typedef struct {
 	uint32_t interval; // ms
 	uint32_t tick_cnt;
 	void (*dev_update)(void);
+	bool is_last;
 }time_task_t;
 
 void led_toggle(void);
 void enc_oid_update();
 
-#define TASK_CNT (7)
+#define TASK_CNT (20)
 time_task_t tasks[TASK_CNT] = {
 //		{
 //				.dev_update = green_tran_update,
@@ -100,11 +102,7 @@ time_task_t tasks[TASK_CNT] = {
 //				.interval = PIN_OUT_TIMER_INTERVAL,
 //				.tick_cnt = 0
 //		},
-		{
-				.dev_update = led_toggle,
-				.interval = 500,
-				.tick_cnt = 0
-		},
+
 		{
 				.dev_update = state_machine_dev_online_check,
 				.interval = STATE_MACHINE_DEVICE_MONITOR_INTERVAL,
@@ -116,11 +114,27 @@ time_task_t tasks[TASK_CNT] = {
 				.interval = MOTOR_DEV_UPDATE_INTERVAL,
 				.tick_cnt = 0
 		},
+//		{
+//				.dev_update = keya_motor_addr_check,
+//				.interval = MOTOR_DEV_ADDR_CHECK_INTERVAL,
+//				.tick_cnt = 0
+//		},
+//		{
+//				.dev_update = keya_motor_speed_print,
+//				.interval = MOTOR_DEV_SPEED_PRINT_INTERVAL,
+//				.tick_cnt = 0
+//		},
+
 		{
 				.dev_update = enc_oid_update,
 				.interval = ENC_OID_DEV_TIMEOUT,
 				.tick_cnt = 0
 		},
+//		{
+//				.dev_update = enc_oid_print,
+//				.interval = ENC_OID_PRINT_MS,
+//				.tick_cnt = 0
+//		},
 		{
 				.dev_update = uart_remoter_update,
 				.interval = REMOTER_CAN_TX_INTER,
@@ -129,12 +143,29 @@ time_task_t tasks[TASK_CNT] = {
 		{
 				.dev_update = uart_remoter_rx_handle,
 				.interval = REMOTER_CAN_RX_INTER,
-				.tick_cnt = 0
+				.tick_cnt = 0,
 		},
 		{
 				.dev_update = angle_speed_ctrl_update,
 				.interval = ANGLE_SPEED_CTRL_UPDATE_MS,
-				.tick_cnt = 0
+				.tick_cnt = 0,
+		},
+//		{
+//				.dev_update = angle_speed_ctrl_print,
+//				.interval = ANGLE_SPEED_CTRL_PRINT_MS,
+//				.tick_cnt = 0,
+//		},
+
+//		{
+//				.dev_update = angle_speed_ctrl_print,
+//				.interval = ANGLE_SPEED_CTRL_PRINT_MS,
+//				.tick_cnt = 0
+//		},
+		{
+				.dev_update = led_toggle,
+				.interval = 500,
+				.tick_cnt = 0,
+				.is_last = true,
 		},
 };
 
@@ -168,6 +199,10 @@ void timer_run(void)
 				tasks[i].over_flow = false;
 			}
 		}
+		if(tasks[i].is_last == true)
+		{
+			break;
+		}
 	}
 }
 
@@ -182,6 +217,7 @@ void led_toggle(void)
 //	PINS_DRV_TogglePins(PTA, 1 << 12);
 //	PINS_DRV_TogglePins(PTA, 1 << 11);
 }
+
 int main(void)
 {
 	status_t status;
@@ -227,4 +263,6 @@ int main(void)
 		timer_run();
 	}
 }
+
+
 #endif

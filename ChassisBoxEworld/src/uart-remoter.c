@@ -212,7 +212,11 @@ void uart_remoter_get_arg(float *speed, float *angle)
 	UART_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
 	uint8_t data = 0;
 	float temp = 0.0;
-
+    if(false == dev_online_check(&ins->online, REMOTER_CONFIG_ONLINE_TIMEOUT)) {
+    	*speed = 0;
+    	*angle = 0;
+		return;
+    }
 	temp = (((float)(ins->state.bit.rocke_left) / 128) - 1);
 	temp /= 0.75;
 	*speed = (fabsf(temp) < 0.1 ) ? 0.0 : temp;

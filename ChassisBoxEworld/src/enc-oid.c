@@ -23,26 +23,31 @@ EncOID ENCOID[ENC_CNT];
 const char OIDNAME[] = "OID Enc";
 static bool enc_oid_init_flag = false;
 
+void enc_oid_print()
+{
+	check_enc();
+}
 static void check_enc()
 {
 	float enc_degre[ENC_CNT] = {0.0};
 	uint8_t enc_data[ENC_CNT] = {0};
 
 	enc_oid_get_online(enc_data, ENC_CNT);
-	log_printf(" enc online: ");
-	for(size_t i = 0; i < ENC_CNT; i++) {
-		log_printf("%d ", enc_data[i]);
-	}
+//	log_printf(" enc online: ");
+//	for(size_t i = 0; i < ENC_CNT; i++) {
+//		log_printf("%d ", enc_data[i]);
+//	}
 
 	enc_oid_get_degree(enc_degre, ENC_CNT);
-	log_printf("enc degree: ");
+//	log_printf("enc degree: ");
 	for(size_t i = 0; i < ENC_CNT; i++) {
+		log_printf("enc id:%d deg: ", i);
 		log_print_float(enc_degre[i]);
 //		log_printf("%f ", enc_degre[i]);
-		log_printf(" ");
+		log_printf("\r\n");
 	}
 
-	log_printf("\n");
+//	log_printf("\n");
 }
 
 int enc_oid_init()

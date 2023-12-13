@@ -11,7 +11,9 @@
 #define MOTOR_CNT 8U
 #define MOTOR_DEV_TIMEOUT 200U
 #define MOTOR_DEV_UPDATE_INTERVAL (100)
-#define MOTOR_MAX_SPEED 500U
+#define MOTOR_DEV_ADDR_CHECK_INTERVAL (1000)
+#define MOTOR_DEV_SPEED_PRINT_INTERVAL (500)
+#define MOTOR_MAX_SPEED 200
 #define MAX_CAN_NODE (10)
 
 //#define MOTOR_TIMER_PERIOD_MS ( 200 / portTICK_PERIOD_MS )
@@ -122,12 +124,14 @@ int keya_init();
 void keya_reset();
 void keya_start();
 void keya_stop();
-void keya_get_state(KeYaGetArg req, uint32_t buf[], size_t len);
+void keya_get_state(KeYaGetArg req, int32_t buf[], size_t len);
 //int keya_send_speed_once(size_t i, Speed speed);
 void keya_send_speed(int32_t speed[], uint8_t cnt);
 void keya_get_speed(int32_t speed[], uint8_t cnt);
 bool keya_is_online();
 void keya_update();
+void keya_motor_addr_check();
+void keya_motor_speed_print();
 static void keya_reset_one(size_t i);
 
 static void keya_set_pdo_period(uint32_t dev_id, uint32_t* id, uint8_t data[], uint32_t *data_len);

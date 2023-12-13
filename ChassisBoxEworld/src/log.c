@@ -99,20 +99,45 @@ void u1_printf(char *fmt,...)
 void log_print_float(float value)
 {
    int tmp,tmp1,tmp2,tmp3,tmp4,tmp5,tmp6;
-   tmp = (int)value;
-   tmp1=abs((int)((value-tmp)*10)%10);
-   tmp2=abs((int)((value-tmp)*100)%10);
-   tmp3=abs((int)((value-tmp)*1000)%10);
-   tmp4=abs((int)((value-tmp)*10000)%10);
-   tmp5=abs((int)((value-tmp)*100000)%10);
-   tmp6=abs((int)((value-tmp)*1000000)%10);
+   tmp = (int)round(value);
+   tmp1=abs((int)round((value-tmp)*10)%10);
+   tmp2=abs((int)round((value-tmp)*100)%10);
+   tmp3=abs((int)round((value-tmp)*1000)%10);
+   tmp4=abs((int)round((value-tmp)*10000)%10);
+   tmp5=abs((int)round((value-tmp)*100000)%10);
+   tmp6=abs((int)round((value-tmp)*1000000)%10);
+
 
 #if (LOG_OUTPUT == LOG_OUTPUT_UART)
    u1_printf("%d.%d%d%d%d%d%d",tmp,tmp1,tmp2,tmp3,tmp4,tmp5,tmp6);
 #elif (LOG_OUTPUT == LOG_OUTPUT_CAN)
-   can2_printf("%d.%d%d%d%d%d%d",tmp,tmp1,tmp2,tmp3,tmp4,tmp5,tmp6);
-#endif
 
+   can2_printf("%1d.%1d%1d%1d%1d%1d%1d",tmp,tmp1,tmp2,tmp3,tmp4,tmp5,tmp6);
+#endif
+//	uint32_t length;
+//	uint8_t *data = LOG_TX_BUF;
+//	uint32_t send_cnt;
+//	uint8_t send_length = LOG_CAN_SIGLE_SEND_LENGTH;
+//	uint8_t last_send_length;
+//	status_t status;
+//	snprintf((char*)LOG_TX_BUF,12,"%.2f",value);
+//	length = strlen(LOG_TX_BUF);
+//	send_cnt = length / LOG_CAN_SIGLE_SEND_LENGTH;
+//	last_send_length = length % LOG_CAN_SIGLE_SEND_LENGTH;
+//	if(last_send_length != 0) {
+//		send_cnt++;
+//	}
+//	while(send_cnt != 0) {
+//		if(send_cnt == 1) {
+//			send_length = last_send_length;
+//		}
+//		log_can_msg_data_info.data_length = send_length;
+//	    FLEXCAN_DRV_ConfigTxMb(REMOTER_LOG_CAN_INS, LOG_CAN_TX_MAILBOX, &log_can_msg_data_info, log_can_msg_id);
+//	    status = FLEXCAN_DRV_SendBlocking(REMOTER_LOG_CAN_INS, LOG_CAN_TX_MAILBOX, &log_can_msg_data_info, log_can_msg_id, data, 10);
+//
+//		data += send_length;
+//		send_cnt--;
+//	}
 }
 
 

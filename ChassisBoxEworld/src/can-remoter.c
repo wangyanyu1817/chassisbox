@@ -13,10 +13,10 @@
 #include "sdk_project_config.h"
 #include "errcode.h"
 #include "util.h"
-//#include "canbus.h"
+#include <can-remoter.h>
+#include <log.h>
+#include "state-machine.h"
 
-#include "can_remoter.h"
-#include "uart.h"
 #include "can-mailbox.h"
 
 //TickType_t CanRemoterFrequency;
@@ -41,17 +41,53 @@ CAN_Remoter_Eworld CAN_REMOTER_EWORLD;
 void can_remoter_callback(flexcan_msgbuff_t *msg)
 {
 	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
-	dev_online_update(ins->online, CAN_REMOTER_TIMEOUT_MS);
+	dev_online_update(&ins->online, CAN_REMOTER_TIMEOUT_MS);
 	memcpy(ins->state.data, msg->data, REMOTER_MSG_RECV_MAX_LEN);
+	if(ins->state.bit.button.bit.estop == true) {
+		if(state_machine_get_state() == operate) {
+			state_machine_update(estop_enable);
+		}
+	} else {
+		if(state_machine_get_state() == emergency) {
+			state_machine_update(estop_disable);
+		}
+	}
 }
 
-Result_t can_remoter_init()
+int can_remoter_init()
 {
 	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
 
-	dev_online_update(ins->online, CAN_REMOTER_TIMEOUT_MS);
+	dev_online_update(&ins->online, CAN_REMOTER_TIMEOUT_MS);
 
 	return SUCCESS;
+}
+
+int can_remoter_send_state()
+{
+	State state;
+	static uint8_t data[REMOTER_MSG_SEND_MAX_LEN] = {0x01, 0x00, 0x00, 0x00, 0x00};
+	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
+
+	flexcan_data_info_t CAN_REMOTER_MB_INFO =
+	{
+	        .data_length = REMOTER_MSG_SEND_MAX_LEN,
+	        .msg_id_type = FLEXCAN_MSG_ID_STD,
+	};
+
+	state = state_machine_get_state();
+	data[2] = state & 0xff;
+
+    /* Configure TX message buffer with index TX_MSG_ID and TX_MAILBOX*/
+    FLEXCAN_DRV_ConfigTxMb(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID);
+
+    /* Execute send blocking */
+//    FLEXCAN_DRV_Send(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID, data);
+    FLEXCAN_DRV_SendBlocking(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID, data, REMOTER_CAN_SEND_BLOCK_TIMEOUT);
+
+    dev_online_check(&ins->online, CAN_REMOTER_TIMEOUT_MS);
+
+
 }
 
 void can_remoter_update()
@@ -72,14 +108,19 @@ void can_remoter_update()
 //    FLEXCAN_DRV_Send(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID, data);
     FLEXCAN_DRV_SendBlocking(CAN_REMOTER_CAN_INS, CAN_REMOTER_CAN_TX_MAILBOX, &CAN_REMOTER_MB_INFO, REMOTER_CAN_SEND_ID, data, REMOTER_CAN_SEND_BLOCK_TIMEOUT);
 
-    dev_online_check(ins->online, CAN_REMOTER_TIMEOUT_MS);
+    if(false == dev_online_check(&ins->online, CAN_REMOTER_TIMEOUT_MS)) {
+    	if(establish != state_machine_get_state()) {
+    		state_machine_update(remoter_offline);
+    	}
+    }
 }
 
 
 void can_remoter_get_arg(uint8_t *speed, uint8_t *angle)
 {
-	*speed = remoter_state.bit.rocke_left;
-	*angle = remoter_state.bit.rocke_right;
+	CAN_Remoter_Eworld * ins = &CAN_REMOTER_EWORLD;
+	*speed = ins->state.bit.rocke_left;
+	*angle = ins->state.bit.rocke_right;
 }
 
 void print_senddata(const uint8_t data[], size_t length)
@@ -88,7 +129,7 @@ void print_senddata(const uint8_t data[], size_t length)
 	assert(data != NULL);
 	assert(length == REMOTER_MSG_SEND_MAX_LEN);
 	control = (RemoterControl *)data;
-	u1_printf("addr: %d, state: %d, speed: %d, power: %d, estop: %d\n",
+	log_printf("addr: %d, state: %d, speed: %d, power: %d, estop: %d\n",
 			control->bit.addr,
 			control->bit.state,
 			control->bit.speed,
@@ -103,136 +144,136 @@ void test_union_mmap()
 //	print_recv_data(data, 6);
 	RemoterState state;
 //	size_t s = (size_t)((size_t)&(state.bit.addr) - (size_t)&(state.bit));
-//	u1_printf("addr size %d\n", s);
+//	log_printf("addr size %d\n", s);
 	size_t s = (size_t)((size_t)&(state.bit.button) - (size_t)&(state.bit.addr));
-	u1_printf("addr size %d\n", s);
+	log_printf("addr size %d\n", s);
 	s = (size_t)((size_t)&(state.bit.rocke_left) - (size_t)&(state.bit.button));
-	u1_printf("button size %d\n", s);
+	log_printf("button size %d\n", s);
 	s = (size_t)((size_t)&(state.bit.rocke_right) - (size_t)&(state.bit.rocke_left));
-	u1_printf("rocke_left size %d\n", s);
+	log_printf("rocke_left size %d\n", s);
 	s = (size_t)((size_t)&(state.bit.r_switch) - (size_t)&(state.bit.rocke_right));
-	u1_printf("rocke_right size %d\n", s);
+	log_printf("rocke_right size %d\n", s);
 	s = (size_t)((size_t)((&state)+1) - (size_t)&(state.bit.r_switch));
-	u1_printf("rocke_right size %d\n", s);
+	log_printf("rocke_right size %d\n", s);
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	state.bit.addr = 0xff;
-	u1_printf("\nset addr 0xff\n");
+	log_printf("\nset addr 0xff\n");
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset start 0x01\n");
+	log_printf("\nset start 0x01\n");
 	state.bit.button.bit.start = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset straight 0x01\n");
+	log_printf("\nset straight 0x01\n");
 	state.bit.button.bit.straight = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset shift 0x01\n");
+	log_printf("\nset shift 0x01\n");
 	state.bit.button.bit.shift = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset spin 0x01\n");
+	log_printf("\nset spin 0x01\n");
 	state.bit.button.bit.spin = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset reset 0x01\n");
+	log_printf("\nset reset 0x01\n");
 	state.bit.button.bit.reset = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset estop 0x01\n");
+	log_printf("\nset estop 0x01\n");
 	state.bit.button.bit.estop = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset A 0x01\n");
+	log_printf("\nset A 0x01\n");
 	state.bit.button.bit.A = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset B 0x01\n");
+	log_printf("\nset B 0x01\n");
 	state.bit.button.bit.B = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset mini_turn 0x01\n");
+	log_printf("\nset mini_turn 0x01\n");
 	state.bit.button.bit.mini_turn = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset C 0x01\n");
+	log_printf("\nset C 0x01\n");
 	state.bit.button.bit.C = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset D 0x01\n");
+	log_printf("\nset D 0x01\n");
 	state.bit.button.bit.D = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset backup 0x01\n");
+	log_printf("\nset backup 0x01\n");
 	state.bit.button.bit.backup = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset unused 0x01\n");
+	log_printf("\nset unused 0x01\n");
 	state.bit.button.bit.unused = 0x01;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset rocke_left 0xff\n");
+	log_printf("\nset rocke_left 0xff\n");
 	state.bit.rocke_left = 0xff;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
-	u1_printf("\nset rocke_right 0xff\n");
+	log_printf("\nset rocke_right 0xff\n");
 	state.bit.rocke_right = 0xff;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
-	u1_printf("\nset r_switch 0xff\n");
+	log_printf("\nset r_switch 0xff\n");
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 
 	state.bit.r_switch.data = 0xff;
 	for(size_t i = 0; i < REMOTER_MSG_RECV_MAX_LEN; i++) {
-		u1_printf("0x%x ",state.data[i]);
+		log_printf("0x%x ",state.data[i]);
 	}
 	memset(state.data, 0, REMOTER_MSG_RECV_MAX_LEN);
 }
@@ -245,7 +286,7 @@ void print_recv_data(const uint8_t data[], size_t length)
 	state = (RemoterState *)data;
 
 
-	u1_printf("\r\nrock remoter data unpack. addr: %d,\
+	log_printf("\r\nrock remoter data unpack. addr: %d,\
 			\r\nstart: %d,\
 			\r\nstraight: %d,\
 			\r\nshift: %d,\

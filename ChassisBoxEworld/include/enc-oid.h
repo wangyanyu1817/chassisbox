@@ -10,7 +10,8 @@
 
 
 #define ENC_CNT 4UL
-#define ENC_OID_DEV_TIMEOUT 200U
+#define ENC_OID_DEV_TIMEOUT 500U
+#define ENC_OID_PRINT_MS 500U
 #define ENC_OID_CAN_TIMEOUT 100U
 
 #define ENC_OID_CAN_CLEAR_FRMAE_LENGTH (4)
@@ -25,15 +26,15 @@
 typedef struct {
 	float degree;
 	uint8_t addr;
-	uint8_t online;
-	uint32_t tick_cnt;
-	uint8_t tick_overflow;
+	Dev_Online online;
 }EncOID;
 
 extern EncOID ENCOID[];
-Result_t enc_oid_init();
+int enc_oid_init();
 void enc_oid_start();
 void enc_oid_get_degree(float buf[], size_t len);
 void enc_oid_get_online(uint8_t buf[], size_t len);
-uint8_t  enc_oid_is_online();
+bool  enc_oid_is_online();
+void enc_oid_print();
+static void check_enc();
 #endif /* ENC_OID_H_ */

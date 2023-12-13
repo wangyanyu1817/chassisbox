@@ -16,13 +16,13 @@
 #define ADC_AD7190_CH_SWIECH_CNT (3U)
 #define ADC_AD7190_CH2_CNT ( 1 << 3U ) // 通过模拟量开关 通道2接收8个通道的模拟量
 
-#define ADC_AD7190_CH_SELECT_PORT0 PTA
-#define ADC_AD7190_CH_SELECT_PIN0 (15)
+#define ADC_AD7190_CH_SELECT_PORT0 (PTA)
+#define ADC_AD7190_CH_SELECT_PIN0 (16)
 
-#define ADC_AD7190_CH_SELECT_PORT1 PTA
-#define ADC_AD7190_CH_SELECT_PIN1 (16)
+#define ADC_AD7190_CH_SELECT_PORT1 (PTA)
+#define ADC_AD7190_CH_SELECT_PIN1 (15)
 
-#define ADC_AD7190_CH_SELECT_PORT2 PTE
+#define ADC_AD7190_CH_SELECT_PORT2 (PTE)
 #define ADC_AD7190_CH_SELECT_PIN2 (6)
 
 //#define AD7190_TEST
@@ -39,8 +39,12 @@ void adc_ad7190_test_timer_callback(TimerHandle_t timer);
 
 #endif
 
-Result_t adc_ad7190_init();
-#define ADC_AD7190_CHIP_UPDATE (1000) //MS
+#define ADC_AD7190_CHIP_UPDATE (500) //MS
+#define ADC_AD7190_SWITCH_TIMER_INTERVAL (500U)
+
+int adc_ad7190_init();
 void test_adc_ad7190_spi_read();
+void test_adc_ad7190_lpspi();
+void adc_ad7190_swtich_timer();
 
 #endif /* ADC_AD7190_H_ */

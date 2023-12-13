@@ -119,7 +119,7 @@ unsigned char AD7190_Init(void)
     AD7190_Reset();
     /* Allow at least 500 us before accessing any of the on-chip registers. */
     TIME_DelayMs(1);
-    regVal = AD7190_GetRegisterValue(AD7190_REG_ID, 1, 1);
+    regVal = AD7190_GetRegisterValue(AD7190_REG_ID, 1, 0);
     if( (regVal & AD7190_ID_MASK) != ID_AD7190)
     {
         status = 0;

@@ -1,15 +1,16 @@
 /*
  * canbus
  * 2023/10/25,base free_rtos , can pal is too many space in heap, turn to can0.c can1.c can2.c which call can driver.
+ * 2023/11/13 can2 log to console
 */
 #include <stdio.h>
 #include <stdint.h>
 #include <assert.h>
+#include <log.h>
 #include <string.h>
 
 #include "status.h"
 #include "errcode.h"
-#include "uart.h"
 #include "sdk_project_config.h"
 //#include "projdefs.h"
 #include "can2.h"

@@ -43,7 +43,7 @@ instance:
       - 0:
         - name: 'lpspi_0_MasterConfig0'
         - readOnly: 'false'
-        - bitsPerSec: '100000'
+        - bitsPerSec: '1000000'
         - whichPcs: 'LPSPI_PCS0'
         - pcsPolarity: 'LPSPI_ACTIVE_LOW'
         - isPcsContinuous: 'false'
@@ -94,7 +94,7 @@ lpspi_state_t lpspi_1State;
 /* LPSPI Master Configurations 0 */
 
 lpspi_master_config_t lpspi_0_MasterConfig0 = {
-  .bitsPerSec = 100000UL,
+  .bitsPerSec = 1000000UL,
   .whichPcs = LPSPI_PCS0,
   .pcsPolarity = LPSPI_ACTIVE_LOW,
   .isPcsContinuous = false,

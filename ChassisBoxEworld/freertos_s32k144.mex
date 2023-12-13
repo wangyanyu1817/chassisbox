@@ -71,11 +71,6 @@
                         <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="PORTA" signal="port, 11" pin_num="91" pin_signal="PTA11">
-                     <pin_features>
-                        <pin_feature name="direction" value="OUTPUT"/>
-                     </pin_features>
-                  </pin>
                   <pin peripheral="PORTB" signal="port, 9" pin_num="76" pin_signal="PTB9">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
@@ -335,23 +330,6 @@
                         <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
-                  <pin peripheral="ADC1" signal="se, 13" pin_num="82" pin_signal="PTA16"/>
-                  <pin peripheral="ADC1" signal="se, 12" pin_num="83" pin_signal="PTA15"/>
-                  <pin peripheral="LPSPI0" signal="sout" pin_num="85" pin_signal="PTE2">
-                     <pin_features>
-                        <pin_feature name="direction" value="INPUT/OUTPUT"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="LPSPI0" signal="sin" pin_num="93" pin_signal="PTE1">
-                     <pin_features>
-                        <pin_feature name="direction" value="INPUT/OUTPUT"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="LPSPI0" signal="sck, sck" pin_num="94" pin_signal="PTE0">
-                     <pin_features>
-                        <pin_feature name="direction" value="OUTPUT"/>
-                     </pin_features>
-                  </pin>
                   <pin peripheral="FTM1" signal="ch, 7" pin_num="39" pin_signal="PTC1">
                      <pin_features>
                         <pin_feature name="direction" value="OUTPUT"/>
@@ -420,6 +398,41 @@
                   <pin peripheral="PORTC" signal="port, 13" pin_num="49" pin_signal="PTC13">
                      <pin_features>
                         <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 16" pin_num="82" pin_signal="PTA16">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 15" pin_num="83" pin_signal="PTA15">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 6" pin_num="84" pin_signal="PTE6">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 0" pin_num="94" pin_signal="PTE0">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 2" pin_num="85" pin_signal="PTE2">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTE" signal="port, 1" pin_num="93" pin_signal="PTE1">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="PORTA" signal="port, 11" pin_num="91" pin_signal="PTA11">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
                </pins>
@@ -705,161 +718,6 @@
                <options/>
                <dependencies/>
                <instances>
-                  <instance name="adc_pal_1" uuid="9f21a1f4-e1b1-405c-9aaf-eed1e2a29db7" type="adc_pal_config" type_id="adc_pal" mode="general" peripheral="ADC_1" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="adc_pal">
-                        <struct name="adcPalConfig">
-                           <setting name="name" value="adc_pal_1_config"/>
-                           <setting name="readOnly" value="true"/>
-                           <setting name="sampleTicks" value="30"/>
-                           <setting name="extensionName" value="adc_pal_1_extensionConfig"/>
-                           <setting name="adcClkDiv" value="ADC_CLK_DIVIDE_1"/>
-                           <setting name="adcResolution" value="ADC_RESOLUTION_12BIT"/>
-                           <setting name="adcInputClock" value="ADC_CLK_ALT_1"/>
-                           <setting name="adcVoltageRef" value="ADC_VOLTAGEREF_VREF"/>
-                           <setting name="adcSupplyMonitoringEnable" value="false"/>
-                           <setting name="adcPDBPrescaler" value="PDB_CLK_PREDIV_BY_1"/>
-                           <setting name="conversionGroupArrayName" value="adc_pal_1_groupArray"/>
-                           <array name="conversionGroupArray">
-                              <struct name="0">
-                                 <setting name="numSetsResults" value="2"/>
-                                 <setting name="hwTriggerSupport" value="false"/>
-                                 <setting name="triggerSource" value="TRGMUX_TRIG_SOURCE_DISABLED"/>
-                                 <setting name="delayType" value="ADC_DELAY_TYPE_NO_DELAY"/>
-                                 <setting name="continuousConvEn" value="true"/>
-                                 <setting name="callback" value="NULL"/>
-                                 <setting name="callbackUserData" value="NULL"/>
-                                 <setting name="resultsName" value="adc_pal_1_results0"/>
-                                 <setting name="chansArrayName" value="adc_pal_1_channelsArray0"/>
-                                 <array name="inputChannelArray">
-                                    <struct name="0">
-                                       <setting name="adcInputChannel" value="ADC_INPUTCHAN_EXT11"/>
-                                       <setting name="chanDelay" value="0"/>
-                                    </struct>
-                                    <struct name="1">
-                                       <setting name="adcInputChannel" value="ADC_INPUTCHAN_EXT12"/>
-                                       <setting name="chanDelay" value="0"/>
-                                    </struct>
-                                    <struct name="2">
-                                       <setting name="adcInputChannel" value="ADC_INPUTCHAN_EXT13"/>
-                                       <setting name="chanDelay" value="0"/>
-                                    </struct>
-                                 </array>
-                              </struct>
-                           </array>
-                        </struct>
-                     </config_set>
-                  </instance>
-                  <instance name="can_pal_1" uuid="79fb34ba-c878-45c4-ae6b-cd756243f1a1" type="can_pal_config" type_id="can_pal" mode="general" peripheral="CAN0" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="can_pal">
-                        <struct name="can_instance_t2">
-                           <setting name="name" value="can_instance0"/>
-                           <setting name="readonly" value="true"/>
-                           <setting name="instType" value="CAN_INST_TYPE_FLEXCAN"/>
-                        </struct>
-                        <struct name="can_user_config_t2">
-                           <setting name="name" value="can_config0"/>
-                           <setting name="readonly" value="true"/>
-                           <setting name="maxBuffNum" value="5"/>
-                           <setting name="mode" value="CAN_NORMAL_MODE"/>
-                           <setting name="peClkSrc" value="CAN_CLK_SOURCE_OSC"/>
-                           <setting name="enableFD" value="false"/>
-                           <setting name="payloadSize" value="CAN_PAYLOAD_SIZE_8"/>
-                           <setting name="can_bitrate2ts" value="true"/>
-                           <struct name="flexcan_cfg_time_segments2">
-                              <struct name="nominalBitrate">
-                                 <setting name="rJumpwidth" value="1"/>
-                                 <setting name="bitrate" value="500"/>
-                                 <setting name="samplingPoint" value="87.5"/>
-                              </struct>
-                              <struct name="dataBitrate"/>
-                           </struct>
-                        </struct>
-                        <struct name="can_fifo_ext2">
-                           <setting name="isRxFIFO_Enable" value="false"/>
-                           <setting name="name" value="can_fifo_ext0"/>
-                           <struct name="struct_extension">
-                              <setting name="readonly" value="false"/>
-                              <setting name="numIdFilters" value="FLEXCAN_RX_FIFO_ID_FILTERS_8"/>
-                              <setting name="idFormat" value="FLEXCAN_RX_FIFO_ID_FORMAT_A"/>
-                              <setting name="idFilterTable" value="NULL"/>
-                           </struct>
-                        </struct>
-                     </config_set>
-                  </instance>
-                  <instance name="can_pal_2" uuid="ec03a8b3-5843-43c1-98af-db0b0243cbc2" type="can_pal_config" type_id="can_pal" mode="general" peripheral="CAN1" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="can_pal">
-                        <struct name="can_instance_t2">
-                           <setting name="name" value="can_instance1"/>
-                           <setting name="readonly" value="true"/>
-                           <setting name="instType" value="CAN_INST_TYPE_FLEXCAN"/>
-                        </struct>
-                        <struct name="can_user_config_t2">
-                           <setting name="name" value="can_config1"/>
-                           <setting name="readonly" value="true"/>
-                           <setting name="maxBuffNum" value="5"/>
-                           <setting name="mode" value="CAN_NORMAL_MODE"/>
-                           <setting name="peClkSrc" value="CAN_CLK_SOURCE_OSC"/>
-                           <setting name="enableFD" value="false"/>
-                           <setting name="payloadSize" value="CAN_PAYLOAD_SIZE_8"/>
-                           <setting name="can_bitrate2ts" value="true"/>
-                           <struct name="flexcan_cfg_time_segments2">
-                              <struct name="nominalBitrate">
-                                 <setting name="rJumpwidth" value="1"/>
-                                 <setting name="bitrate" value="500"/>
-                                 <setting name="samplingPoint" value="87.5"/>
-                              </struct>
-                              <struct name="dataBitrate"/>
-                           </struct>
-                        </struct>
-                        <struct name="can_fifo_ext2">
-                           <setting name="isRxFIFO_Enable" value="false"/>
-                           <setting name="name" value="can_fifo_ext0"/>
-                           <struct name="struct_extension">
-                              <setting name="readonly" value="false"/>
-                              <setting name="numIdFilters" value="FLEXCAN_RX_FIFO_ID_FILTERS_8"/>
-                              <setting name="idFormat" value="FLEXCAN_RX_FIFO_ID_FORMAT_A"/>
-                              <setting name="idFilterTable" value="NULL"/>
-                           </struct>
-                        </struct>
-                     </config_set>
-                  </instance>
-                  <instance name="can_pal_3" uuid="8ace2e72-9d31-4557-b0a7-c6bf187b60d2" type="can_pal_config" type_id="can_pal" mode="general" peripheral="CAN2" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="can_pal">
-                        <struct name="can_instance_t2">
-                           <setting name="name" value="can_instance2"/>
-                           <setting name="readonly" value="true"/>
-                           <setting name="instType" value="CAN_INST_TYPE_FLEXCAN"/>
-                        </struct>
-                        <struct name="can_user_config_t2">
-                           <setting name="name" value="can_config2"/>
-                           <setting name="readonly" value="true"/>
-                           <setting name="maxBuffNum" value="8"/>
-                           <setting name="mode" value="CAN_NORMAL_MODE"/>
-                           <setting name="peClkSrc" value="CAN_CLK_SOURCE_OSC"/>
-                           <setting name="enableFD" value="false"/>
-                           <setting name="payloadSize" value="CAN_PAYLOAD_SIZE_8"/>
-                           <setting name="can_bitrate2ts" value="true"/>
-                           <struct name="flexcan_cfg_time_segments2">
-                              <struct name="nominalBitrate">
-                                 <setting name="rJumpwidth" value="1"/>
-                                 <setting name="bitrate" value="500"/>
-                                 <setting name="samplingPoint" value="87.5"/>
-                              </struct>
-                              <struct name="dataBitrate"/>
-                           </struct>
-                        </struct>
-                        <struct name="can_fifo_ext2">
-                           <setting name="isRxFIFO_Enable" value="false"/>
-                           <setting name="name" value="can_fifo_ext0"/>
-                           <struct name="struct_extension">
-                              <setting name="readonly" value="false"/>
-                              <setting name="numIdFilters" value="FLEXCAN_RX_FIFO_ID_FILTERS_8"/>
-                              <setting name="idFormat" value="FLEXCAN_RX_FIFO_ID_FORMAT_A"/>
-                              <setting name="idFilterTable" value="NULL"/>
-                           </struct>
-                        </struct>
-                     </config_set>
-                  </instance>
                   <instance name="pwm_pal_1" uuid="3ef7321f-a4c1-479f-aee3-e2230b6b8cda" type="pwm_pal_config" type_id="pwm_pal" mode="general" peripheral="FTM_1" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
                      <config_set name="pwm_pal">
                         <struct name="pwmGlobalDeadtimeConfig">
@@ -945,32 +803,6 @@
                   <instance name="osif_1" uuid="4ad5d343-e1c9-436e-9d79-3c77257bc408" type="osif" type_id="osif" mode="general" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
                      <config_set name="osif"/>
                   </instance>
-                  <instance name="edma_config_1" uuid="f7621c63-c31a-4d0f-b6c9-3f8cb878db3f" type="edma_config" type_id="edma" mode="general" peripheral="EDMA" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
-                     <config_set name="edma_driver" quick_selection="edma_default">
-                        <struct name="settings_edmaUserCfg">
-                           <setting name="userStateStruct" value="dmaController_State"/>
-                           <setting name="userCfgName" value="dmaController_InitConfig"/>
-                           <setting name="readOnly" value="true"/>
-                           <setting name="chnArbitration" value="EDMA_ARBITRATION_FIXED_PRIORITY"/>
-                           <setting name="haltOnError" value="false"/>
-                        </struct>
-                        <struct name="settings_array_edmaChCfg">
-                           <array name="array_chCfgStructs">
-                              <struct name="0">
-                                 <setting name="chStateStructName" value="dmaControllerChn0_State"/>
-                                 <setting name="chConfigName" value="dmaControllerChn0_Config"/>
-                                 <setting name="chType" value="edma_channel_config_t"/>
-                                 <setting name="virtCh" value="0"/>
-                                 <setting name="chPrio" value="EDMA_CHN_DEFAULT_PRIORITY"/>
-                                 <setting name="chReq" value="EDMA_REQ_DISABLED"/>
-                                 <setting name="chCallback" value="NULL"/>
-                                 <setting name="chCallbackParam" value="NULL"/>
-                                 <setting name="enableTrigger" value="false"/>
-                              </struct>
-                           </array>
-                        </struct>
-                     </config_set>
-                  </instance>
                   <instance name="timing_pal_1" uuid="aecd8d57-7975-4150-afcc-553bb35b8969" type="timing_pal_config" type_id="timing_pal" mode="general" peripheral="FTM_0" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
                      <config_set name="timing_pal">
                         <struct name="timingPalInst">
@@ -1002,7 +834,7 @@
                            <struct name="0">
                               <setting name="name" value="lpspi_0_MasterConfig0"/>
                               <setting name="readOnly" value="false"/>
-                              <setting name="bitsPerSec" value="100000"/>
+                              <setting name="bitsPerSec" value="1000000"/>
                               <setting name="whichPcs" value="LPSPI_PCS0"/>
                               <setting name="pcsPolarity" value="LPSPI_ACTIVE_LOW"/>
                               <setting name="isPcsContinuous" value="false"/>
@@ -1055,7 +887,7 @@
                            <struct name="flexcan_cfg_time_segments2">
                               <struct name="flexcan_cfg_bitrate">
                                  <setting name="flexcan_cfg_rJumpwidth" value="1"/>
-                                 <setting name="input_nominal_bitrate" value="500"/>
+                                 <setting name="input_nominal_bitrate" value="250"/>
                                  <setting name="input_nominal_sampling" value="87.5"/>
                               </struct>
                            </struct>

@@ -233,16 +233,6 @@
 			<locationURI>s32sdk_s32k1xx_rtm_401/platform/drivers/src/pins/doxygen/pins.dox</locationURI>
 		</link>
 		<link>
-			<name>doc/SDK/platform/pal/src/adc/doxygen/adc_pal.dox</name>
-			<type>1</type>
-			<locationURI>s32sdk_s32k1xx_rtm_401/platform/pal/src/adc/doxygen/adc_pal.dox</locationURI>
-		</link>
-		<link>
-			<name>doc/SDK/platform/pal/src/can/doxygen/can_pal.dox</name>
-			<type>1</type>
-			<locationURI>s32sdk_s32k1xx_rtm_401/platform/pal/src/can/doxygen/can_pal.dox</locationURI>
-		</link>
-		<link>
 			<name>doc/SDK/platform/pal/src/pwm/doxygen/pwm_pal.dox</name>
 			<type>1</type>
 			<locationURI>s32sdk_s32k1xx_rtm_401/platform/pal/src/pwm/doxygen/pwm_pal.dox</locationURI>
@@ -251,6 +241,11 @@
 			<name>doc/SDK/platform/pal/src/timing/doxygen/timing_pal.dox</name>
 			<type>1</type>
 			<locationURI>s32sdk_s32k1xx_rtm_401/platform/pal/src/timing/doxygen/timing_pal.dox</locationURI>
+		</link>
+		<link>
+			<name>doc/SDK/platform/pal/src/uart/doxygen/uart_pal.dox</name>
+			<type>1</type>
+			<locationURI>s32sdk_s32k1xx_rtm_401/platform/pal/src/uart/doxygen/uart_pal.dox</locationURI>
 		</link>
 		<link>
 			<name>doc/SDK/platform/drivers/src/clock/S32K1xx/doxygen/clock_S32K1xx.dox</name>
